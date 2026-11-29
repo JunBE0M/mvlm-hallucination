@@ -2,7 +2,7 @@
 
     python -m src.vanilla_eval [--tags qwen3b qwen7b ...] [--seeds 1 2 3] [--splits val test]
 
-입력: results/coco2017_custom/raw/coco2017_s{S}_e1_{split}_{tag}.csv (src.run_eval 원자료, 없는 파일은 건너뜀)
+입력: results/coco2017_custom/raw/vanilla/coco2017_s{S}_e1_{split}_{tag}.csv (src.run_eval 원자료, 없는 파일은 건너뜀)
 출력: results/coco2017_custom/analysis/vanilla/
     accuracy.csv                tag·seed·split·N·유형별 정확도, Yes 비율, 거짓 Yes 비율, 평균 m   (analyze.accuracy_table)
     accuracy_mean.csv           위 표의 seed 평균 ± 표준편차
@@ -37,7 +37,7 @@ KEYS = ["tag", "seed", "split"]
 
 # ------------------------------------------------------------------ 입력
 def raw_path(raw: str, tag: str, seed: int, split: str) -> str:
-    return f"{raw}/coco2017_s{seed}_e1_{split}_{tag}.csv"
+    return f"{raw}/vanilla/coco2017_s{seed}_e1_{split}_{tag}.csv"
 
 
 def load_all(raw, tags, seeds, splits) -> dict[tuple, pd.DataFrame]:

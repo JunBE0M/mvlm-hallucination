@@ -3,7 +3,7 @@
 # 실행 전에 DAB 정상 동작 확인(α=0 이면 바닐라와 같은 m, --verify 로 이미지 몫 편차가 (1−α)배)을 먼저 한다.
 # 실행 (서버, 레포 루트. 바닐라 스케줄러가 작업을 다 띄운 뒤 그 스케줄러를 끄고 시작):
 #   JOBS=logs/jobs_coco_dabtune.txt LAUNCHED=logs/run/jobs_coco_dabtune_launched.txt nohup bash logs/sched_novelty.sh > logs/run/sched_coco_dabtune.log 2>&1 &
-# 결과: results/coco2017_custom/raw/coco2017_s{seed}_dab_a{α}_val_{tag}.csv
+# 결과: results/coco2017_custom/raw/dab/coco2017_s{seed}_dab_a{α}_val_{tag}.csv
 # 다음: python -m src.dab_eval --splits val 로 seed 별 α 를 고르고 docs/ 에 동결 → test 는 coco_dab (SPLITS=test ALPHAS="0.5 <고른 값>")
 dabtune_llavaov7b_s1|DSEEDS=1 bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_dabtune
 dabtune_llavaov7b_s2|DSEEDS=2 bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_dabtune
