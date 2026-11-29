@@ -1,1 +1,43 @@
-test 결과 없음 (seed 마다 val 로 설정을 동결한 뒤 test 를 돌린다)
+## test AUC (N 전체), seed 평균 ± 표준편차
+internvl8b  DAB(a=0.1)   exists  0.985 ± 0.004 (seed 3)
+internvl8b  DAB(a=0.1)   forall  0.795 ± 0.001 (seed 3)
+internvl8b  DAB(a=0.5)   exists  0.984 ± 0.004 (seed 3)
+internvl8b  DAB(a=0.5)   forall  0.791 ± 0.002 (seed 3)
+internvl8b  base         exists  0.985 ± 0.004 (seed 3)
+internvl8b  base         forall  0.796 ± 0.001 (seed 3)
+llavaov7b   DAB(a=0.1)   exists  0.984 ± 0.006 (seed 3)
+llavaov7b   DAB(a=0.1)   forall  0.772 ± 0.004 (seed 3)
+llavaov7b   DAB(a=0.5)   exists  0.984 ± 0.005 (seed 3)
+llavaov7b   DAB(a=0.5)   forall  0.769 ± 0.003 (seed 3)
+llavaov7b   base         exists  0.984 ± 0.006 (seed 3)
+llavaov7b   base         forall  0.772 ± 0.004 (seed 3)
+qwen3b      DAB(a=0.5)   exists  0.980 ± 0.004 (seed 3)
+qwen3b      DAB(a=0.5)   forall  0.677 ± 0.012 (seed 3)
+qwen3b      DAB(a=1)     exists  0.975 ± 0.004 (seed 3)
+qwen3b      DAB(a=1)     forall  0.685 ± 0.011 (seed 3)
+qwen3b      base         exists  0.981 ± 0.004 (seed 3)
+qwen3b      base         forall  0.674 ± 0.013 (seed 3)
+qwen3vl8b   DAB(a=0.1)   exists  0.986 ± 0.002 (seed 3)
+qwen3vl8b   DAB(a=0.1)   forall  0.855 ± 0.011 (seed 3)
+qwen3vl8b   DAB(a=0.5)   exists  0.984 ± 0.003 (seed 3)
+qwen3vl8b   DAB(a=0.5)   forall  0.849 ± 0.012 (seed 3)
+qwen3vl8b   base         exists  0.986 ± 0.002 (seed 3)
+qwen3vl8b   base         forall  0.856 ± 0.011 (seed 3)
+qwen7b      DAB(a=0.1)   exists  0.983 ± 0.007 (seed 3)
+qwen7b      DAB(a=0.1)   forall  0.747 ± 0.009 (seed 3)
+qwen7b      DAB(a=0.5)   exists  0.982 ± 0.007 (seed 3)
+qwen7b      DAB(a=0.5)   forall  0.741 ± 0.007 (seed 3)
+qwen7b      base         exists  0.983 ± 0.007 (seed 3)
+qwen7b      base         forall  0.749 ± 0.009 (seed 3)
+
+## 예측 판정용 숫자 (seed 평균, DAB 는 α 별)
+internvl8b  DAB(a=0.1)   P1: ∀ 개선 -0.000 (M2 +nan), N 과 개선의 순위상관 -0.40 | P2: ∃ 변화 +0.000
+internvl8b  DAB(a=0.5)   P1: ∀ 개선 -0.004 (M2 +nan), N 과 개선의 순위상관 -0.40 | P2: ∃ 변화 -0.001
+llavaov7b   DAB(a=0.1)   P1: ∀ 개선 -0.000 (M2 +nan), N 과 개선의 순위상관 +1.00 | P2: ∃ 변화 -0.000
+llavaov7b   DAB(a=0.5)   P1: ∀ 개선 -0.003 (M2 +nan), N 과 개선의 순위상관 +1.00 | P2: ∃ 변화 -0.000
+qwen3b      DAB(a=0.5)   P1: ∀ 개선 +0.002 (M2 +nan), N 과 개선의 순위상관 +0.80 | P2: ∃ 변화 -0.002
+qwen3b      DAB(a=1)     P1: ∀ 개선 +0.011 (M2 +nan), N 과 개선의 순위상관 +0.20 | P2: ∃ 변화 -0.006
+qwen3vl8b   DAB(a=0.1)   P1: ∀ 개선 -0.000 (M2 +nan), N 과 개선의 순위상관 +0.40 | P2: ∃ 변화 -0.000
+qwen3vl8b   DAB(a=0.5)   P1: ∀ 개선 -0.007 (M2 +nan), N 과 개선의 순위상관 -0.20 | P2: ∃ 변화 -0.002
+qwen7b      DAB(a=0.1)   P1: ∀ 개선 -0.002 (M2 +nan), N 과 개선의 순위상관 +0.40 | P2: ∃ 변화 -0.000
+qwen7b      DAB(a=0.5)   P1: ∀ 개선 -0.008 (M2 +nan), N 과 개선의 순위상관 +1.00 | P2: ∃ 변화 -0.001
