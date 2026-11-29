@@ -5,7 +5,7 @@
 #   JOBS=logs/jobs_coco_dabtest.txt LAUNCHED=logs/run/jobs_coco_dabtest_launched.txt nohup bash logs/sched_novelty.sh > logs/run/sched_coco_dabtest.log 2>&1 &
 # test 는 val2017 사진만 쓴다 (train2017 다운로드 불필요). WAIT:<hf_id>; 는 그 모델 다운로드가 끝날 때까지 미룬다.
 # 순서: val 실측 1회 시간이 긴 모델부터 (LLaVA-OV 23분 > Qwen2.5-7B 16분 > 3B 12분 > Qwen3-VL 11분 > InternVL3 9분).
-# 결과: results/coco2017_custom/raw/coco2017_s{seed}_dab_a{α}_test_{tag}.csv (30개), 시간·VRAM: results/coco2017_custom/compute/runs.csv
+# 결과: results/coco2017_custom/raw/dab/coco2017_s{seed}_dab_a{α}_test_{tag}.csv (30개), 시간·VRAM: results/coco2017_custom/compute/runs.csv
 # 다음: python -m src.dab_eval --splits val test 로 P1·P2 판정 (정확도, 임계값 0 도 함께 확인)
 dabtest_llavaov7b_s1|WAIT:llava-hf/llava-onevision-qwen2-7b-ov-hf;DSEEDS=1 SPLITS=test ALPHAS="0.5 0.1" bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_dab
 dabtest_llavaov7b_s2|WAIT:llava-hf/llava-onevision-qwen2-7b-ov-hf;DSEEDS=2 SPLITS=test ALPHAS="0.5 0.1" bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_dab

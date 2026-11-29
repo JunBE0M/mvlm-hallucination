@@ -27,7 +27,7 @@ while true; do
       if [ "$rc" != 0 ]; then
         failed="$failed$name "; echo "$(date +%H:%M) FAILED teacher_${T}_s$S (rc=$rc): 학습 작업을 추가하지 않음"; continue
       fi
-      f=results/coco2017_custom/raw/coco2017_s${S}_teacher_$T.csv
+      f=results/coco2017_custom/raw/teacher/coco2017_s${S}_teacher_$T.csv
       n=$(( $( [ -f "$f" ] && wc -l < "$f" || echo 1 ) - 1 ))
       [ "$n" -lt $NQ ] && echo "$(date +%H:%M) 경고: $f 문항 $n < $NQ"
       echo "$name|EXCL;DSEEDS=$S SPLITS=\"val test\" bash logs/queue_gen.sh $M $T coco_train_both coco_eval_both" >> "$J"

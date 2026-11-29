@@ -2,13 +2,14 @@
 
     python -m src.dab_eval [--tags qwen3b qwen7b ...] [--seeds 1 2 3] [--splits val test]
 
-입력 (results/coco2017_custom/raw, 없는 파일은 건너뜀. 문항 목록은 data/splits/coco2017_seed{S}/{split}.jsonl 기준):
-    coco2017_s{S}_e1_{split}_{tag}.csv                base     (src.run_eval)
-    coco2017_s{S}_dab_a{α}_{split}_{tag}.csv          DAB(α)   (src.dab), α 마다 한 파일
-    coco2017_s{S}_m2_post_{split}_{tag}.csv           M2       (src.isolated, ∀ min / ∃ max)
-    coco2017_s{S}_m1_agg_{split}_{tag}.csv            M1       (src.per_image --aggregate, ∀ min / ∃ max)
-    coco2017_s{S}_m1_single_{split}_{tag}.csv         (β 계산용 이미지별 증거)
-    coco2017_s{S}_B_e1_{split}_{tag}_{loss}.csv       B[loss]  (src.run_eval --adapter, 학습 seed = S)
+입력 (results/coco2017_custom/raw 의 방법별 하위 폴더, 없는 파일은 건너뜀. 문항 목록은 data/splits/coco2017_seed{S}/{split}.jsonl 기준):
+    vanilla/coco2017_s{S}_e1_{split}_{tag}.csv            base     (src.run_eval)
+    dab/coco2017_s{S}_dab_a{α}_{split}_{tag}.csv          DAB(α)   (src.dab), α 마다 한 파일
+    m2/coco2017_s{S}_m2_post_{split}_{tag}.csv            M2       (src.isolated, ∀ min / ∃ max)
+    m1/coco2017_s{S}_m1_agg_{split}_{tag}.csv             M1       (src.per_image --aggregate, ∀ min / ∃ max)
+    m1/coco2017_s{S}_m1_single_{split}_{tag}.csv          (β 계산용 이미지별 증거)
+    b/coco2017_s{S}_B_e1_{split}_{tag}_{loss}.csv         B[loss]  (src.run_eval --adapter, 학습 seed = S)
+    (teacher/ 에는 B 학습 재료인 train 의 M2 점수가 있고, 여기서는 읽지 않는다)
 출력 (--out_dir, 기본 results/coco2017_custom/analysis):
     auc.csv        tag × seed × split × method × family(forall/exists) × N(개별 + 전체) : AUC + 95% CI
     diff.csv       같은 셀에서 method − base, method − M2 : AUC 차이 + 짝지은 bootstrap 95% CI + p
@@ -104,20 +105,21 @@ def qfile(seed: int, split: str, qroot: str = QROOT) -> str:
 def load_methods(tag: str, seed: int, split: str, raw: str = RAW) -> dict[str, pd.Series]:
     """method 이름 -> qid 로 색인한 m (점수) Series."""
     out: dict[str, pd.Series] = {}
-    pre = f"{raw}/coco2017_s{seed}_"
+    def pre(sub):   # 방법별 하위 폴더 (vanilla/ dab/ m1/ m2/ b/)
+        return f"{raw}/{sub}/coco2017_s{seed}_"
 
     def put(name, df):
         if df is not None and len(df):
             out[name] = df.drop_duplicates("qid").set_index("qid")["m"].astype(float)
 
-    put("base", _read(f"{pre}e1_{split}_{tag}.csv"))
-    for f in sorted(glob.glob(f"{pre}dab_a*_{split}_{tag}.csv")):
+    put("base", _read(f"{pre('vanilla')}e1_{split}_{tag}.csv"))
+    for f in sorted(glob.glob(f"{pre('dab')}dab_a*_{split}_{tag}.csv")):
         m = re.fullmatch(rf"coco2017_s{seed}_dab_a([0-9.]+)_{re.escape(split)}_{re.escape(tag)}\.csv", os.path.basename(f))
         if m:
             put(f"DAB(a={float(m.group(1)):g})", _read(f))
-    put("M2", _read(f"{pre}m2_post_{split}_{tag}.csv"))
-    put("M1", _read(f"{pre}m1_agg_{split}_{tag}.csv"))
-    for f in sorted(glob.glob(f"{pre}B_e1_{split}_{tag}_*.csv")):
+    put("M2", _read(f"{pre('m2')}m2_post_{split}_{tag}.csv"))
+    put("M1", _read(f"{pre('m1')}m1_agg_{split}_{tag}.csv"))
+    for f in sorted(glob.glob(f"{pre('b')}B_e1_{split}_{tag}_*.csv")):
         m = re.fullmatch(rf"coco2017_s{seed}_B_e1_{re.escape(split)}_{re.escape(tag)}_(\w+)\.csv", os.path.basename(f))
         if m:
             put(f"B[{m.group(1)}]", _read(f))
@@ -205,7 +207,7 @@ def beta_table(tags, seeds, splits, raw=RAW, qroot=QROOT, nboot=100) -> pd.DataF
                 continue
             Q = question_table(seed, split, qroot)
             for tag in tags:
-                single = _read(f"{raw}/coco2017_s{seed}_m1_single_{split}_{tag}.csv")
+                single = _read(f"{raw}/m1/coco2017_s{seed}_m1_single_{split}_{tag}.csv")
                 if single is None:
                     continue
                 ev = single.drop_duplicates("key").set_index("key")["m"]

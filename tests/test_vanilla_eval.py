@@ -57,11 +57,12 @@ def make_raw(path, tag, seed, split, rng, odd_top1=False):
 @pytest.fixture(scope="module")
 def raw(tmp_path_factory):
     d = tmp_path_factory.mktemp("raw")
+    (d / "vanilla").mkdir()                                                           # 방법별 하위 폴더
     rng = np.random.default_rng(0)
     for tag in ("ta", "tb"):
         for seed in (1, 2):
             for split in ("val", "test"):
-                make_raw(d / f"coco2017_s{seed}_e1_{split}_{tag}.csv", tag, seed, split, rng, odd_top1=(tag == "tb"))
+                make_raw(d / "vanilla" / f"coco2017_s{seed}_e1_{split}_{tag}.csv", tag, seed, split, rng, odd_top1=(tag == "tb"))
     return d
 
 

@@ -44,25 +44,28 @@ def make_questions(rng, pre, n_per=12, Ns=(2, 4)):
 def synth(tmp_path):
     rng = np.random.default_rng(0)
     qroot, raw = tmp_path / "q", tmp_path / "raw"
-    raw.mkdir()
+    for sub in ("vanilla", "dab", "m1", "m2", "b"):                                   # 방법별 하위 폴더
+        (raw / sub).mkdir(parents=True)
     for seed in SEEDS:
         (qroot / f"coco2017_seed{seed}").mkdir(parents=True)
         for split in ("val", "test"):
             qs, ev = make_questions(rng, f"coco2017-s{seed}-{split}-")
             (qroot / f"coco2017_seed{seed}" / f"{split}.jsonl").write_text("\n".join(json.dumps(q) for q in qs) + "\n")
-            pre = raw / f"coco2017_s{seed}_"
-            pd.DataFrame({"key": list(ev), "m": list(ev.values())}).to_csv(f"{pre}m1_single_{split}_tg.csv", index=False)
+
+            def pre(sub):
+                return raw / sub / f"coco2017_s{seed}_"
+            pd.DataFrame({"key": list(ev), "m": list(ev.values())}).to_csv(f"{pre('m1')}m1_single_{split}_tg.csv", index=False)
             E_ = [np.array([ev[f"{q['cls']}|{i}"] for i in q["image_ids"]]) for q in qs]
             fam = [q["qtype"].split("_")[0] for q in qs]
             qid = [q["qid"] for q in qs]
             mean = np.array([e.mean() for e in E_])                                          # 평균 집계 (base 처럼)
             agg = np.array([e.min() if f == "forall" else e.max() for e, f in zip(E_, fam)])  # 규칙 집계 (M2 처럼)
-            pd.DataFrame({"qid": qid, "m": mean}).to_csv(f"{pre}e1_{split}_tg.csv", index=False)
-            pd.DataFrame({"qid": qid, "m": agg}).to_csv(f"{pre}m2_post_{split}_tg.csv", index=False)
+            pd.DataFrame({"qid": qid, "m": mean}).to_csv(f"{pre('vanilla')}e1_{split}_tg.csv", index=False)
+            pd.DataFrame({"qid": qid, "m": agg}).to_csv(f"{pre('m2')}m2_post_{split}_tg.csv", index=False)
             for a, noise in ((0.1, 2.0), (0.5, 0.5)):
                 m = mean + rng.normal(0, noise, len(mean))
-                pd.DataFrame({"qid": qid, "m": m}).to_csv(f"{pre}dab_a{a}_{split}_tg.csv", index=False)
-            pd.DataFrame({"qid": qid[:-5], "m": agg[:-5]}).to_csv(f"{pre}B_e1_{split}_tg_both.csv", index=False)
+                pd.DataFrame({"qid": qid, "m": m}).to_csv(f"{pre('dab')}dab_a{a}_{split}_tg.csv", index=False)
+            pd.DataFrame({"qid": qid[:-5], "m": agg[:-5]}).to_csv(f"{pre('b')}B_e1_{split}_tg_both.csv", index=False)
     return qroot, raw, tmp_path / "out"
 
 

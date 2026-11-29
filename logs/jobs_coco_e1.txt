@@ -4,7 +4,7 @@
 # 스케줄러는 GPU 마다 동시에 최대 2개, 여유 메모리 22GB 이상일 때 다음 작업을 띄운다 (48GB 카드 -> GPU 당 2개).
 # WAIT:<hf_id>; 는 그 모델 다운로드가 끝날 때까지 미룬다 (다운로드와 실행을 겹쳐서 진행 가능).
 # 순서: 느린 모델부터 (사진당 토큰 수 LLaVA-OV 730 > InternVL3 256 > Qwen 계열) 넣어서 마지막에 GPU 가 노는 시간을 줄임.
-# 결과: results/coco2017_custom/raw/coco2017_s{seed}_e1_{val,test}_{tag}.csv, 시간·VRAM: results/coco2017_custom/compute/runs.csv
+# 결과: results/coco2017_custom/raw/vanilla/coco2017_s{seed}_e1_{val,test}_{tag}.csv, 시간·VRAM: results/coco2017_custom/compute/runs.csv
 e1_llavaov7b_s1|WAIT:llava-hf/llava-onevision-qwen2-7b-ov-hf;DSEEDS=1 bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_e1
 e1_llavaov7b_s2|WAIT:llava-hf/llava-onevision-qwen2-7b-ov-hf;DSEEDS=2 bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_e1
 e1_llavaov7b_s3|WAIT:llava-hf/llava-onevision-qwen2-7b-ov-hf;DSEEDS=3 bash logs/queue_gen.sh llava-onevision-7b llavaov7b coco_e1
