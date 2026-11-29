@@ -1,0 +1,36 @@
+{
+ "cmd": "train",
+ "model": "internvl3-8b",
+ "teacher": "results/coco2017_custom/raw/coco2017_s3_teacher_internvl8b.csv",
+ "train_q": "data/splits/coco2017_seed3/train.jsonl",
+ "config": "configs/default.yaml",
+ "loss": "both",
+ "out_dir": "ckpt/coco2017_s3_B_internvl8b_both",
+ "r": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "lr": 0.0001,
+ "epochs": 1,
+ "group": 8,
+ "margin": 0.1,
+ "rank_weight": 1.0,
+ "seed": 3,
+ "grad_ckpt": false,
+ "max_steps": 0,
+ "device": "cuda",
+ "stats": {
+  "exists": {
+   "mu_t": -0.25829906249999995,
+   "sd_t": 7.039623403735531,
+   "mu_b": -1.8520607483386993,
+   "sd_b": 8.207573575680827
+  },
+  "forall": {
+   "mu_t": -5.360555349999999,
+   "sd_t": 4.60199732743706,
+   "mu_b": 0.8675167679786682,
+   "sd_b": 3.4679257360404123
+  }
+ },
+ "lora_regex": ".*language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)"
+}
