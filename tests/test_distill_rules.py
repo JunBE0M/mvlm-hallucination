@@ -105,3 +105,29 @@ def test_cli_choices():
     assert D.TEACHER_RULES == ("m2min", "m2mean", "gt", "m1min")
     with pytest.raises(SystemExit):
         D.main(["train", "--model", "x", "--teacher", "t.csv", "--out_dir", "o", "--teacher_rule", "nope"])
+
+
+# ------------------------------------------------------------------ loss ce (일반 SFT 기준선)
+def test_answer_token_id():
+    assert D.answer_token_id("Yes", 9454, 2753) == 9454
+    assert D.answer_token_id("No", 9454, 2753) == 2753
+    with pytest.raises(ValueError):
+        D.answer_token_id("yes", 9454, 2753)
+
+
+def test_answer_ce_is_full_vocab_nll():
+    torch = pytest.importorskip("torch")
+    g = torch.Generator().manual_seed(0)
+    logits = torch.randn(1000, generator=g).to(torch.bfloat16)          # 모델 lm_head 출력처럼 bf16
+    for tgt in (3, 999):
+        want = -torch.log_softmax(logits.float(), dim=-1)[tgt]
+        assert torch.allclose(D.answer_ce(logits, tgt), want, atol=1e-6)
+    x = torch.zeros(1000, requires_grad=True)                            # 그래디언트가 logits 로 흐름
+    D.answer_ce(x, 5).backward()
+    assert x.grad[5] < 0 and x.grad.sum().abs() < 1e-6
+
+
+def test_loss_choices():
+    assert D.LOSSES == ("mse", "rank", "both", "ce")
+    with pytest.raises(SystemExit):
+        D.main(["train", "--model", "x", "--teacher", "t.csv", "--out_dir", "o", "--loss", "nope"])
