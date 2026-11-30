@@ -239,6 +239,54 @@ def test_unseen_rule(coco_dir):
     assert a["chosen"] == b["chosen"]
 
 
+def test_build_unseen_adds_split_without_touching_others(coco_dir, tmp_path):
+    do_build(coco_dir, tmp_path, seeds=[1])
+    d = tmp_path / "coco2017_seed1"
+    before = json.loads((d / "manifest.json").read_text())
+    S.build_unseen(seeds=[1], ann_dir=coco_dir, out_root=tmp_path, Ns=[2, 4], n_per_type=2)
+    m = json.loads((d / "manifest.json").read_text())
+    assert S.check(d / "manifest.json") == []
+    for k in ("train", "val", "test", "test_extN"):                          # 기존 split 은 그대로
+        assert m["splits"][k] == before["splits"][k]
+    s = m["splits"][S.UNSEEN_SPLIT]
+    chosen = before["unseen_class"]["chosen"]
+    assert s["classes"] == chosen and not set(chosen) & set(CLASSES)
+    recs = read_jsonl(d / f"{S.UNSEEN_SPLIT}.jsonl")
+    assert Counter((q["cls"], q["N"], q["qtype"]) for q in recs) == Counter(
+        {(c, N, t): 2 for c in chosen for N in [2, 4] for t in QTYPES})
+    assert all(q["qid"].startswith(f"coco2017-s1-{S.UNSEEN_SPLIT}-") for q in recs)
+    assert all(p.startswith("val2017/") for q in recs for p in q["image_paths"])
+    assert not {i for q in recs for i in q["image_ids"]} & MIH_IDS
+    assert m["unseen_class"]["status"].startswith("questions generated")
+
+
+def test_build_unseen_is_deterministic_and_rerunnable(coco_dir, tmp_path):
+    do_build(coco_dir, tmp_path, seeds=[1])
+    a = S.build_unseen(seeds=[1], ann_dir=coco_dir, out_root=tmp_path, Ns=[2], n_per_type=2)
+    b = S.build_unseen(seeds=[1], ann_dir=coco_dir, out_root=tmp_path, Ns=[2], n_per_type=2)   # 다시 해도 같은 문항
+    assert a[1]["splits"][S.UNSEEN_SPLIT]["sha256"] == b[1]["splits"][S.UNSEEN_SPLIT]["sha256"]
+    assert S.check(tmp_path / "coco2017_seed1" / "manifest.json") == []
+
+
+def test_build_unseen_rejects_other_annotation(coco_dir, tmp_path):
+    do_build(coco_dir, tmp_path, seeds=[1])
+    other = tmp_path / "ann"
+    other.mkdir()
+    write_fake_coco(other / "instances_val2017.json", range(100001, 100301))
+    with pytest.raises(ValueError, match="sha256"):
+        S.build_unseen(seeds=[1], ann_dir=other, out_root=tmp_path)
+
+
+def test_check_flags_unseen_class_overlap(coco_dir, tmp_path):
+    do_build(coco_dir, tmp_path, seeds=[1])
+    S.build_unseen(seeds=[1], ann_dir=coco_dir, out_root=tmp_path, Ns=[2], n_per_type=2)
+    p = tmp_path / "coco2017_seed1" / "manifest.json"
+    m = json.loads(p.read_text())
+    m["splits"][S.UNSEEN_SPLIT]["classes"] = m["splits"][S.UNSEEN_SPLIT]["classes"] + ["cat"]
+    p.write_text(json.dumps(m))
+    assert any("overlap main classes" in e for e in S.check(p))
+
+
 def test_mihbench_ids(coco_dir):
     assert S.mihbench_coco_ids(coco_dir / "mih" / "Questions") == MIH_IDS
     with pytest.raises(FileNotFoundError):

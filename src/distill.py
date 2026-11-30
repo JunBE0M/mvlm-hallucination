@@ -9,19 +9,28 @@
         --out_dir ckpt/B_qwen7b_both
     # 4) 평가: 기존 스크립트에 --adapter (run_eval / per_image / isolated), 분석은 src.distill_eval (CPU)
 
+    # 대조군 학생 (docs/b_controls.md): teacher 규칙만 바꾸고 나머지는 같다
+    python -m src.distill train ... --teacher_rule m2mean            # ∀ 평균 / ∃ max (∀ 연산자만 다름)
+    python -m src.distill train ... --teacher_rule gt                # 정답 Yes +1 / No -1
+    python -m src.distill train ... --teacher_rule m1min --teacher_m1 <m1_agg csv>   # M1 단일 사진 ∀ min / ∃ max
+
 설계
-  - 라벨(answer)은 쓰지 않는다. 문항의 양화사(∀/∃, 질문 문장에서 알 수 있음)로 teacher 집계(min/max)만 고른다.
+  - 라벨(answer)은 쓰지 않는다 (기본 규칙 m2min). 문항의 양화사(∀/∃, 질문 문장에서 알 수 있음)로 teacher 집계(min/max)만 고른다.
+    대조군 규칙 gt 만 라벨을 쓴다. 규칙이 달라도 학습 문항과 그 순서는 같다 (묶음 순서까지 같음).
   - student 점수 m_s = (W_yes - W_no)·h_last  (lm_head 는 fp32, 실제 forward 와 같은 경로: model.model(...)[0][:, -1]).
   - 정규화: 양화사 family(∀/∃)별로 학습셋에서 teacher t 의 (μ_t, σ_t), base m(=teacher csv 의 m_full)의 (μ_b, σ_b)를 고정.
       z_t = (t - μ_t)/σ_t,  z_s = (m_s - μ_b)/σ_b
     (a) mse : mean (z_s - z_t)^2
     (b) rank: 같은 (family, N) 묶음 G개 안에서 z_t_i - z_t_j > margin 인 쌍에 RankNet log(1 + exp(-(z_s_i - z_s_j)))
     (c) both: (a) + (b)
+    (d) ce  : 일반 SFT 기준선 (docs/b_controls.md). 첫 답 위치에서 정답 토큰("Yes"/"No")의 전체 vocab cross-entropy.
+              teacher 점수와 정규화는 쓰지 않는다 (teacher csv 는 학습 문항과 묶음 순서를 맞추는 데만 쓴다).
+              logits = model.lm_head(h_last) (bf16 출력을 fp32 로 바꿔 CE).
   - 한 optimizer step = 같은 (family, N) 의 문항 G개 (rank 손실용). 문항마다 forward(그래프 유지) 후 한 번에 backward.
   - LoRA: 정규식으로 model.language_model.layers.*.{q,k,v,o}_proj, mlp.{gate,up,down}_proj 만.
     (Qwen2.5-VL 비전 블록도 mlp.gate_proj/up_proj/down_proj 라는 같은 이름을 쓰므로 이름 목록으로 지정하면 안 됨 — 직접 확인)
   - attention 은 sdpa (eager 금지). GPU 단독 사용 + checkpointing 없음이 기본 (--grad_ckpt 로 켬).
-  - 7B 는 G=8 문항 그래프를 동시에 들면 OOM -> rank/both 는 2-pass, mse 는 1-pass (train() 주석).
+  - 7B 는 G=8 문항 그래프를 동시에 들면 OOM -> rank/both 는 2-pass, mse·ce 는 1-pass (train() 주석).
 """
 from __future__ import annotations
 
@@ -41,6 +50,24 @@ CLASSES = ["cat", "dog", "horse", "elephant", "giraffe", "zebra", "car", "bus", 
 SPLIT_PATH = "results/novelty/B_split.json"
 LORA_REGEX = r".*language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)"
 TRAIN_LOG_COLS = ["step", "epoch", "family", "N", "loss", "mse", "rank", "n_pairs", "lr", "sec"]
+TEACHER_RULES = ("m2min", "m2mean", "gt", "m1min")
+LOSSES = ("mse", "rank", "both", "ce")
+
+
+def answer_token_id(answer: str, yes_id: int, no_id: int) -> int:
+    """loss ce 의 목표 토큰. 정답이 Yes / No 가 아니면 오류."""
+    if answer == "Yes":
+        return yes_id
+    if answer == "No":
+        return no_id
+    raise ValueError(f"answer must be 'Yes' or 'No', got {answer!r}")
+
+
+def answer_ce(logits, target_id: int):
+    """첫 답 위치 logits [V] 에서 목표 토큰의 전체 vocab cross-entropy (fp32)."""
+    import torch
+    import torch.nn.functional as F
+    return F.cross_entropy(logits.float()[None], torch.tensor([target_id], device=logits.device))
 
 
 def family(qtype: str) -> str:
@@ -66,14 +93,39 @@ def split(args):
 
 
 # ------------------------------------------------------------------ train
-def teacher_table(path, train_q):
+def teacher_targets(T, qs, rule: str = "m2min", m1=None) -> list[float]:
+    """학생이 따라갈 목표 t (T 의 행 순서 그대로). docs/b_controls.md
+      m2min : M2 사진별 점수의 ∀ min / ∃ max (기본, 기존 B. 라벨 미사용)
+      m2mean: M2 사진별 점수의 ∀ 평균 / ∃ max. m2min 과 증거가 같고 ∀ 연산자만 다른 대조군
+      gt    : 정답 Yes +1 / No -1 (qs 의 answer). 라벨을 쓰는 대조군
+      m1min : M1(사진 한 장씩 단일 질문) 집계의 ∀ m_min / ∃ m_max. m1 = m1_agg DataFrame (라벨 미사용)"""
+    if rule == "m2min":
+        return [min(v) if f == "forall" else max(v) for v, f in zip(T.m_list, T.fam)]
+    if rule == "m2mean":
+        return [float(np.mean(v)) if f == "forall" else max(v) for v, f in zip(T.m_list, T.fam)]
+    if rule == "gt":
+        return [1.0 if qs[q]["answer"] == "Yes" else -1.0 for q in T.qid]
+    if rule == "m1min":
+        if m1 is None:
+            raise ValueError("teacher_rule m1min 에는 M1 집계 csv (--teacher_m1) 가 필요하다")
+        M = m1.drop_duplicates("qid").set_index("qid")
+        miss = [q for q in T.qid if q not in M.index]
+        if miss:   # 건너뛰면 학습 문항과 묶음 순서가 다른 규칙과 달라진다
+            raise ValueError(f"M1 점수가 없는 학습 문항 {len(miss)}개 (예: {miss[:3]})")
+        return [float(M.m_min[q]) if f == "forall" else float(M.m_max[q]) for q, f in zip(T.qid, T.fam)]
+    raise ValueError(f"unknown teacher_rule {rule!r} (choices: {TEACHER_RULES})")
+
+
+def teacher_table(path, train_q, rule="m2min", m1_path=None):
+    """path: M2 teacher csv (src.isolated --mode post, train 문항). 학습 문항과 순서, 학생 정규화 기준(m_full)은
+    규칙과 무관하게 이 파일에서 정한다. 목표 t 만 rule 로 바뀐다."""
     import pandas as pd
     T = pd.read_csv(path)
     T["m_list"] = T.m_list.map(json.loads)
     T["fam"] = T.qtype.map(family)
-    T["t"] = [min(v) if f == "forall" else max(v) for v, f in zip(T.m_list, T.fam)]
     qs = {q["qid"]: q for q in read_jsonl(train_q)}
     T = T[T.qid.isin(qs)].reset_index(drop=True)
+    T["t"] = teacher_targets(T, qs, rule, pd.read_csv(m1_path) if m1_path else None)
     stats = {}
     for f, g in T.groupby("fam"):
         stats[f] = dict(mu_t=float(g.t.mean()), sd_t=float(g.t.std()), mu_b=float(g.m_full.mean()), sd_b=float(g.m_full.std()))
@@ -114,8 +166,10 @@ def train(args):
     rng = random.Random(args.seed)
     cfg = load_config(args.config)
     mc = cfg["model"]
-    T, qs, stats = teacher_table(args.teacher, args.train_q)
-    print(f"{len(T)} training questions; stats {json.dumps(stats)}", flush=True)
+    T, qs, stats = teacher_table(args.teacher, args.train_q, args.teacher_rule, args.teacher_m1)
+    print(f"{len(T)} training questions; teacher_rule {args.teacher_rule}; stats {json.dumps(stats)}", flush=True)
+    if args.loss == "ce":
+        print("loss ce: 목표 = 정답 토큰 (teacher 점수·정규화는 쓰지 않고 문항·묶음 순서만 teacher csv 를 따른다)", flush=True)
     os.makedirs(args.out_dir, exist_ok=True)
     json.dump(dict(vars(args), stats=stats, lora_regex=LORA_REGEX), open(f"{args.out_dir}/train_config.json", "w"),
               indent=1)
@@ -140,11 +194,16 @@ def train(args):
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warm) * max(0.0, 0.5 * (1 + math.cos(math.pi * min(1.0, s / total)))))
 
-    def student_m(q):
+    yes_id, no_id = vlm.answer_tokens.yes, vlm.answer_tokens.no
+
+    def student_h(q):
+        """첫 답 토큰을 예측하는 위치의 마지막 hidden [d]."""
         images = load_images(q["image_paths"], cfg["coco"]["root"])
         inputs = vlm.build_inputs(images, q["question"])
-        h = model.model(**inputs, use_cache=False)[0][0, -1]
-        return h.float() @ w_diff
+        return model.model(**inputs, use_cache=False)[0][0, -1]
+
+    def student_m(q):
+        return student_h(q).float() @ w_diff
 
     log = ResumableCsvWriter(f"{args.out_dir}/train_log.csv", TRAIN_LOG_COLS, key="step", flush_every=10)
     step, t0 = 0, time.time()
@@ -152,6 +211,23 @@ def train(args):
     for ep in range(args.epochs):
         for f, N, ids in make_groups(T, args.group, rng):
             st = stats[f]
+            if args.loss == "ce":    # 문항별 독립 -> mse 와 같은 1-pass (평균이므로 1/G). 로그의 loss = 묶음 평균 CE
+                opt.zero_grad(set_to_none=True)
+                tot = 0.0
+                for i in ids:
+                    q = qs[T.qid[i]]
+                    l = answer_ce(model.lm_head(student_h(q)), answer_token_id(q["answer"], yes_id, no_id)) / len(ids)
+                    l.backward()
+                    tot += float(l.detach())
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+                opt.step(); sched.step(); step += 1
+                log.write(dict(step=step, epoch=ep, family=f, N=N, loss=tot, mse=0.0, rank=0.0,
+                               n_pairs=0, lr=sched.get_last_lr()[0], sec=round(time.time() - t0, 1)))
+                if args.max_steps and step >= args.max_steps:
+                    break
+                if step % 25 == 0:
+                    print(f"ep {ep} step {step}/{total} ce {tot:.4f} {(time.time() - t0) / step:.2f}s/step", flush=True)
+                continue
             # 2-pass (메모리 = 문항 1개): ① grad 없이 G 개 z_s -> 손실의 ∂L/∂z_s,
             # ② 문항마다 다시 forward 해 (z_s_i · g_i) 를 backward. 그래디언트는 한 번에 backward 한 것과 같다
             # (pass 1 은 eval 모드라 LoRA dropout 마스크만 다르다). 7B 에서 8 문항 그래프를 동시에 들면 OOM.
@@ -217,7 +293,10 @@ def main(argv=None):
     t.add_argument("--teacher", required=True)
     t.add_argument("--train_q", default="data/s1_train.jsonl")
     t.add_argument("--config", default="configs/default.yaml")
-    t.add_argument("--loss", choices=["mse", "rank", "both"], default="both")
+    t.add_argument("--loss", choices=LOSSES, default="both", help="ce = 정답 토큰 cross-entropy (일반 SFT 기준선)")
+    t.add_argument("--teacher_rule", choices=TEACHER_RULES, default="m2min",
+                   help="학생 목표 (docs/b_controls.md). m2min = 기존 B")
+    t.add_argument("--teacher_m1", default=None, help="teacher_rule m1min 일 때 M1 집계 csv (train 문항)")
     t.add_argument("--out_dir", required=True)
     t.add_argument("--r", type=int, default=16)
     t.add_argument("--alpha", type=int, default=32)

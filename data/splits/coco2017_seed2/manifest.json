@@ -13330,10 +13330,99 @@
     }
    },
    "sha256": "437901922f8b384bd7e85e4312aa1a9589d173bfa80b12989349e4cfc9d33ff7"
+  },
+  "test_unseen": {
+   "source": "val2017",
+   "pool": null,
+   "Ns": [
+    2,
+    4,
+    6,
+    8
+   ],
+   "n_per_type": 10,
+   "classes": [
+    "cake",
+    "fork",
+    "kite",
+    "skis",
+    "wine glass"
+   ],
+   "role": "unseen-class generalization (classes never used in train/val)",
+   "created_by": "python -m src.splits unseen",
+   "git_head": "8891cf1b060a371cafdc9e7f15bff888fbfb5645",
+   "question_seed": "coco2017-s2-test_unseen",
+   "file": "data/splits/coco2017_seed2/test_unseen.jsonl",
+   "n_questions": 800,
+   "n_unique_images": 1951,
+   "regenerated_cells": [],
+   "odd_position_counts": {
+    "forall_no": {
+     "2": [
+      23,
+      27
+     ],
+     "4": [
+      15,
+      12,
+      12,
+      11
+     ],
+     "6": [
+      8,
+      4,
+      8,
+      12,
+      6,
+      12
+     ],
+     "8": [
+      9,
+      10,
+      5,
+      4,
+      5,
+      7,
+      3,
+      7
+     ]
+    },
+    "exists_yes": {
+     "2": [
+      27,
+      23
+     ],
+     "4": [
+      11,
+      12,
+      8,
+      19
+     ],
+     "6": [
+      6,
+      7,
+      15,
+      6,
+      10,
+      6
+     ],
+     "8": [
+      6,
+      7,
+      10,
+      6,
+      2,
+      7,
+      4,
+      8
+     ]
+    }
+   },
+   "sha256": "0ab8704d2e68e38d88f9ffb28a44db837b7044919f553a2f3e3a25b404e40acb"
   }
  },
  "unseen_class": {
-  "status": "deferred (classes fixed now, questions generated later)",
+  "status": "questions generated (test_unseen.jsonl, python -m src.splits unseen)",
   "rule": "COCO classes not in main 20 with val2017 present count >= min over main classes and median max-bbox-area ratio within [min, max] of main-class medians; random.Random(seed).sample(eligible, n)",
   "min_count": 83,
   "median_area_range": [

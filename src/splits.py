@@ -3,8 +3,10 @@
     python -m src.splits build  [--seeds 1 2 3]                         # 이미지 풀 선택 + 문항 생성 + manifest
     python -m src.splits check  [--seeds 1 2 3]                         # sha256, 문항 수, 칸 균등, 중복, 이미지 분리 검증
     python -m src.splits images [--seeds 1 2 3] [--splits train val]    # 필요한 이미지 경로 목록 (다운로드용)
+    python -m src.splits unseen [--seeds 1 2 3]                         # 기존 seed 폴더에 test_unseen.jsonl 추가 + check
 
 출력: data/splits/coco2017_seed{K}/ 에 manifest.json, train.jsonl, val.jsonl, test.jsonl, test_extN.jsonl
+      (+ unseen 명령으로 test_unseen.jsonl. build 를 다시 하면 manifest 가 새로 써지므로 unseen 도 다시 한다)
 이미지 출처는 COCO 2017 (train2017 / val2017) 뿐이다. COCO 2014 는 출처로 쓰지 않는다
 (2017 은 2014 와 같은 사진을 다시 나눈 것이라 이미지 id 가 같다. 아래 MIHBench 제외에서만 2014 파일명을 id 로 바꿔 쓴다).
 seed K 하나 안에서 (문항 생성 규칙은 src/data.py 의 generate_questions 를 그대로 쓴다):
@@ -26,7 +28,10 @@ seed K 하나 안에서 (문항 생성 규칙은 src/data.py 의 generate_questi
   - bundle(같은 클래스·유형의 같은 이미지 조합)은 seed 하나 안에서 한 번만 나온다. 중복이 생긴 (클래스, N) 칸만
     seed 문자열에 접미사("r1" 등)를 붙여 다시 뽑고 manifest 에 기록한다.
   - qid / pair_id 앞에 "coco2017-s{K}-{split}-" 을 붙인다.
-  - test-unseen-class 는 선택 규칙과 그 규칙으로 고른 클래스만 manifest 에 기록한다 (seed 와 무관하게 같은 5개, 문항은 나중에).
+  - test-unseen-class 는 build 때 선택 규칙과 그 규칙으로 고른 클래스만 manifest 에 기록한다 (seed 와 무관하게 같은 5개).
+    문항은 unseen 명령으로 따로 만든다 (2026-11-30, docs/b_controls.md):
+    test_unseen  COCO val2017 전체 (MIHBench 제외, test 와 같은 출처), 고른 5개 클래스, N 2·4·6·8, 칸당 10 -> 800
+    기존 split 파일은 바꾸지 않고 manifest 의 splits 에 test_unseen 항목만 더한다.
 """
 from __future__ import annotations
 
@@ -58,6 +63,8 @@ POOLS = {   # train2017 에서 이 순서로 뽑는다 (val 은 train 과 겹치
 NS_MAIN = [2, 4, 6, 8]
 NS_EXT = [10, 12, 14]
 UNSEEN = {"n": 5, "seed": f"{NAME}-unseen"}
+UNSEEN_SPLIT = "test_unseen"
+UNSEEN_PER_TYPE = 10
 ODD_POSITION = "random"                        # 한 장만 다른 사진의 자리 배정 방식 (data.odd_positions)
 ODD_KEYS = {"forall_no": "absent_positions", "exists_yes": "present_positions"}
 MIN_EXPECTED = 5                               # 자리당 기대 문항 수가 이 이상인 칸만 빈 자리를 검사
@@ -337,6 +344,49 @@ def build(seeds=SEEDS, ann_dir="annotations", out_root=OUT_ROOT, mih_dir=MIH_DIR
     return out
 
 
+def build_unseen(seeds=SEEDS, ann_dir="annotations", out_root=OUT_ROOT, Ns=NS_MAIN,
+                 n_per_type=UNSEEN_PER_TYPE) -> dict[int, dict]:
+    """기존 seed 폴더에 test_unseen.jsonl 을 더한다. 기존 split 파일은 그대로 두고 manifest 의 splits 에 항목만 추가한다.
+    클래스는 manifest 의 unseen_class.chosen, 이미지는 val2017 에서 manifest 의 MIHBench 사진을 뺀 전체 (test 와 같은 출처).
+    문항 seed 문자열은 "coco2017-s{K}-test_unseen". val2017 annotation 은 manifest 에 기록된 sha256 과 같아야 한다."""
+    ann = Path(ann_dir) / "instances_val2017.json"
+    sha = sha256_file(ann)
+    index = load_coco_index(ann)
+    head = _git_head()
+    out = {}
+    for seed in seeds:
+        d = seed_dir(seed, out_root)
+        mpath = d / "manifest.json"
+        m = json.load(open(mpath, encoding="utf-8"))
+        if m["annotations"]["val2017"]["sha256"] != sha:
+            raise ValueError(f"{ann} 의 sha256 이 {mpath} 기록과 다르다")
+        classes = list(m["unseen_class"]["chosen"])
+        mih = set(m["mihbench_excluded"]["image_ids"])
+        val_index = restrict_index(index, set(index.images) - mih)
+        seen = {bundle_key(q) for name, s in m["splits"].items() if name != UNSEEN_SPLIT for q in read_jsonl(s["file"])}
+        qseed = f"{NAME}-s{seed}-{UNSEEN_SPLIT}"
+        cfg = make_cfg(classes, m["templates"], Ns, n_per_type, qseed, "val2017")
+        recs, regen = generate_split(val_index, cfg, seen)
+        add_prefix(recs, seed, UNSEEN_SPLIT)
+        path = d / f"{UNSEEN_SPLIT}.jsonl"
+        write_jsonl(recs, path)
+        m["splits"][UNSEEN_SPLIT] = {
+            "source": "val2017", "pool": None, "Ns": list(Ns), "n_per_type": n_per_type, "classes": classes,
+            "role": "unseen-class generalization (classes never used in train/val)",
+            "created_by": "python -m src.splits unseen", "git_head": head,
+            "question_seed": qseed, "file": str(path), "n_questions": len(recs),
+            "n_unique_images": len({i for q in recs for i in q["image_ids"]}),
+            "regenerated_cells": regen, "odd_position_counts": odd_position_counts(recs), "sha256": sha256_file(path),
+        }
+        m["unseen_class"]["status"] = f"questions generated ({UNSEEN_SPLIT}.jsonl, python -m src.splits unseen)"
+        with open(mpath, "w", encoding="utf-8") as f:
+            json.dump(m, f, ensure_ascii=False, indent=1)
+        print(f"{NAME}_seed{seed} {UNSEEN_SPLIT:10s} {len(recs):5d} questions  "
+              f"{m['splits'][UNSEEN_SPLIT]['n_unique_images']:5d} images  classes {classes}  -> {path}")
+        out[seed] = m
+    return out
+
+
 def _answer_ok(q: dict) -> bool:
     n_abs, n_pre = len(q["absent_positions"]), len(q["present_positions"])
     return {"forall_yes": n_abs == 0, "forall_no": n_abs == 1, "exists_yes": n_pre == 1,
@@ -371,8 +421,11 @@ def check(manifest_path) -> list[str]:
         recs = read_jsonl(path)
         if len(recs) != s["n_questions"]:
             errs.append(f"{split}: {len(recs)} questions, manifest says {s['n_questions']}")
+        cls_list = s.get("classes", m["classes"])      # test_unseen 만 클래스 목록이 따로 있다
+        if split == UNSEEN_SPLIT and set(cls_list) & set(m["classes"]):
+            errs.append(f"{split}: classes overlap main classes {sorted(set(cls_list) & set(m['classes']))}")
         cells = Counter((q["cls"], q["N"], q["qtype"]) for q in recs)
-        expect = Counter({(c, N, t): s["n_per_type"] for c in m["classes"] for N in s["Ns"] for t in QTYPES})
+        expect = Counter({(c, N, t): s["n_per_type"] for c in cls_list for N in s["Ns"] for t in QTYPES})
         if cells != expect:
             errs.append(f"{split}: per-cell counts differ from {s['n_per_type']} per (class, N, type)")
         for qtype, N, empty in missing_positions(odd_position_counts(recs)):
@@ -431,10 +484,16 @@ def main(argv=None):
     i.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     i.add_argument("--splits", nargs="+", default=["train", "val"])
     i.add_argument("--out_root", default=str(OUT_ROOT))
+    u = sub.add_parser("unseen")
+    u.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
+    u.add_argument("--ann_dir", default="annotations")
+    u.add_argument("--out_root", default=str(OUT_ROOT))
     args = ap.parse_args(argv)
     if args.cmd == "build":
         build(args.seeds, args.ann_dir, args.out_root, args.mih_dir, args.no_mihbench)
-    if args.cmd in ("build", "check"):
+    if args.cmd == "unseen":
+        build_unseen(args.seeds, args.ann_dir, args.out_root)
+    if args.cmd in ("build", "check", "unseen"):
         bad = 0
         for seed in args.seeds:
             errs = check(seed_dir(seed, args.out_root) / "manifest.json")
