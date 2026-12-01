@@ -1,0 +1,61 @@
+tag,method,N,acc
+qwen3b,base,2,0.7467
+qwen3b,base,4,0.6350
+qwen3b,base,6,0.5683
+qwen3b,base,8,0.5333
+qwen3b,DAB(α=.5),2,0.7467
+qwen3b,DAB(α=.5),4,0.6350
+qwen3b,DAB(α=.5),6,0.5733
+qwen3b,DAB(α=.5),8,0.5333
+qwen3b,M1 (per-image),2,0.8967
+qwen3b,M1 (per-image),4,0.8650
+qwen3b,M1 (per-image),6,0.8200
+qwen3b,M1 (per-image),8,0.7900
+qwen3b,Ours w/o ∃-readout,2,0.6783
+qwen3b,Ours w/o ∃-readout,4,0.5183
+qwen3b,Ours w/o ∃-readout,6,0.5067
+qwen3b,Ours w/o ∃-readout,8,0.5017
+qwen3b,Ours,2,0.8733
+qwen3b,Ours,4,0.8133
+qwen3b,Ours,6,0.7300
+qwen3b,Ours,8,0.7000
+qwen7b,base,2,0.7517
+qwen7b,base,4,0.7000
+qwen7b,base,6,0.6383
+qwen7b,base,8,0.6100
+qwen7b,DAB(α=.5),2,0.7317
+qwen7b,DAB(α=.5),4,0.7033
+qwen7b,DAB(α=.5),6,0.6283
+qwen7b,DAB(α=.5),8,0.6083
+qwen7b,M1 (per-image),2,0.8850
+qwen7b,M1 (per-image),4,0.8467
+qwen7b,M1 (per-image),6,0.7833
+qwen7b,M1 (per-image),8,0.7650
+qwen7b,Ours w/o ∃-readout,2,0.7717
+qwen7b,Ours w/o ∃-readout,4,0.5450
+qwen7b,Ours w/o ∃-readout,6,0.5200
+qwen7b,Ours w/o ∃-readout,8,0.5167
+qwen7b,Ours,2,0.8817
+qwen7b,Ours,4,0.8283
+qwen7b,Ours,6,0.7550
+qwen7b,Ours,8,0.7550
+internvl8b,base,2,0.8733
+internvl8b,base,4,0.6717
+internvl8b,base,6,0.6300
+internvl8b,base,8,0.5967
+internvl8b,DAB(α=.5),2,0.8683
+internvl8b,DAB(α=.5),4,0.6367
+internvl8b,DAB(α=.5),6,0.6183
+internvl8b,DAB(α=.5),8,0.5767
+internvl8b,M1 (per-image),2,0.9400
+internvl8b,M1 (per-image),4,0.9317
+internvl8b,M1 (per-image),6,0.8917
+internvl8b,M1 (per-image),8,0.8733
+internvl8b,Ours w/o ∃-readout,2,0.7617
+internvl8b,Ours w/o ∃-readout,4,0.6617
+internvl8b,Ours w/o ∃-readout,6,0.5800
+internvl8b,Ours w/o ∃-readout,8,0.5717
+internvl8b,Ours,2,0.9083
+internvl8b,Ours,4,0.8983
+internvl8b,Ours,6,0.8433
+internvl8b,Ours,8,0.8217
