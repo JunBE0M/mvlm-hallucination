@@ -13,6 +13,9 @@
     python -m src.distill train ... --teacher_rule m2mean            # ∀ 평균 / ∃ max (∀ 연산자만 다름)
     python -m src.distill train ... --teacher_rule gt                # 정답 Yes +1 / No -1
     python -m src.distill train ... --teacher_rule m1min --teacher_m1 <m1_agg csv>   # M1 단일 사진 ∀ min / ∃ max
+    python -m src.distill train ... --teacher_rule m1mean --teacher_m1 <m1_agg csv>  # M1 단일 사진 ∀ 평균 / ∃ max
+    # 단일 사진 학생 (docs/single_image_control.md): src.single_train 이 만든 문항·teacher 형식 csv 를 그대로 넣는다
+    python -m src.distill train ... --teacher <single teacher csv> --train_q <single jsonl> --loss ce --group 40
 
 설계
   - 라벨(answer)은 쓰지 않는다 (기본 규칙 m2min). 문항의 양화사(∀/∃, 질문 문장에서 알 수 있음)로 teacher 집계(min/max)만 고른다.
@@ -50,7 +53,7 @@ CLASSES = ["cat", "dog", "horse", "elephant", "giraffe", "zebra", "car", "bus", 
 SPLIT_PATH = "results/novelty/B_split.json"
 LORA_REGEX = r".*language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)"
 TRAIN_LOG_COLS = ["step", "epoch", "family", "N", "loss", "mse", "rank", "n_pairs", "lr", "sec"]
-TEACHER_RULES = ("m2min", "m2mean", "gt", "m1min")
+TEACHER_RULES = ("m2min", "m2mean", "gt", "m1min", "m1mean")
 LOSSES = ("mse", "rank", "both", "ce")
 
 
@@ -98,21 +101,23 @@ def teacher_targets(T, qs, rule: str = "m2min", m1=None) -> list[float]:
       m2min : M2 사진별 점수의 ∀ min / ∃ max (기본, 기존 B. 라벨 미사용)
       m2mean: M2 사진별 점수의 ∀ 평균 / ∃ max. m2min 과 증거가 같고 ∀ 연산자만 다른 대조군
       gt    : 정답 Yes +1 / No -1 (qs 의 answer). 라벨을 쓰는 대조군
-      m1min : M1(사진 한 장씩 단일 질문) 집계의 ∀ m_min / ∃ m_max. m1 = m1_agg DataFrame (라벨 미사용)"""
+      m1min : M1(사진 한 장씩 단일 질문) 집계의 ∀ m_min / ∃ m_max. m1 = m1_agg DataFrame (라벨 미사용)
+      m1mean: M1 집계의 ∀ m_mean / ∃ m_max. m1min 과 증거가 같고 ∀ 연산자만 다른 대조군 (증거 출처 × 집계 규칙 2×2 의 M1·평균 칸)"""
     if rule == "m2min":
         return [min(v) if f == "forall" else max(v) for v, f in zip(T.m_list, T.fam)]
     if rule == "m2mean":
         return [float(np.mean(v)) if f == "forall" else max(v) for v, f in zip(T.m_list, T.fam)]
     if rule == "gt":
         return [1.0 if qs[q]["answer"] == "Yes" else -1.0 for q in T.qid]
-    if rule == "m1min":
+    if rule in ("m1min", "m1mean"):
         if m1 is None:
-            raise ValueError("teacher_rule m1min 에는 M1 집계 csv (--teacher_m1) 가 필요하다")
+            raise ValueError(f"teacher_rule {rule} 에는 M1 집계 csv (--teacher_m1) 가 필요하다")
         M = m1.drop_duplicates("qid").set_index("qid")
         miss = [q for q in T.qid if q not in M.index]
         if miss:   # 건너뛰면 학습 문항과 묶음 순서가 다른 규칙과 달라진다
             raise ValueError(f"M1 점수가 없는 학습 문항 {len(miss)}개 (예: {miss[:3]})")
-        return [float(M.m_min[q]) if f == "forall" else float(M.m_max[q]) for q, f in zip(T.qid, T.fam)]
+        fa = M.m_min if rule == "m1min" else M.m_mean       # ∀ 연산자만 다르다. ∃ 는 둘 다 max
+        return [float(fa[q]) if f == "forall" else float(M.m_max[q]) for q, f in zip(T.qid, T.fam)]
     raise ValueError(f"unknown teacher_rule {rule!r} (choices: {TEACHER_RULES})")
 
 
@@ -296,7 +301,7 @@ def main(argv=None):
     t.add_argument("--loss", choices=LOSSES, default="both", help="ce = 정답 토큰 cross-entropy (일반 SFT 기준선)")
     t.add_argument("--teacher_rule", choices=TEACHER_RULES, default="m2min",
                    help="학생 목표 (docs/b_controls.md). m2min = 기존 B")
-    t.add_argument("--teacher_m1", default=None, help="teacher_rule m1min 일 때 M1 집계 csv (train 문항)")
+    t.add_argument("--teacher_m1", default=None, help="teacher_rule m1min·m1mean 일 때 M1 집계 csv (train 문항)")
     t.add_argument("--out_dir", required=True)
     t.add_argument("--r", type=int, default=16)
     t.add_argument("--alpha", type=int, default=32)

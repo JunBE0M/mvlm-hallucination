@@ -2,7 +2,7 @@
 # 일반화 실험 큐 (2026-11-25, 4x RTX 4090 48GB).  bash logs/queue_gen.sh <model> <tag> [steps...]
 #   steps: e1 m1 m2 m0 var big m1big e3 lens m2big  (기본: e1 m1 m2 m0 var big m1big e3)
 #   COCO 2017 분할 steps: coco_e1 coco_m1 coco_m2 coco_dab coco_dabtune coco_teacher coco_train_<loss> coco_eval_<loss>
-#                         coco_ctrl_<rule>  (아래 coco 블록)
+#                         coco_ctrl_<rule> coco_single_<kind> coco_m1s_<이름>  (아래 coco 블록)
 cd /workspace/mvlm-hallucination
 source /venv/main/bin/activate
 export HF_HOME=/workspace/.hf_home
@@ -55,12 +55,26 @@ for s in $STEPS; do case $s in
   coco_train_*) L=${s#coco_train_}; for S in ${DSEEDS:-1 2 3}; do C=ckpt/coco2017_s${S}_B_${T}_$L
               trun src.distill train --model $M --teacher $CR/teacher/coco2017_s${S}_teacher_$T.csv --train_q data/splits/coco2017_seed$S/train.jsonl --loss $L --seed $S --out_dir $C
               mkdir -p $CC/train_logs; cp $C/train_log.csv $CC/train_logs/s${S}_${T}_$L.csv; cp $C/train_config.json $CC/train_logs/s${S}_${T}_$L.json; done ;;
-  #   대조군 학생 (docs/b_controls.md): teacher 규칙만 바꾸고 나머지는 coco_train_both 와 같다. rule: gt | m2mean | m1min
-  #   m1min 은 먼저 SPLITS=train coco_m1 으로 train M1 을 만든다. 평가는 coco_eval_both_<rule> (체크포인트 이름이 맞음)
+  #   대조군 학생 (docs/b_controls.md): teacher 규칙만 바꾸고 나머지는 coco_train_both 와 같다. rule: gt | m2mean | m1min | m1mean
+  #   m1min·m1mean 은 먼저 SPLITS=train coco_m1 으로 train M1 을 만든다. 평가는 coco_eval_both_<rule> (체크포인트 이름이 맞음)
   coco_ctrl_*) RU=${s#coco_ctrl_}; for S in ${DSEEDS:-1 2 3}; do C=ckpt/coco2017_s${S}_B_${T}_both_$RU
-              X=""; [ "$RU" = m1min ] && X="--teacher_m1 $CR/m1/coco2017_s${S}_m1_agg_train_$T.csv"
+              X=""; { [ "$RU" = m1min ] || [ "$RU" = m1mean ]; } && X="--teacher_m1 $CR/m1/coco2017_s${S}_m1_agg_train_$T.csv"
               trun src.distill train --model $M --teacher $CR/teacher/coco2017_s${S}_teacher_$T.csv --train_q data/splits/coco2017_seed$S/train.jsonl --loss both --teacher_rule $RU $X --seed $S --out_dir $C
               mkdir -p $CC/train_logs; cp $C/train_log.csv $CC/train_logs/s${S}_${T}_both_$RU.csv; cp $C/train_config.json $CC/train_logs/s${S}_${T}_both_$RU.json; done ;;
+  #   단일 사진 학생 (docs/single_image_control.md): 단일 사진 존재 질문만 정답 토큰 CE 로 학습. 학습 루프는 coco_train_ce 와 같다
+  #   kind: exp (노출 일치 16,000문항, 묶음 40) | cnt (문항 수 일치 3,200문항, 묶음 8). 둘 다 400 step. 먼저 SPLITS=train coco_m1
+  #   평가: coco_eval_single_<kind> (다중 사진), coco_m1s_single_<kind> (학생의 단일 사진 판독 = 조작 확인)
+  coco_single_*) K=${s#coco_single_}; G=8; [ "$K" = exp ] && G=40
+              for S in ${DSEEDS:-1 2 3}; do C=ckpt/coco2017_s${S}_B_${T}_single_$K
+              Q=data/splits/coco2017_seed$S/train_single_$K.jsonl; TC=$CR/teacher/coco2017_s${S}_teacher_single_${K}_$T.csv
+              run python -m src.single_train --train_q data/splits/coco2017_seed$S/train.jsonl --single $CR/m1/coco2017_s${S}_m1_single_train_$T.csv --kind $K --seed $S --out_q $Q --out_teacher $TC
+              trun src.distill train --model $M --teacher $TC --train_q $Q --loss ce --group $G --seed $S --out_dir $C
+              mkdir -p $CC/train_logs; cp $C/train_log.csv $CC/train_logs/s${S}_${T}_single_$K.csv; cp $C/train_config.json $CC/train_logs/s${S}_${T}_single_$K.json; done ;;
+  #   학생의 단일 사진 판독 (M1 을 학생 가중치로). 이름은 coco_eval 과 같은 체크포인트 이름 (예: single_exp, both, ce). 기본 split: test
+  coco_m1s_*) L=${s#coco_m1s_}; for S in ${DSEEDS:-1 2 3}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
+              for sp in ${SPLITS:-test}; do Q=data/splits/coco2017_seed$S/$sp.jsonl
+                trun src.per_image --model $M --adapter $A --questions $Q --out $CR/b/coco2017_s${S}_Bm1_single_${sp}_${T}_$L.csv
+                trun src.per_image --aggregate --questions $Q --single $CR/b/coco2017_s${S}_Bm1_single_${sp}_${T}_$L.csv --out $CR/b/coco2017_s${S}_Bm1_agg_${sp}_${T}_$L.csv; done; done ;;
   coco_eval_*) L=${s#coco_eval_}; for S in ${DSEEDS:-1 2 3}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
               for sp in ${SPLITS:-val}; do
                 trun src.run_eval --model $M --adapter $A --questions data/splits/coco2017_seed$S/$sp.jsonl --out $CR/b/coco2017_s${S}_B_e1_${sp}_${T}_$L.csv; done; done ;;
