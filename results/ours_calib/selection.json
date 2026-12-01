@@ -1,0 +1,10 @@
+{
+ "selected": "exq",
+ "val_forall_acc": {
+  "raw": 0.5926,
+  "otsu_pos": 0.7586,
+  "exq": 0.8253
+ },
+ "n_cells": 9,
+ "rule": "max mean val forall acc over model\u00d7seed; ties (<.005) -> earlier in ['raw', 'otsu_pos', 'exq']"
+}

@@ -1,0 +1,193 @@
+tag,method,split,n_absent,n,false_yes
+internvl8b,base,adversarial,0,16,0.2500
+internvl8b,base,adversarial,1,265,0.3132
+internvl8b,base,adversarial,2,105,0.0476
+internvl8b,base,adversarial,3,14,0.0000
+internvl8b,base,popular,0,2,1.0000
+internvl8b,base,popular,1,3,0.6667
+internvl8b,base,popular,2,50,0.0000
+internvl8b,base,popular,3,345,0.0000
+internvl8b,base,random,0,1,1.0000
+internvl8b,base,random,1,5,0.4000
+internvl8b,base,random,2,43,0.0000
+internvl8b,base,random,3,351,0.0000
+internvl8b,base,all3,0,19,0.3684
+internvl8b,base,all3,1,273,0.3187
+internvl8b,base,all3,2,198,0.0253
+internvl8b,base,all3,3,710,0.0000
+qwen3b,base,adversarial,0,16,0.1875
+qwen3b,base,adversarial,1,265,0.2340
+qwen3b,base,adversarial,2,105,0.1333
+qwen3b,base,adversarial,3,14,0.0000
+qwen3b,base,popular,0,2,1.0000
+qwen3b,base,popular,1,3,0.0000
+qwen3b,base,popular,2,50,0.0000
+qwen3b,base,popular,3,345,0.0000
+qwen3b,base,random,0,1,1.0000
+qwen3b,base,random,1,5,0.0000
+qwen3b,base,random,2,43,0.0000
+qwen3b,base,random,3,351,0.0000
+qwen3b,base,all3,0,19,0.3158
+qwen3b,base,all3,1,273,0.2271
+qwen3b,base,all3,2,198,0.0707
+qwen3b,base,all3,3,710,0.0000
+qwen7b,base,adversarial,0,16,0.0625
+qwen7b,base,adversarial,1,265,0.1283
+qwen7b,base,adversarial,2,105,0.0381
+qwen7b,base,adversarial,3,14,0.0000
+qwen7b,base,popular,0,2,1.0000
+qwen7b,base,popular,1,3,0.0000
+qwen7b,base,popular,2,50,0.0000
+qwen7b,base,popular,3,345,0.0000
+qwen7b,base,random,0,1,1.0000
+qwen7b,base,random,1,5,0.2000
+qwen7b,base,random,2,43,0.0000
+qwen7b,base,random,3,351,0.0000
+qwen7b,base,all3,0,19,0.2105
+qwen7b,base,all3,1,273,0.1282
+qwen7b,base,all3,2,198,0.0202
+qwen7b,base,all3,3,710,0.0000
+internvl8b,DAB(α=.5),adversarial,0,16,0.2500
+internvl8b,DAB(α=.5),adversarial,1,265,0.3547
+internvl8b,DAB(α=.5),adversarial,2,105,0.0571
+internvl8b,DAB(α=.5),adversarial,3,14,0.0000
+internvl8b,DAB(α=.5),popular,0,2,1.0000
+internvl8b,DAB(α=.5),popular,1,3,0.6667
+internvl8b,DAB(α=.5),popular,2,50,0.0000
+internvl8b,DAB(α=.5),popular,3,345,0.0000
+internvl8b,DAB(α=.5),random,0,1,1.0000
+internvl8b,DAB(α=.5),random,1,5,0.4000
+internvl8b,DAB(α=.5),random,2,43,0.0233
+internvl8b,DAB(α=.5),random,3,351,0.0000
+internvl8b,DAB(α=.5),all3,0,19,0.3684
+internvl8b,DAB(α=.5),all3,1,273,0.3590
+internvl8b,DAB(α=.5),all3,2,198,0.0354
+internvl8b,DAB(α=.5),all3,3,710,0.0000
+qwen3b,DAB(α=.5),adversarial,0,16,0.2500
+qwen3b,DAB(α=.5),adversarial,1,265,0.2377
+qwen3b,DAB(α=.5),adversarial,2,105,0.1143
+qwen3b,DAB(α=.5),adversarial,3,14,0.0000
+qwen3b,DAB(α=.5),popular,0,2,1.0000
+qwen3b,DAB(α=.5),popular,1,3,0.0000
+qwen3b,DAB(α=.5),popular,2,50,0.0000
+qwen3b,DAB(α=.5),popular,3,345,0.0000
+qwen3b,DAB(α=.5),random,0,1,1.0000
+qwen3b,DAB(α=.5),random,1,5,0.0000
+qwen3b,DAB(α=.5),random,2,43,0.0000
+qwen3b,DAB(α=.5),random,3,351,0.0000
+qwen3b,DAB(α=.5),all3,0,19,0.3684
+qwen3b,DAB(α=.5),all3,1,273,0.2308
+qwen3b,DAB(α=.5),all3,2,198,0.0606
+qwen3b,DAB(α=.5),all3,3,710,0.0000
+qwen7b,DAB(α=.5),adversarial,0,16,0.1250
+qwen7b,DAB(α=.5),adversarial,1,265,0.1358
+qwen7b,DAB(α=.5),adversarial,2,105,0.0476
+qwen7b,DAB(α=.5),adversarial,3,14,0.0000
+qwen7b,DAB(α=.5),popular,0,2,1.0000
+qwen7b,DAB(α=.5),popular,1,3,0.0000
+qwen7b,DAB(α=.5),popular,2,50,0.0000
+qwen7b,DAB(α=.5),popular,3,345,0.0000
+qwen7b,DAB(α=.5),random,0,1,1.0000
+qwen7b,DAB(α=.5),random,1,5,0.2000
+qwen7b,DAB(α=.5),random,2,43,0.0000
+qwen7b,DAB(α=.5),random,3,351,0.0000
+qwen7b,DAB(α=.5),all3,0,19,0.2632
+qwen7b,DAB(α=.5),all3,1,273,0.1355
+qwen7b,DAB(α=.5),all3,2,198,0.0253
+qwen7b,DAB(α=.5),all3,3,710,0.0000
+internvl8b,M1 (per-image),adversarial,0,16,0.5625
+internvl8b,M1 (per-image),adversarial,1,265,0.0868
+internvl8b,M1 (per-image),adversarial,2,105,0.0952
+internvl8b,M1 (per-image),adversarial,3,14,0.0000
+internvl8b,M1 (per-image),popular,0,2,1.0000
+internvl8b,M1 (per-image),popular,1,3,0.0000
+internvl8b,M1 (per-image),popular,2,50,0.0000
+internvl8b,M1 (per-image),popular,3,345,0.0000
+internvl8b,M1 (per-image),random,0,1,1.0000
+internvl8b,M1 (per-image),random,1,5,0.0000
+internvl8b,M1 (per-image),random,2,43,0.0000
+internvl8b,M1 (per-image),random,3,351,0.0000
+internvl8b,M1 (per-image),all3,0,19,0.6316
+internvl8b,M1 (per-image),all3,1,273,0.0842
+internvl8b,M1 (per-image),all3,2,198,0.0505
+internvl8b,M1 (per-image),all3,3,710,0.0000
+qwen3b,M1 (per-image),adversarial,0,16,0.4375
+qwen3b,M1 (per-image),adversarial,1,265,0.0189
+qwen3b,M1 (per-image),adversarial,2,105,0.0000
+qwen3b,M1 (per-image),adversarial,3,14,0.0000
+qwen3b,M1 (per-image),popular,0,2,1.0000
+qwen3b,M1 (per-image),popular,1,3,0.0000
+qwen3b,M1 (per-image),popular,2,50,0.0000
+qwen3b,M1 (per-image),popular,3,345,0.0000
+qwen3b,M1 (per-image),random,0,1,1.0000
+qwen3b,M1 (per-image),random,1,5,0.0000
+qwen3b,M1 (per-image),random,2,43,0.0000
+qwen3b,M1 (per-image),random,3,351,0.0000
+qwen3b,M1 (per-image),all3,0,19,0.5263
+qwen3b,M1 (per-image),all3,1,273,0.0183
+qwen3b,M1 (per-image),all3,2,198,0.0000
+qwen3b,M1 (per-image),all3,3,710,0.0000
+qwen7b,M1 (per-image),adversarial,0,16,0.4375
+qwen7b,M1 (per-image),adversarial,1,265,0.0075
+qwen7b,M1 (per-image),adversarial,2,105,0.0000
+qwen7b,M1 (per-image),adversarial,3,14,0.0000
+qwen7b,M1 (per-image),popular,0,2,0.5000
+qwen7b,M1 (per-image),popular,1,3,0.0000
+qwen7b,M1 (per-image),popular,2,50,0.0000
+qwen7b,M1 (per-image),popular,3,345,0.0000
+qwen7b,M1 (per-image),random,0,1,1.0000
+qwen7b,M1 (per-image),random,1,5,0.0000
+qwen7b,M1 (per-image),random,2,43,0.0000
+qwen7b,M1 (per-image),random,3,351,0.0000
+qwen7b,M1 (per-image),all3,0,19,0.4737
+qwen7b,M1 (per-image),all3,1,273,0.0073
+qwen7b,M1 (per-image),all3,2,198,0.0000
+qwen7b,M1 (per-image),all3,3,710,0.0000
+internvl8b,Ours,adversarial,0,16,0.0000
+internvl8b,Ours,adversarial,1,265,0.0000
+internvl8b,Ours,adversarial,2,105,0.0000
+internvl8b,Ours,adversarial,3,14,0.0000
+internvl8b,Ours,popular,0,2,0.0000
+internvl8b,Ours,popular,1,3,0.0000
+internvl8b,Ours,popular,2,50,0.0000
+internvl8b,Ours,popular,3,345,0.0000
+internvl8b,Ours,random,0,1,1.0000
+internvl8b,Ours,random,1,5,0.0000
+internvl8b,Ours,random,2,43,0.0000
+internvl8b,Ours,random,3,351,0.0000
+internvl8b,Ours,all3,0,19,0.0526
+internvl8b,Ours,all3,1,273,0.0000
+internvl8b,Ours,all3,2,198,0.0000
+internvl8b,Ours,all3,3,710,0.0000
+qwen3b,Ours,adversarial,0,16,0.0000
+qwen3b,Ours,adversarial,1,265,0.0000
+qwen3b,Ours,adversarial,2,105,0.0000
+qwen3b,Ours,adversarial,3,14,0.0000
+qwen3b,Ours,popular,0,2,0.0000
+qwen3b,Ours,popular,1,3,0.0000
+qwen3b,Ours,popular,2,50,0.0000
+qwen3b,Ours,popular,3,345,0.0000
+qwen3b,Ours,random,0,1,0.0000
+qwen3b,Ours,random,1,5,0.0000
+qwen3b,Ours,random,2,43,0.0000
+qwen3b,Ours,random,3,351,0.0000
+qwen3b,Ours,all3,0,19,0.0000
+qwen3b,Ours,all3,1,273,0.0000
+qwen3b,Ours,all3,2,198,0.0000
+qwen3b,Ours,all3,3,710,0.0000
+qwen7b,Ours,adversarial,0,16,0.0000
+qwen7b,Ours,adversarial,1,265,0.0000
+qwen7b,Ours,adversarial,2,105,0.0000
+qwen7b,Ours,adversarial,3,14,0.0000
+qwen7b,Ours,popular,0,2,0.0000
+qwen7b,Ours,popular,1,3,0.0000
+qwen7b,Ours,popular,2,50,0.0000
+qwen7b,Ours,popular,3,345,0.0000
+qwen7b,Ours,random,0,1,0.0000
+qwen7b,Ours,random,1,5,0.0000
+qwen7b,Ours,random,2,43,0.0000
+qwen7b,Ours,random,3,351,0.0000
+qwen7b,Ours,all3,0,19,0.0000
+qwen7b,Ours,all3,1,273,0.0000
+qwen7b,Ours,all3,2,198,0.0000
+qwen7b,Ours,all3,3,710,0.0000
