@@ -35,4 +35,23 @@ ckpt/
 logs/run/
 
 #플랜.md
-docs/
+# docs/ 는 사전 예측과 실험 설계 문서만 추적한다 (목록: docs/PREREGISTRATION.md). 논문 초안·평가서·결과 정리는 추적하지 않는다
+docs/*
+!docs/PREREGISTRATION.md
+!docs/next_gpu_session.md
+!docs/dab_ours.md
+!docs/b_controls.md
+!docs/single_image_control.md
+!docs/self_bundle.md
+!docs/cot_prompt_control.md
+!docs/mihbench_students.md
+!docs/external_benchmarks.md
+!docs/mean_check.md
+!docs/swap_check.md
+!docs/m2mean_repro.md
+!docs/attention_check.md
+!docs/extn_repro.md
+!docs/mih_backbones.md
+!docs/polarity_check.md
+!docs/token_control.md
+!docs/nonqwen_models.md
