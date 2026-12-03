@@ -1,0 +1,2909 @@
+{
+ "doc": "docs/polarity_check.md",
+ "created_by": "python scripts/make_polarity.py build",
+ "seed": 3,
+ "created_kst": "2026-12-04 01:41",
+ "templates": {
+  "all": "Is there a {obj} in all {N} images?",
+  "any": "Is there a {obj} in any of the {N} images?",
+  "none_a": "Is a {obj} absent from all {N} images?",
+  "notall_a": "Is a {obj} absent from any of the {N} images?",
+  "none_b": "Do none of the {N} images contain a {obj}?",
+  "notall_b": "Is there any image among the {N} images that does not contain a {obj}?"
+ },
+ "suffix": " Please answer with Yes or No.",
+ "rng": "random.Random('polarity|<exists_yes qid>')",
+ "models_with_m1": [
+  "qwen3b",
+  "qwen7b",
+  "qwen3vl8b",
+  "internvl8b",
+  "llavaov7b"
+ ],
+ "sources": {
+  "test": {
+   "path": "data/splits/coco2017_seed3/test.jsonl",
+   "sha256": "d96f159f3f358a29d877a1ad84f06cee4bca4b1daaff29247a84af7a033cf494"
+  },
+  "m1": {
+   "qwen3b": "1850a6997d1dec4b7f63fb76498d017cba0d71c64ece8e3d0508758b5d59b5b8",
+   "qwen7b": "17b6795ee58b06341e45a4d9259c69afc483cce763c866975e335fb4f9fdccbe",
+   "qwen3vl8b": "9ec857f6640bf2b66de532c2497a59c1ccff064568c73377b0dee1ff2a2a407d",
+   "internvl8b": "9cb672fe5b77f519f6eff019d634adb8bc7e65f422661f475ae46034db842384",
+   "llavaov7b": "c34f66878a04ea325c8a9280613187a69301c5d19e0dbf0567cee9f74c26d47c"
+  }
+ },
+ "n_pairs": {
+  "SA": 400,
+  "SB": 400
+ },
+ "new_partners": [
+  {
+   "qid": "coco2017-s3-test-airplane_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-airplane_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 101787,
+   "new_id": 350405
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-airplane_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 404479,
+   "new_id": 404923
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-airplane_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 71711,
+   "new_id": 349302
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-airplane_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 214205,
+   "new_id": 134689
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-airplane_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 134886,
+   "new_id": 465718
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-airplane_N4_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 567432,
+   "new_id": 499031
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-airplane_N4_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 502347,
+   "new_id": 371552
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-airplane_N4_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 497568,
+   "new_id": 118921
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-airplane_N4_exists_yes_0003",
+   "swap_pos": 3,
+   "old_id": 379453,
+   "new_id": 267933
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-airplane_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 400922,
+   "new_id": 385719
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-airplane_N6_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 442480,
+   "new_id": 472678
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-airplane_N6_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 452122,
+   "new_id": 437110
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-airplane_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 408112,
+   "new_id": 556193
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-airplane_N6_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 336309,
+   "new_id": 528578
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-airplane_N6_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 502599,
+   "new_id": 467776
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-airplane_N8_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 452122,
+   "new_id": 155291
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-airplane_N8_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 13348,
+   "new_id": 11122
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-airplane_N8_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 384350,
+   "new_id": 166521
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-airplane_N8_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 553094,
+   "new_id": 16502
+  },
+  {
+   "qid": "coco2017-s3-test-airplane_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-airplane_N8_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 579158,
+   "new_id": 26564
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-boat_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 449432,
+   "new_id": 112110
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-boat_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 427649,
+   "new_id": 263594
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-boat_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 78565,
+   "new_id": 196754
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-boat_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 511599,
+   "new_id": 525286
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-boat_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 508101,
+   "new_id": 68933
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-boat_N4_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 448256,
+   "new_id": 67406
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-boat_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 475904,
+   "new_id": 281687
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-boat_N4_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 353518,
+   "new_id": 197388
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-boat_N4_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 290179,
+   "new_id": 313783
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-boat_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 47828,
+   "new_id": 32941
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-boat_N6_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 389532,
+   "new_id": 516677
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-boat_N6_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 503823,
+   "new_id": 426241
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-boat_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 160772,
+   "new_id": 459500
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-boat_N6_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 503823,
+   "new_id": 449312
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-boat_N6_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 288430,
+   "new_id": 281759
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-boat_N8_exists_yes_0000",
+   "swap_pos": 5,
+   "old_id": 148730,
+   "new_id": 42628
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-boat_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 491008,
+   "new_id": 872
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-boat_N8_exists_yes_0002",
+   "swap_pos": 7,
+   "old_id": 534270,
+   "new_id": 184978
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-boat_N8_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 384949,
+   "new_id": 285894
+  },
+  {
+   "qid": "coco2017-s3-test-boat_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-boat_N8_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 82821,
+   "new_id": 426376
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-bus_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 84170,
+   "new_id": 134034
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-bus_N2_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 86220,
+   "new_id": 392481
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-bus_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 516804,
+   "new_id": 206135
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-bus_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 460347,
+   "new_id": 548780
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-bus_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 171298,
+   "new_id": 260470
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-bus_N4_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 516143,
+   "new_id": 63602
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-bus_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 133819,
+   "new_id": 239347
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-bus_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 76416,
+   "new_id": 320232
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-bus_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 319607,
+   "new_id": 33759
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-bus_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 90208,
+   "new_id": 429530
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-bus_N6_exists_yes_0000",
+   "swap_pos": 2,
+   "old_id": 187144,
+   "new_id": 431876
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-bus_N6_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 363875,
+   "new_id": 364557
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-bus_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 377723,
+   "new_id": 458223
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-bus_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 534673,
+   "new_id": 462371
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-bus_N6_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 436883,
+   "new_id": 61471
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-bus_N8_exists_yes_0000",
+   "swap_pos": 7,
+   "old_id": 201934,
+   "new_id": 343934
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-bus_N8_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 443498,
+   "new_id": 452793
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-bus_N8_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 210273,
+   "new_id": 528977
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-bus_N8_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 259571,
+   "new_id": 50943
+  },
+  {
+   "qid": "coco2017-s3-test-bus_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-bus_N8_exists_yes_0004",
+   "swap_pos": 4,
+   "old_id": 293324,
+   "new_id": 441543
+  },
+  {
+   "qid": "coco2017-s3-test-car_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-car_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 279714,
+   "new_id": 468577
+  },
+  {
+   "qid": "coco2017-s3-test-car_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-car_N2_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 156071,
+   "new_id": 117374
+  },
+  {
+   "qid": "coco2017-s3-test-car_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-car_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 30828,
+   "new_id": 378515
+  },
+  {
+   "qid": "coco2017-s3-test-car_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-car_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 232538,
+   "new_id": 99024
+  },
+  {
+   "qid": "coco2017-s3-test-car_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-car_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 224724,
+   "new_id": 328430
+  },
+  {
+   "qid": "coco2017-s3-test-car_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-car_N4_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 410880,
+   "new_id": 1490
+  },
+  {
+   "qid": "coco2017-s3-test-car_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-car_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 169996,
+   "new_id": 329542
+  },
+  {
+   "qid": "coco2017-s3-test-car_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-car_N4_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 521052,
+   "new_id": 414340
+  },
+  {
+   "qid": "coco2017-s3-test-car_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-car_N4_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 276284,
+   "new_id": 416758
+  },
+  {
+   "qid": "coco2017-s3-test-car_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-car_N4_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 278705,
+   "new_id": 54164
+  },
+  {
+   "qid": "coco2017-s3-test-car_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-car_N6_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 32334,
+   "new_id": 188465
+  },
+  {
+   "qid": "coco2017-s3-test-car_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-car_N6_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 259690,
+   "new_id": 88265
+  },
+  {
+   "qid": "coco2017-s3-test-car_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-car_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 453841,
+   "new_id": 300842
+  },
+  {
+   "qid": "coco2017-s3-test-car_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-car_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 376625,
+   "new_id": 65455
+  },
+  {
+   "qid": "coco2017-s3-test-car_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-car_N6_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 191013,
+   "new_id": 501005
+  },
+  {
+   "qid": "coco2017-s3-test-car_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-car_N8_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 39484,
+   "new_id": 464251
+  },
+  {
+   "qid": "coco2017-s3-test-car_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-car_N8_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 289594,
+   "new_id": 520707
+  },
+  {
+   "qid": "coco2017-s3-test-car_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-car_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 191013,
+   "new_id": 360951
+  },
+  {
+   "qid": "coco2017-s3-test-car_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-car_N8_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 67213,
+   "new_id": 562443
+  },
+  {
+   "qid": "coco2017-s3-test-car_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-car_N8_exists_yes_0004",
+   "swap_pos": 6,
+   "old_id": 5037,
+   "new_id": 140439
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-cat_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 555705,
+   "new_id": 136915
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-cat_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 524280,
+   "new_id": 138492
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-cat_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 312213,
+   "new_id": 413689
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-cat_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 106389,
+   "new_id": 418959
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-cat_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 409867,
+   "new_id": 56545
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-cat_N4_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 558073,
+   "new_id": 194716
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-cat_N4_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 466339,
+   "new_id": 263860
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-cat_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 84650,
+   "new_id": 117492
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-cat_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 172330,
+   "new_id": 301376
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-cat_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 106389,
+   "new_id": 529148
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-cat_N6_exists_yes_0000",
+   "swap_pos": 4,
+   "old_id": 131938,
+   "new_id": 579307
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-cat_N6_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 405306,
+   "new_id": 155571
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-cat_N6_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 524280,
+   "new_id": 205324
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-cat_N6_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 176857,
+   "new_id": 43816
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-cat_N6_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 77396,
+   "new_id": 167128
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-cat_N8_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 364297,
+   "new_id": 407646
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-cat_N8_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 360943,
+   "new_id": 335177
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-cat_N8_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 435299,
+   "new_id": 420230
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-cat_N8_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 350054,
+   "new_id": 237316
+  },
+  {
+   "qid": "coco2017-s3-test-cat_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-cat_N8_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 312340,
+   "new_id": 573094
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-dog_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 139872,
+   "new_id": 261061
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-dog_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 554002,
+   "new_id": 209747
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-dog_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 318238,
+   "new_id": 390826
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-dog_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 267300,
+   "new_id": 167902
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-dog_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 347930,
+   "new_id": 338905
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-dog_N4_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 463522,
+   "new_id": 312489
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-dog_N4_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 530624,
+   "new_id": 481573
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-dog_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 61471,
+   "new_id": 462904
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-dog_N4_exists_yes_0003",
+   "swap_pos": 3,
+   "old_id": 547502,
+   "new_id": 413552
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-dog_N4_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 22892,
+   "new_id": 311950
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-dog_N6_exists_yes_0000",
+   "swap_pos": 4,
+   "old_id": 222317,
+   "new_id": 52591
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-dog_N6_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 367082,
+   "new_id": 365766
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-dog_N6_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 412240,
+   "new_id": 459634
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-dog_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 79229,
+   "new_id": 364126
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-dog_N6_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 126110,
+   "new_id": 203580
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-dog_N8_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 222317,
+   "new_id": 81394
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-dog_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 385997,
+   "new_id": 5001
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-dog_N8_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 219578,
+   "new_id": 375469
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-dog_N8_exists_yes_0003",
+   "swap_pos": 6,
+   "old_id": 193674,
+   "new_id": 572956
+  },
+  {
+   "qid": "coco2017-s3-test-dog_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-dog_N8_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 530624,
+   "new_id": 3501
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-elephant_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 88250,
+   "new_id": 439715
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-elephant_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 564133,
+   "new_id": 51610
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-elephant_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 178618,
+   "new_id": 231549
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-elephant_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 514979,
+   "new_id": 240023
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-elephant_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 391144,
+   "new_id": 140556
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-elephant_N4_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 359135,
+   "new_id": 321118
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-elephant_N4_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 405972,
+   "new_id": 392228
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-elephant_N4_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 155571,
+   "new_id": 150638
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-elephant_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 201025,
+   "new_id": 529122
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-elephant_N4_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 519208,
+   "new_id": 64898
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-elephant_N6_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 565624,
+   "new_id": 23781
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-elephant_N6_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 263860,
+   "new_id": 338986
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-elephant_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 379533,
+   "new_id": 406570
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-elephant_N6_exists_yes_0003",
+   "swap_pos": 3,
+   "old_id": 356125,
+   "new_id": 529148
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-elephant_N6_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 97230,
+   "new_id": 438226
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-elephant_N8_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 369037,
+   "new_id": 427338
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-elephant_N8_exists_yes_0001",
+   "swap_pos": 7,
+   "old_id": 166563,
+   "new_id": 307145
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-elephant_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 535156,
+   "new_id": 229221
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-elephant_N8_exists_yes_0003",
+   "swap_pos": 4,
+   "old_id": 173799,
+   "new_id": 527427
+  },
+  {
+   "qid": "coco2017-s3-test-elephant_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-elephant_N8_exists_yes_0004",
+   "swap_pos": 6,
+   "old_id": 347456,
+   "new_id": 500423
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-giraffe_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 134689,
+   "new_id": 340930
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-giraffe_N2_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 183104,
+   "new_id": 466835
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-giraffe_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 528862,
+   "new_id": 40471
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-giraffe_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 285788,
+   "new_id": 415727
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-giraffe_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 22969,
+   "new_id": 510095
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-giraffe_N4_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 152870,
+   "new_id": 344621
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-giraffe_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 504580,
+   "new_id": 438876
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-giraffe_N4_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 289586,
+   "new_id": 206838
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-giraffe_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 212895,
+   "new_id": 221502
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-giraffe_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 180011,
+   "new_id": 42528
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-giraffe_N6_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 212895,
+   "new_id": 155443
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-giraffe_N6_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 296969,
+   "new_id": 222991
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-giraffe_N6_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 485895,
+   "new_id": 297022
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-giraffe_N6_exists_yes_0003",
+   "swap_pos": 3,
+   "old_id": 248810,
+   "new_id": 132329
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-giraffe_N6_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 286849,
+   "new_id": 368900
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-giraffe_N8_exists_yes_0000",
+   "swap_pos": 5,
+   "old_id": 235057,
+   "new_id": 409475
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-giraffe_N8_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 104619,
+   "new_id": 332570
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-giraffe_N8_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 284296,
+   "new_id": 106048
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-giraffe_N8_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 504580,
+   "new_id": 313182
+  },
+  {
+   "qid": "coco2017-s3-test-giraffe_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-giraffe_N8_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 150726,
+   "new_id": 363461
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-horse_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 481480,
+   "new_id": 250205
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-horse_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 463522,
+   "new_id": 4765
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-horse_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 276024,
+   "new_id": 505451
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-horse_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 242724,
+   "new_id": 245320
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-horse_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 252216,
+   "new_id": 196185
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-horse_N4_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 303653,
+   "new_id": 367386
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-horse_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 48555,
+   "new_id": 493566
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-horse_N4_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 50380,
+   "new_id": 345469
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-horse_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 299609,
+   "new_id": 90062
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-horse_N4_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 181753,
+   "new_id": 482719
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-horse_N6_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 140270,
+   "new_id": 356428
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-horse_N6_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 267933,
+   "new_id": 215723
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-horse_N6_exists_yes_0002",
+   "swap_pos": 4,
+   "old_id": 396863,
+   "new_id": 15335
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-horse_N6_exists_yes_0003",
+   "swap_pos": 4,
+   "old_id": 113235,
+   "new_id": 429718
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-horse_N6_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 269932,
+   "new_id": 9891
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-horse_N8_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 476215,
+   "new_id": 386210
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-horse_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 372307,
+   "new_id": 266981
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-horse_N8_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 382088,
+   "new_id": 312213
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-horse_N8_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 368335,
+   "new_id": 268378
+  },
+  {
+   "qid": "coco2017-s3-test-horse_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-horse_N8_exists_yes_0004",
+   "swap_pos": 4,
+   "old_id": 335450,
+   "new_id": 365642
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-laptop_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 524456,
+   "new_id": 424975
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-laptop_N2_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 486040,
+   "new_id": 79651
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-laptop_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 325838,
+   "new_id": 104455
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-laptop_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 565877,
+   "new_id": 577149
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-laptop_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 427034,
+   "new_id": 127530
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-laptop_N4_exists_yes_0000",
+   "swap_pos": 2,
+   "old_id": 455157,
+   "new_id": 67534
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-laptop_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 415716,
+   "new_id": 19221
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-laptop_N4_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 195918,
+   "new_id": 456303
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-laptop_N4_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 482970,
+   "new_id": 429109
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-laptop_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 358525,
+   "new_id": 546976
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-laptop_N6_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 435003,
+   "new_id": 161925
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-laptop_N6_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 466125,
+   "new_id": 187243
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-laptop_N6_exists_yes_0002",
+   "swap_pos": 5,
+   "old_id": 139077,
+   "new_id": 427649
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-laptop_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 348481,
+   "new_id": 276707
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-laptop_N6_exists_yes_0004",
+   "swap_pos": 4,
+   "old_id": 139077,
+   "new_id": 170739
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-laptop_N8_exists_yes_0000",
+   "swap_pos": 4,
+   "old_id": 46031,
+   "new_id": 193674
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-laptop_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 147415,
+   "new_id": 101420
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-laptop_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 80949,
+   "new_id": 570834
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-laptop_N8_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 124659,
+   "new_id": 136772
+  },
+  {
+   "qid": "coco2017-s3-test-laptop_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-laptop_N8_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 570782,
+   "new_id": 512476
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-motorcycle_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 102331,
+   "new_id": 297396
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-motorcycle_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 122166,
+   "new_id": 297084
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-motorcycle_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 363875,
+   "new_id": 492905
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-motorcycle_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 114770,
+   "new_id": 187362
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-motorcycle_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 534827,
+   "new_id": 356169
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-motorcycle_N4_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 578871,
+   "new_id": 402992
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-motorcycle_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 463730,
+   "new_id": 412240
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-motorcycle_N4_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 553776,
+   "new_id": 133819
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-motorcycle_N4_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 572956,
+   "new_id": 57232
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-motorcycle_N4_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 102356,
+   "new_id": 557172
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-motorcycle_N6_exists_yes_0000",
+   "swap_pos": 5,
+   "old_id": 455716,
+   "new_id": 389197
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-motorcycle_N6_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 102411,
+   "new_id": 157847
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-motorcycle_N6_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 245448,
+   "new_id": 3661
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-motorcycle_N6_exists_yes_0003",
+   "swap_pos": 4,
+   "old_id": 467511,
+   "new_id": 235064
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-motorcycle_N6_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 259830,
+   "new_id": 88345
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-motorcycle_N8_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 356387,
+   "new_id": 458109
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-motorcycle_N8_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 102356,
+   "new_id": 535578
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-motorcycle_N8_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 204186,
+   "new_id": 460927
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-motorcycle_N8_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 273551,
+   "new_id": 482917
+  },
+  {
+   "qid": "coco2017-s3-test-motorcycle_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-motorcycle_N8_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 308631,
+   "new_id": 243075
+  },
+  {
+   "qid": "coco2017-s3-test-person_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-person_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 143572,
+   "new_id": 443303
+  },
+  {
+   "qid": "coco2017-s3-test-person_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-person_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 78404,
+   "new_id": 189451
+  },
+  {
+   "qid": "coco2017-s3-test-person_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-person_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 502168,
+   "new_id": 525083
+  },
+  {
+   "qid": "coco2017-s3-test-person_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-person_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 464786,
+   "new_id": 201775
+  },
+  {
+   "qid": "coco2017-s3-test-person_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-person_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 440184,
+   "new_id": 505565
+  },
+  {
+   "qid": "coco2017-s3-test-person_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-person_N4_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 24021,
+   "new_id": 484760
+  },
+  {
+   "qid": "coco2017-s3-test-person_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-person_N4_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 297698,
+   "new_id": 27932
+  },
+  {
+   "qid": "coco2017-s3-test-person_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-person_N4_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 408112,
+   "new_id": 218362
+  },
+  {
+   "qid": "coco2017-s3-test-person_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-person_N4_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 160772,
+   "new_id": 569700
+  },
+  {
+   "qid": "coco2017-s3-test-person_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-person_N4_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 341828,
+   "new_id": 384850
+  },
+  {
+   "qid": "coco2017-s3-test-person_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-person_N6_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 422836,
+   "new_id": 31248
+  },
+  {
+   "qid": "coco2017-s3-test-person_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-person_N6_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 474293,
+   "new_id": 522751
+  },
+  {
+   "qid": "coco2017-s3-test-person_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-person_N6_exists_yes_0002",
+   "swap_pos": 5,
+   "old_id": 566436,
+   "new_id": 338986
+  },
+  {
+   "qid": "coco2017-s3-test-person_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-person_N6_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 172649,
+   "new_id": 221017
+  },
+  {
+   "qid": "coco2017-s3-test-person_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-person_N6_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 404678,
+   "new_id": 288882
+  },
+  {
+   "qid": "coco2017-s3-test-person_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-person_N8_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 331317,
+   "new_id": 352584
+  },
+  {
+   "qid": "coco2017-s3-test-person_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-person_N8_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 404484,
+   "new_id": 226058
+  },
+  {
+   "qid": "coco2017-s3-test-person_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-person_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 332351,
+   "new_id": 13923
+  },
+  {
+   "qid": "coco2017-s3-test-person_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-person_N8_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 570448,
+   "new_id": 575970
+  },
+  {
+   "qid": "coco2017-s3-test-person_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-person_N8_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 508101,
+   "new_id": 35326
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-pizza_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 189752,
+   "new_id": 170116
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-pizza_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 289415,
+   "new_id": 82715
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-pizza_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 206027,
+   "new_id": 21167
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-pizza_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 286553,
+   "new_id": 531771
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-pizza_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 43581,
+   "new_id": 236599
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-pizza_N4_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 513283,
+   "new_id": 370677
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-pizza_N4_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 431568,
+   "new_id": 460967
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-pizza_N4_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 355325,
+   "new_id": 569917
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-pizza_N4_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 357903,
+   "new_id": 365655
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-pizza_N4_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 441491,
+   "new_id": 152465
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-pizza_N6_exists_yes_0000",
+   "swap_pos": 5,
+   "old_id": 357903,
+   "new_id": 397327
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-pizza_N6_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 499313,
+   "new_id": 183500
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-pizza_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 292024,
+   "new_id": 478420
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-pizza_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 160012,
+   "new_id": 388258
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-pizza_N6_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 499313,
+   "new_id": 505169
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-pizza_N8_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 476787,
+   "new_id": 14888
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-pizza_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 173004,
+   "new_id": 256518
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-pizza_N8_exists_yes_0002",
+   "swap_pos": 7,
+   "old_id": 146489,
+   "new_id": 72813
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-pizza_N8_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 189475,
+   "new_id": 205647
+  },
+  {
+   "qid": "coco2017-s3-test-pizza_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-pizza_N8_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 279541,
+   "new_id": 372349
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-refrigerator_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 491216,
+   "new_id": 540280
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-refrigerator_N2_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 802,
+   "new_id": 521601
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-refrigerator_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 446522,
+   "new_id": 280891
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-refrigerator_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 571313,
+   "new_id": 73533
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-refrigerator_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 156278,
+   "new_id": 211042
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-refrigerator_N4_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 429598,
+   "new_id": 469174
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-refrigerator_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 565776,
+   "new_id": 194940
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-refrigerator_N4_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 222825,
+   "new_id": 406417
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-refrigerator_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 187271,
+   "new_id": 331352
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-refrigerator_N4_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 56127,
+   "new_id": 24919
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-refrigerator_N6_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 226984,
+   "new_id": 93717
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-refrigerator_N6_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 36494,
+   "new_id": 174123
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-refrigerator_N6_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 237928,
+   "new_id": 297830
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-refrigerator_N6_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 30213,
+   "new_id": 319935
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-refrigerator_N6_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 26690,
+   "new_id": 481386
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-refrigerator_N8_exists_yes_0000",
+   "swap_pos": 6,
+   "old_id": 237118,
+   "new_id": 486479
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-refrigerator_N8_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 571313,
+   "new_id": 54628
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-refrigerator_N8_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 226984,
+   "new_id": 18150
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-refrigerator_N8_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 530836,
+   "new_id": 186637
+  },
+  {
+   "qid": "coco2017-s3-test-refrigerator_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-refrigerator_N8_exists_yes_0004",
+   "swap_pos": 7,
+   "old_id": 462629,
+   "new_id": 579902
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-teddy_bear_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 776,
+   "new_id": 259382
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-teddy_bear_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 219283,
+   "new_id": 91495
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-teddy_bear_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 350054,
+   "new_id": 471087
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-teddy_bear_N2_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 355610,
+   "new_id": 32081
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-teddy_bear_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 44068,
+   "new_id": 885
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-teddy_bear_N4_exists_yes_0000",
+   "swap_pos": 2,
+   "old_id": 475572,
+   "new_id": 431693
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-teddy_bear_N4_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 534601,
+   "new_id": 243148
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-teddy_bear_N4_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 80057,
+   "new_id": 531134
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-teddy_bear_N4_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 410880,
+   "new_id": 434204
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-teddy_bear_N4_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 50844,
+   "new_id": 266082
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-teddy_bear_N6_exists_yes_0000",
+   "swap_pos": 2,
+   "old_id": 463802,
+   "new_id": 270386
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-teddy_bear_N6_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 463802,
+   "new_id": 391375
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-teddy_bear_N6_exists_yes_0002",
+   "swap_pos": 5,
+   "old_id": 567886,
+   "new_id": 523241
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-teddy_bear_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 236914,
+   "new_id": 394510
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-teddy_bear_N6_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 219283,
+   "new_id": 19221
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-teddy_bear_N8_exists_yes_0000",
+   "swap_pos": 2,
+   "old_id": 362434,
+   "new_id": 499266
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-teddy_bear_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 355610,
+   "new_id": 264441
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-teddy_bear_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 528705,
+   "new_id": 457884
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-teddy_bear_N8_exists_yes_0003",
+   "swap_pos": 4,
+   "old_id": 220310,
+   "new_id": 57027
+  },
+  {
+   "qid": "coco2017-s3-test-teddy_bear_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-teddy_bear_N8_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 35963,
+   "new_id": 94614
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-toilet_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 170893,
+   "new_id": 314182
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-toilet_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 38070,
+   "new_id": 206994
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-toilet_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 348216,
+   "new_id": 258911
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-toilet_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 288062,
+   "new_id": 569972
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-toilet_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 267903,
+   "new_id": 105014
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-toilet_N4_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 138819,
+   "new_id": 262587
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-toilet_N4_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 394328,
+   "new_id": 80949
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-toilet_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 27982,
+   "new_id": 160012
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-toilet_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 351362,
+   "new_id": 248810
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-toilet_N4_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 176778,
+   "new_id": 452891
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-toilet_N6_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 460841,
+   "new_id": 78420
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-toilet_N6_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 394328,
+   "new_id": 424521
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-toilet_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 201775,
+   "new_id": 360943
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-toilet_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 206271,
+   "new_id": 319607
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-toilet_N6_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 10977,
+   "new_id": 184338
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-toilet_N8_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 286907,
+   "new_id": 30675
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-toilet_N8_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 564023,
+   "new_id": 329456
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-toilet_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 332455,
+   "new_id": 476514
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-toilet_N8_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 350833,
+   "new_id": 174004
+  },
+  {
+   "qid": "coco2017-s3-test-toilet_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-toilet_N8_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 263474,
+   "new_id": 368038
+  },
+  {
+   "qid": "coco2017-s3-test-train_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-train_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 369675,
+   "new_id": 410612
+  },
+  {
+   "qid": "coco2017-s3-test-train_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-train_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 232538,
+   "new_id": 256518
+  },
+  {
+   "qid": "coco2017-s3-test-train_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-train_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 129135,
+   "new_id": 464089
+  },
+  {
+   "qid": "coco2017-s3-test-train_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-train_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 180188,
+   "new_id": 110282
+  },
+  {
+   "qid": "coco2017-s3-test-train_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-train_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 217400,
+   "new_id": 148662
+  },
+  {
+   "qid": "coco2017-s3-test-train_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-train_N4_exists_yes_0000",
+   "swap_pos": 2,
+   "old_id": 127624,
+   "new_id": 427034
+  },
+  {
+   "qid": "coco2017-s3-test-train_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-train_N4_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 364587,
+   "new_id": 309495
+  },
+  {
+   "qid": "coco2017-s3-test-train_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-train_N4_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 306893,
+   "new_id": 78565
+  },
+  {
+   "qid": "coco2017-s3-test-train_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-train_N4_exists_yes_0003",
+   "swap_pos": 3,
+   "old_id": 500423,
+   "new_id": 162415
+  },
+  {
+   "qid": "coco2017-s3-test-train_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-train_N4_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 439593,
+   "new_id": 440475
+  },
+  {
+   "qid": "coco2017-s3-test-train_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-train_N6_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 184321,
+   "new_id": 186938
+  },
+  {
+   "qid": "coco2017-s3-test-train_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-train_N6_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 210502,
+   "new_id": 563470
+  },
+  {
+   "qid": "coco2017-s3-test-train_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-train_N6_exists_yes_0002",
+   "swap_pos": 5,
+   "old_id": 184321,
+   "new_id": 165681
+  },
+  {
+   "qid": "coco2017-s3-test-train_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-train_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 363072,
+   "new_id": 234607
+  },
+  {
+   "qid": "coco2017-s3-test-train_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-train_N6_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 76547,
+   "new_id": 471087
+  },
+  {
+   "qid": "coco2017-s3-test-train_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-train_N8_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 82812,
+   "new_id": 213035
+  },
+  {
+   "qid": "coco2017-s3-test-train_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-train_N8_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 441553,
+   "new_id": 110638
+  },
+  {
+   "qid": "coco2017-s3-test-train_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-train_N8_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 66135,
+   "new_id": 489924
+  },
+  {
+   "qid": "coco2017-s3-test-train_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-train_N8_exists_yes_0003",
+   "swap_pos": 3,
+   "old_id": 14380,
+   "new_id": 16958
+  },
+  {
+   "qid": "coco2017-s3-test-train_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-train_N8_exists_yes_0004",
+   "swap_pos": 4,
+   "old_id": 429109,
+   "new_id": 234757
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-tv_N2_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 290771,
+   "new_id": 105249
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-tv_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 560312,
+   "new_id": 323799
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-tv_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 139684,
+   "new_id": 98287
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-tv_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 194832,
+   "new_id": 574702
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-tv_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 72813,
+   "new_id": 18737
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-tv_N4_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 6763,
+   "new_id": 248314
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-tv_N4_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 68833,
+   "new_id": 79651
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-tv_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 25560,
+   "new_id": 520324
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-tv_N4_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 386912,
+   "new_id": 33109
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-tv_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 457078,
+   "new_id": 161820
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-tv_N6_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 560312,
+   "new_id": 343466
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-tv_N6_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 416534,
+   "new_id": 422836
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-tv_N6_exists_yes_0002",
+   "swap_pos": 3,
+   "old_id": 198641,
+   "new_id": 296649
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-tv_N6_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 419653,
+   "new_id": 182202
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-tv_N6_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 433915,
+   "new_id": 356387
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-tv_N8_exists_yes_0000",
+   "swap_pos": 5,
+   "old_id": 331817,
+   "new_id": 530162
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-tv_N8_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 449661,
+   "new_id": 41990
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-tv_N8_exists_yes_0002",
+   "swap_pos": 5,
+   "old_id": 56344,
+   "new_id": 173302
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-tv_N8_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 549674,
+   "new_id": 166642
+  },
+  {
+   "qid": "coco2017-s3-test-tv_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-tv_N8_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 366225,
+   "new_id": 460841
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-umbrella_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 346232,
+   "new_id": 474786
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-umbrella_N2_exists_yes_0001",
+   "swap_pos": 1,
+   "old_id": 401446,
+   "new_id": 33221
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-umbrella_N2_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 368900,
+   "new_id": 89880
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-umbrella_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 477288,
+   "new_id": 164883
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-umbrella_N2_exists_yes_0004",
+   "swap_pos": 1,
+   "old_id": 510329,
+   "new_id": 308391
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-umbrella_N4_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 171382,
+   "new_id": 187236
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-umbrella_N4_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 143961,
+   "new_id": 401244
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-umbrella_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 496854,
+   "new_id": 370270
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-umbrella_N4_exists_yes_0003",
+   "swap_pos": 2,
+   "old_id": 488592,
+   "new_id": 379332
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-umbrella_N4_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 143961,
+   "new_id": 66231
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-umbrella_N6_exists_yes_0000",
+   "swap_pos": 4,
+   "old_id": 185802,
+   "new_id": 490125
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-umbrella_N6_exists_yes_0001",
+   "swap_pos": 5,
+   "old_id": 55299,
+   "new_id": 424975
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-umbrella_N6_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 73702,
+   "new_id": 357941
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-umbrella_N6_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 279927,
+   "new_id": 229997
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-umbrella_N6_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 171382,
+   "new_id": 276707
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-umbrella_N8_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 121417,
+   "new_id": 491213
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-umbrella_N8_exists_yes_0001",
+   "swap_pos": 3,
+   "old_id": 120420,
+   "new_id": 16502
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-umbrella_N8_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 129062,
+   "new_id": 495448
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-umbrella_N8_exists_yes_0003",
+   "swap_pos": 4,
+   "old_id": 360960,
+   "new_id": 179653
+  },
+  {
+   "qid": "coco2017-s3-test-umbrella_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-umbrella_N8_exists_yes_0004",
+   "swap_pos": 5,
+   "old_id": 346232,
+   "new_id": 336265
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N2_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-zebra_N2_exists_yes_0000",
+   "swap_pos": 0,
+   "old_id": 59386,
+   "new_id": 546829
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N2_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-zebra_N2_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 270244,
+   "new_id": 372466
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N2_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-zebra_N2_exists_yes_0002",
+   "swap_pos": 1,
+   "old_id": 49761,
+   "new_id": 554735
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N2_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-zebra_N2_exists_yes_0003",
+   "swap_pos": 1,
+   "old_id": 244592,
+   "new_id": 125936
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N2_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-zebra_N2_exists_yes_0004",
+   "swap_pos": 0,
+   "old_id": 129054,
+   "new_id": 496571
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N4_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-zebra_N4_exists_yes_0000",
+   "swap_pos": 1,
+   "old_id": 454750,
+   "new_id": 419882
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N4_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-zebra_N4_exists_yes_0001",
+   "swap_pos": 0,
+   "old_id": 545129,
+   "new_id": 275392
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N4_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-zebra_N4_exists_yes_0002",
+   "swap_pos": 2,
+   "old_id": 504439,
+   "new_id": 125850
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N4_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-zebra_N4_exists_yes_0003",
+   "swap_pos": 0,
+   "old_id": 320632,
+   "new_id": 561889
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N4_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-zebra_N4_exists_yes_0004",
+   "swap_pos": 3,
+   "old_id": 54123,
+   "new_id": 131444
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N6_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-zebra_N6_exists_yes_0000",
+   "swap_pos": 3,
+   "old_id": 93965,
+   "new_id": 97679
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N6_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-zebra_N6_exists_yes_0001",
+   "swap_pos": 2,
+   "old_id": 113354,
+   "new_id": 205834
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N6_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-zebra_N6_exists_yes_0002",
+   "swap_pos": 0,
+   "old_id": 501243,
+   "new_id": 31217
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N6_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-zebra_N6_exists_yes_0003",
+   "swap_pos": 4,
+   "old_id": 185409,
+   "new_id": 397354
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N6_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-zebra_N6_exists_yes_0004",
+   "swap_pos": 2,
+   "old_id": 486046,
+   "new_id": 44260
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N8_exists_allN_0000",
+   "partner_of": "coco2017-s3-test-zebra_N8_exists_yes_0000",
+   "swap_pos": 5,
+   "old_id": 60770,
+   "new_id": 45728
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N8_exists_allN_0001",
+   "partner_of": "coco2017-s3-test-zebra_N8_exists_yes_0001",
+   "swap_pos": 4,
+   "old_id": 124975,
+   "new_id": 376365
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N8_exists_allN_0002",
+   "partner_of": "coco2017-s3-test-zebra_N8_exists_yes_0002",
+   "swap_pos": 6,
+   "old_id": 185409,
+   "new_id": 409630
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N8_exists_allN_0003",
+   "partner_of": "coco2017-s3-test-zebra_N8_exists_yes_0003",
+   "swap_pos": 5,
+   "old_id": 486046,
+   "new_id": 151051
+  },
+  {
+   "qid": "coco2017-s3-test-zebra_N8_exists_allN_0004",
+   "partner_of": "coco2017-s3-test-zebra_N8_exists_yes_0004",
+   "swap_pos": 4,
+   "old_id": 509656,
+   "new_id": 504580
+  }
+ ],
+ "pool": {
+  "candidates_min": 165,
+  "n_absent_pool": {
+   "airplane": 192,
+   "boat": 196,
+   "bus": 196,
+   "car": 198,
+   "cat": 195,
+   "dog": 195,
+   "elephant": 195,
+   "giraffe": 196,
+   "horse": 195,
+   "laptop": 197,
+   "motorcycle": 197,
+   "person": 191,
+   "pizza": 198,
+   "refrigerator": 198,
+   "teddy bear": 197,
+   "toilet": 197,
+   "train": 194,
+   "tv": 195,
+   "umbrella": 190,
+   "zebra": 198
+  }
+ },
+ "n_images": 2722,
+ "files": {
+  "main": {
+   "path": "data/polarity/polarity_s3_main.jsonl",
+   "sha256": "f93764d88c2534f0c1c29fd81699a7539b4c3ad79e319a16fe7e3f86d7922cf2",
+   "n_records": 3600,
+   "counts": {
+    "all|allN|extreme": 400,
+    "any|allN|main": 400,
+    "any|allP|extreme": 400,
+    "none_a|allN|main": 400,
+    "none_a|allP|extreme": 400,
+    "none_a|oneP|main": 400,
+    "notall_a|allN|extreme": 400,
+    "notall_a|allP|main": 400,
+    "notall_a|oneN|main": 400
+   },
+   "yes_ratio": {
+    "all": 0.0,
+    "any": 0.5,
+    "none_a": 0.333,
+    "notall_a": 0.667
+   }
+  },
+  "aux": {
+   "path": "data/polarity/polarity_s3_aux.jsonl",
+   "sha256": "af057778142e1b0d66afacb9051e1e109a0090b506bdb1094805201cd8975aae",
+   "n_records": 2400,
+   "counts": {
+    "none_b|allN|main": 400,
+    "none_b|allP|extreme": 400,
+    "none_b|oneP|main": 400,
+    "notall_b|allN|extreme": 400,
+    "notall_b|allP|main": 400,
+    "notall_b|oneN|main": 400
+   },
+   "yes_ratio": {
+    "none_b": 0.333,
+    "notall_b": 0.667
+   }
+  }
+ }
+}

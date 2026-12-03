@@ -37,6 +37,10 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
     "qwen3-vl-8b": ModelSpec("qwen3_vl", "Qwen/Qwen3-VL-8B-Instruct"),          # Qwen3VLForConditionalGeneration
     "internvl3-8b": ModelSpec("internvl3", "OpenGVLab/InternVL3-8B-hf"),         # InternVLForConditionalGeneration
     "llava-onevision-7b": ModelSpec("llava_onevision", "llava-hf/llava-onevision-qwen2-7b-ov-hf"),
+    # Qwen 계열이 아닌 언어 모델 (docs/nonqwen_models.md, 2026-12-04). 클래스는 src/models_ext.py
+    "idefics3-8b": ModelSpec("idefics3", "HuggingFaceM4/Idefics3-8B-Llama3"),
+    "gemma4-12b": ModelSpec("gemma4", "google/gemma-4-12B-it"),
+    "gemma4-12b-t140": ModelSpec("gemma4_t140", "google/gemma-4-12B-it"),       # 사진당 토큰 예산 140 (점검용)
 }
 
 
@@ -323,10 +327,14 @@ def load_model(name: str, attn_impl: str = "sdpa", adapter: str | None = None, *
     if name not in MODEL_REGISTRY:
         raise KeyError(f"unknown model {name}; choose from {sorted(MODEL_REGISTRY)}")
     spec = MODEL_REGISTRY[name]
-    cls = _FAMILY[spec.family]
+    if spec.family in _FAMILY:
+        cls = _FAMILY[spec.family]
+    else:
+        from .models_ext import EXT_FAMILY          # 순환 import 를 피하려고 여기서 불러온다
+        cls = EXT_FAMILY[spec.family]
     if cls is _TodoVLM:
         return cls(name)
-    if cls is GenericVLM:
+    if cls is GenericVLM or getattr(cls, "takes_family", False):
         vlm = cls(name, spec.hf_id, spec.family, attn_impl=attn_impl, **kwargs)
     else:
         vlm = cls(name, spec.hf_id, attn_impl=attn_impl, **kwargs)

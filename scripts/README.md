@@ -1,0 +1,120 @@
+# scripts/ — 분석 스크립트와 재현 명령
+
+결과표(`docs/results_tables.md`)의 숫자를 내는 분석 스크립트와, 그 입력(원자료)을 만든 GPU 실행 명령을 적는다.
+
+## 0. 규칙
+- 모두 **레포 루트에서** 실행한다: `.venv/bin/python scripts/<이름>.py`.
+- 분석 스크립트는 `results/**/raw/`의 원자료를 읽기만 한다. 원자료와 서버 실행 로그는 고치지 않는다.
+- 출력 폴더는 아래 표의 기본값이고, 환경 변수 `OUT`으로 바꾼다 (그림은 `FIG`). 예전 스크립트(`calibrate.py` 등)는 `<out_dir>` 인자를 받는다.
+- 재추출 난수는 스크립트 안에서 고정했다. 같은 입력이면 같은 출력이 나온다 (4절의 검증 기록).
+- 실행 당시의 원본 스크립트는 `logs/run/` 아래에 그대로 있다 (git 대상 아님). 이 폴더의 사본은 출력 경로의 기본값만 바꿨다.
+
+## 1. 의존성
+| 용도 | 필요한 것 |
+|---|---|
+| 분석 (CPU) | Python 3.11.2, `requirements.txt`의 numpy 2.3.0, pandas 2.3.3, scipy 1.16.2, matplotlib 3.10.6 |
+| 레포 모듈 | `src.agg_analysis`, `src.dab_eval`, `src.bench_mih`, `src.bench_common`, `src.bench_vhs`, `src.data` |
+| 그림 | `mih_figs.py`, `vhs_figs.py`는 macOS 글꼴 AppleGothic을 쓴다 |
+| 원자료 생성 (GPU) | torch 2.14.1 (2026-12-03 서버는 `+cu132`), torchvision, transformers 5.22.2, peft 0.22.0, accelerate 1.15.0. RTX 4090 48GB (b 계열 학습 VRAM 최대 46.9GB) |
+| 데이터 | COCO 2017 사진과 주석(`annotations/instances_{train,val}2017.json`), 분할 `data/splits/coco2017_seed{1,2,3}/`, `data/mih/`, `data/vhs/`, `data/live/`, `data/swap/` |
+
+모델 snapshot (2026-12-03 서버, `logs/run/all1203/server_env.txt`)
+
+| 모델 | Hugging Face 저장소 | snapshot |
+|---|---|---|
+| qwen2.5-vl-3b | Qwen/Qwen2.5-VL-3B-Instruct | 66285546d2b821cf421d4f5eb2576359d3770cd3 |
+| qwen2.5-vl-7b | Qwen/Qwen2.5-VL-7B-Instruct | cc594898137f460bfe9f0759e9844b3ce807cfb5 |
+| qwen3-vl-8b | Qwen/Qwen3-VL-8B-Instruct | 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b |
+| internvl3-8b | OpenGVLab/InternVL3-8B-hf | 259a3b64a14623c0ec91a045cb43f7c5af5fa6af |
+| llava-onevision-7b | llava-hf/llava-onevision-qwen2-7b-ov-hf | 0d50680527681998e456c7b78950205bedd8a068 |
+
+## 2. 분석 스크립트
+| 스크립트 | 결과표 절 | 입력 (원자료) | 명령 | 기본 출력 |
+|---|---|---|---|---|
+| `teacher_check.py` | 7 | `results/coco2017_custom/raw/{m1,m2,teacher}` | `python scripts/teacher_check.py [out_csv]` | `teacher_check_val.csv` |
+| `judge_controls.py` | 8 | `raw/{vanilla,b,m1}` | `python scripts/judge_controls.py <out_dir> [nb]` | `<out_dir>/{auc,diff,beta,acc}.csv` |
+| `delta_gamma_beta.py` | 8 (Δ·γ·β) | `raw/{vanilla,b,m1,m2}` | `python scripts/delta_gamma_beta.py <out_dir> [tag=qwen7b] [seed=1]` | `<out_dir>/{delta,gamma,beta_wide,beta_curve}_*.csv` |
+| `calibrate.py`, `calibrate_all.py` | 6, 8 (임계값) | val·test 결과 | `python scripts/calibrate.py <out_dir>` | `<out_dir>/calib_*.csv` |
+| `python -m src.bench_mih report --tag qwen7b` | 11 | `results/mihbench/raw` | 왼쪽 그대로 | `results/mihbench/analysis/*_qwen7b.*` |
+| `mih_extra.py` | 11-1 | `results/mihbench/raw`, COCO val 결과 | `python scripts/mih_extra.py` | `results/mihbench/analysis/extra/` |
+| `mih_figs.py` | 11-1 그림 | `mih_extra.py` 출력 | `python scripts/mih_figs.py` | `docs/figs/mihbench/*.png` |
+| `ext_md.py` | 14, 15 (표 조각) | `results/{vhs,live}/analysis/*.csv` | `python scripts/ext_md.py` | 표준 출력 |
+| `ext_pred.py` | 14-f, 15-e (P34–P40) | `results/{vhs,live}/raw` | `python scripts/ext_pred.py` | 표준 출력 |
+| `task_diff.py` | 14-g | `results/{vhs,mihbench}/raw` | `python scripts/task_diff.py` | 표준 출력 |
+| `vhs_extra.py` | 14-1 (C01–C10) | `results/vhs/raw`, COCO val 결과 | `python scripts/vhs_extra.py` | `results/vhs/analysis/extra/` |
+| `vhs_figs.py` | 14-1 그림 | `vhs_extra.py` 출력 | `python scripts/vhs_figs.py` | `docs/figs/vhs/*.png` |
+| `vhs_oracle_prep.py` | (준비만, GPU 미실행) | `data/vhs/quant.jsonl` | `python scripts/vhs_oracle_prep.py` | `data/vhs/oracle_{orig,ours}.jsonl` |
+| `cross_table2.py` | 16 | COCO·MIHBench·VHs 원자료 | `python scripts/cross_table2.py forall` / `exists` | 표준 출력 |
+| `mean_check.py` | 17-1 – 17-6 (P41–P47) | `raw/{vanilla,m1,m2,b}` seed 1–3 | `python scripts/mean_check.py` | `results/coco2017_custom/analysis/mean_check/report.txt` |
+| `mean_check_t7.py` | 17-7 (P48·P49) | 같음 (`mean_check.py`의 정의부를 읽음) | `python scripts/mean_check_t7.py` | 같은 폴더의 `t7.csv`, `t7_report.txt` |
+| `m2mean_analysis.py` | 18 (P57–P61) | `raw/{vanilla,b,m1}` test | `python scripts/m2mean_analysis.py` | `results/coco2017_custom/analysis/m2mean_repro/` |
+| `attention_analysis.py` | 19 (P62–P67) | `results/attn/raw` | `python scripts/attention_analysis.py` | `results/attn/analysis/` |
+| `make_swap.py` | 20 (자극 생성) | COCO 주석, 7B m1 점수 | `python scripts/make_swap.py build` / `check` | `data/swap/` |
+| `swap_analysis.py` | 20 (P50–P56) | `results/swap/raw`, m1 점수 | `python scripts/swap_analysis.py` | `results/swap/analysis/` |
+| `mih_bb_analysis.py` | 21 (P75–P79) | `results/mihbench/raw` | `python scripts/mih_bb_analysis.py` | `results/mihbench/analysis/backbones/` |
+| `extn_analysis.py` | 22 (P68–P74) | `raw/{vanilla,b}`의 test·test_extN·test_unseen | `python scripts/extn_analysis.py` | `results/coco2017_custom/analysis/extn_repro/` |
+| `rep_compare.py` | 서버 재현 확인 | 서버에서 다시 돌린 24문항 | `python scripts/rep_compare.py <rep 폴더>` | 표준 출력 |
+| `make_polarity.py` | (다음 GPU 세션) 극성 2×2 문항 생성·점검 | test 문항, COCO 주석, m1 점수 | `python scripts/make_polarity.py build --seed S` / `check --seed S` | `data/polarity/` |
+| `polarity_analysis.py` | (다음 GPU 세션) 극성 2×2, P80–P88 | `results/polarity/raw`, 기존 test 결과, m1 | `python scripts/polarity_analysis.py` | `results/polarity/analysis/` |
+| `make_token_cells.py` | (다음 GPU 세션) 토큰 수 통제 준비 | `configs/default.yaml`, test 문항 | `python scripts/make_token_cells.py` | `configs/tok_k*.yaml`, `data/tokctl/` |
+| `token_control_analysis.py` | (다음 GPU 세션) 토큰 수 통제, P89–P93·P103–P105 | `results/tokctl/raw`, 기존 test 결과, m1 | `python scripts/token_control_analysis.py` | `results/tokctl/analysis/` |
+| `cot_analysis.py` | (다음 GPU 세션) 단계별 추론, P24–P28·P94–P96·P101–P102 | `results/cot/raw` (`python -m src.cot_eval`), 기존 test 결과 | `python scripts/cot_analysis.py` | `results/cot/analysis/` |
+
+- "(다음 GPU 세션)"이라고 적은 스크립트는 2026-12-04에 만들었고 아직 실제 결과에 돌리지 않았다. 모의 결과로 판정 로직만 확인했다 (`docs/next_gpu_session.md`). 실행 기록은 `python -m src.run_manifest`가 `run.json`으로 남긴다.
+- `attention_analysis.py`, `swap_analysis.py`, `mean_check.py`는 출력 폴더에 `res.pkl`(중간 계산 저장)도 쓴다. 다시 만들 수 있는 파일이다.
+- `cross_table2.py forall`은 `results/mihbench/raw`에 있는 모든 학생을 읽는다. 2026-12-04부터 seed 2·3 학생 4줄이 더 나온다 (기존 줄의 숫자는 그대로).
+- 결과표 2–5절(바닐라, 방법 비교, 격리·집계 분해, 강건성)의 집계는 `python -m src.dab_eval` (출력 기본값 `results/coco2017_custom/analysis/`의 `auc.csv`, `diff.csv`, `beta.csv`, `dab_alpha.csv`, `summary.txt`)과 `src.agg_analysis`에 있다.
+
+## 3. 원자료를 만든 GPU 실행 명령
+서버에서는 레포를 `/workspace/mvlm-hallucination`에 두고 `bash logs/queue_gen.sh <model> <tag> <단계…>`로 돌렸다. 단계의 정의는 `logs/queue_gen.sh`에 있다. 실행마다 걸린 시간과 VRAM은 `results/*/compute/runs*.csv`에 남는다.
+
+| 결과표 절 | 명령 |
+|---|---|
+| 2–3 바닐라·DAB·m1·m2 | `bash logs/queue_gen.sh <model> <tag> coco_e1 coco_m1 coco_m2 coco_dabtune coco_dab` (`DSEEDS`, `SPLITS`로 seed와 세트 지정) |
+| 7 선생님 점수 | `… coco_teacher` |
+| 8 학생 8종 (7B seed 1) | 학습 `… coco_train_both`, `coco_ctrl_<m2mean\|m1min\|m1mean\|gt>`, `coco_train_ce`, `coco_single_<cnt\|exp>` (M1 목표와 단일 SFT는 먼저 `SPLITS=train … coco_m1`). 평가 `SPLITS='val test test_extN test_unseen' … coco_eval_<both\|both_m2mean\|both_m1min\|both_m1mean\|both_gt\|ce\|single_cnt\|single_exp>`, 단일 사진 판독 `coco_m1s_single_<cnt\|exp>` |
+| 11 MIHBench (7B seed 1) | `… mih_e1 mih_m1 mih_m2 mih_dab mih_eval_<이름>` |
+| 14 VHs, 15 LIVE | `… vhs_e1 vhs_m1 vhs_dab vhs_eval_<이름>`, `… live_e1 live_m1 live_dab live_eval_<이름>` |
+| 18 M2-Mean 학생 8개 | `DSEEDS='<S…>' bash logs/queue_gen.sh <model> <tag> coco_ctrl_m2mean` 다음 `DSEEDS='<S…>' SPLITS='val test' … coco_eval_both_m2mean` (7B seed 2·3, 3B·InternVL3 seed 1·2·3) |
+| 19 attention | 모델마다 아래 세 줄 (`TQ=data/splits/coco2017_seed1/test.jsonl`) |
+| 20 교체 실험 | `python scripts/make_swap.py build && python scripts/make_swap.py check` 다음 아래 한 줄을 모델·학생마다 |
+| 21 MIHBench 3 × 3 | `… mih_e1`, `DSEEDS='1 2 3' … mih_eval_both`, `DSEEDS='1 2 3' … mih_eval_both_m2mean`, `… mih_m1` (3B, InternVL3. 7B는 seed 2·3의 두 평가만) |
+| 22 큰 N·처음 보는 클래스 3 × 3 | `DSEEDS=<S> SPLITS='test_extN test_unseen' bash logs/queue_gen.sh <model> <tag> coco_e1 coco_eval_both coco_eval_both_m2mean` |
+
+```bash
+# 19절: attention 측정과 개입 (모델 $M, 태그 $T = qwen7b | qwen3b | internvl8b)
+A="env COMPUTE_LOG=results/attn/compute/runs.csv python -m src.track"
+$A src.attn_probe --model $M --questions $TQ --qtypes forall_yes forall_no --out results/attn/raw/attn_s1_test_$T.csv
+$A src.intervene --model $M --questions $TQ --qtypes forall_no  --conditions none:1 absent:0 absent:2 absent:3 absent:4 --out_dir results/attn/raw/interv_no_s1_$T
+$A src.intervene --model $M --questions $TQ --qtypes forall_yes --conditions none:1 present:2 present:3 present:4 --out_dir results/attn/raw/interv_yes_s1_$T
+
+# 20절: 교체 실험 (바닐라 4개 모델, 7B 학생은 --adapter ckpt/coco2017_s1_B_qwen7b_<both|both_m1min|both_m1mean>/epoch1)
+env COMPUTE_LOG=results/swap/compute/runs.csv python -m src.track src.run_eval --questions data/swap/swap_s1.jsonl \
+    --model $M [--adapter <체크포인트>] --out results/swap/raw/swap_s1_<e1_$T | B_qwen7b_$L>.csv
+```
+
+- 2026-12-03 서버 묶음의 실제 실행 스크립트와 로그: `logs/run/all1203/{all_prep,all_check,all_run,mih_run}.sh`, `logs/run/extn1203/extn_run.sh`, `logs/run/all1203/server_logs/`, `logs/run/extn1203/extn_gpu*.log` (git 대상 아님).
+- 서버 환경 전체(`pip freeze`)는 `logs/run/all1203/server_env.txt`.
+
+## 4. 검증 기록 (2026-12-04, CPU)
+이 폴더로 옮긴 스크립트를 레포 루트에서 다시 돌려, 실행 당시 저장한 출력과 비교했다.
+
+| 스크립트 | 비교 대상 (실행 당시 출력) | 결과 |
+|---|---|---|
+| `mean_check.py` | `logs/run/mean_check/report.txt` | 같음 |
+| `mean_check_t7.py` | `logs/run/mean_check/{t7_report.txt,t7.csv}` | 같음 |
+| `m2mean_analysis.py` | `logs/run/all1203/out/{m2mean_report.txt,m2mean_cells.csv}` | 같음 |
+| `attention_analysis.py` | `logs/run/all1203/out/attention_report.txt` | 같음 |
+| `swap_analysis.py` | `logs/run/all1203/out/swap_report.txt` | 같음 |
+| `mih_bb_analysis.py` | `logs/run/all1203/out/mih_bb_report.txt` | 같음 |
+| `extn_analysis.py` | `logs/run/extn1203/extn_out/{report.txt,cells.csv}` | 같음 |
+| `cross_table2.py exists` | `logs/run/ext_extra/ct_exists.txt` | 같음 |
+| `cross_table2.py forall` | `logs/run/ext_extra/ct_forall.txt` | 기존 21줄 같음. seed 2·3 학생 4줄이 새로 나옴 |
+| `task_diff.py`, `ext_pred.py` | `logs/run/ext_extra/{task_diff,ext_pred}.txt` | 같음 |
+| `vhs_extra.py` | `logs/run/ext_extra/vhs_extra/` | `report.txt`와 요약 CSV 7개 같음. 문항별 점수·임계값 CSV 3개는 부동소수 끝자리(1e-15)만 다름 |
+| `vhs_figs.py`, `mih_figs.py` | `docs/figs/{vhs,mihbench}/*.png` | 그림 7개 모두 바이트 단위로 같음 |
+| `mih_extra.py` | 저장된 출력 없음. `docs/results_tables.md` 11-1절 | 임계값 표 15줄, 반례 재현율과 CI, 짝지은 차이 행렬을 대조해 같음 |
+
+- `mih_extra.py`와 `mih_figs.py`는 원본 파일이 임시 폴더와 함께 지워져서, 2026-12-04에 작업 기록(작성 1회와 수정 이력)을 순서대로 다시 적용해 복원했다. 복원본은 `logs/run/mih_s1/recovered_1204/`에도 있다.
+- 비교할 저장 출력이 없어 실행만 확인한 것: `ext_md.py` (종료 코드 0).
+- 이번에 다시 돌리지 않은 것: `teacher_check.py`, `judge_controls.py`, `delta_gamma_beta.py`, `calibrate*.py`, `make_swap.py`, `vhs_oracle_prep.py`, `rep_compare.py`.

@@ -1,0 +1,203 @@
+{
+ "doc": "docs/token_control.md",
+ "base_pixels": 200704,
+ "k": {
+  "k4": 4.0,
+  "k2": 2.0,
+  "k133": 1.3333333333333333,
+  "k050": 0.5,
+  "k033": 0.3333333333333333,
+  "k025": 0.25
+ },
+ "cells": [
+  {
+   "arm": "main",
+   "N": 2,
+   "k": "k4",
+   "k_value": 4.0,
+   "pixels": 802816,
+   "config": "configs/tok_k4.yaml",
+   "questions": "data/tokctl/test_s{S}_N2.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N2_k4_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N2_k4_m1_{tag}.csv"
+  },
+  {
+   "arm": "main",
+   "N": 2,
+   "k": "k2",
+   "k_value": 2.0,
+   "pixels": 401408,
+   "config": "configs/tok_k2.yaml",
+   "questions": "data/tokctl/test_s{S}_N2.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N2_k2_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N2_k2_m1_{tag}.csv"
+  },
+  {
+   "arm": "main",
+   "N": 4,
+   "k": "k2",
+   "k_value": 2.0,
+   "pixels": 401408,
+   "config": "configs/tok_k2.yaml",
+   "questions": "data/tokctl/test_s{S}_N4.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N4_k2_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N4_k2_m1_{tag}.csv"
+  },
+  {
+   "arm": "main",
+   "N": 6,
+   "k": "k133",
+   "k_value": 1.3333333333333333,
+   "pixels": 267605,
+   "config": "configs/tok_k133.yaml",
+   "questions": "data/tokctl/test_s{S}_N6.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N6_k133_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N6_k133_m1_{tag}.csv"
+  },
+  {
+   "arm": "aux",
+   "N": 4,
+   "k": "k050",
+   "k_value": 0.5,
+   "pixels": 100352,
+   "config": "configs/tok_k050.yaml",
+   "questions": "data/tokctl/test_s{S}_N4.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N4_k050_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N4_k050_m1_{tag}.csv"
+  },
+  {
+   "arm": "aux",
+   "N": 6,
+   "k": "k033",
+   "k_value": 0.3333333333333333,
+   "pixels": 66901,
+   "config": "configs/tok_k033.yaml",
+   "questions": "data/tokctl/test_s{S}_N6.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N6_k033_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N6_k033_m1_{tag}.csv"
+  },
+  {
+   "arm": "aux",
+   "N": 8,
+   "k": "k025",
+   "k_value": 0.25,
+   "pixels": 50176,
+   "config": "configs/tok_k025.yaml",
+   "questions": "data/tokctl/test_s{S}_N8.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N8_k025_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N8_k025_m1_{tag}.csv"
+  },
+  {
+   "arm": "aux",
+   "N": 8,
+   "k": "k050",
+   "k_value": 0.5,
+   "pixels": 100352,
+   "config": "configs/tok_k050.yaml",
+   "questions": "data/tokctl/test_s{S}_N8.jsonl",
+   "out_e1": "results/tokctl/raw/tok_s{S}_N8_k050_e1_{tag}.csv",
+   "out_m1": "results/tokctl/raw/tok_s{S}_N8_k050_m1_{tag}.csv"
+  }
+ ],
+ "diagonals": {
+  "main": [
+   [
+    2,
+    "k4"
+   ],
+   [
+    4,
+    "k2"
+   ],
+   [
+    6,
+    "k133"
+   ],
+   [
+    8,
+    "k1"
+   ]
+  ],
+  "aux": [
+   [
+    2,
+    "k1"
+   ],
+   [
+    4,
+    "k050"
+   ],
+   [
+    6,
+    "k033"
+   ],
+   [
+    8,
+    "k025"
+   ]
+  ]
+ },
+ "counts": {
+  "s1_N2": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 684
+  },
+  "s1_N4": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 1253
+  },
+  "s1_N6": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 1825
+  },
+  "s1_N8": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 2372
+  },
+  "s2_N2": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 686
+  },
+  "s2_N4": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 1267
+  },
+  "s2_N6": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 1817
+  },
+  "s2_N8": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 2377
+  },
+  "s3_N2": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 686
+  },
+  "s3_N4": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 1249
+  },
+  "s3_N6": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 1818
+  },
+  "s3_N8": {
+   "questions": 400,
+   "forall": 200,
+   "single_pairs": 2383
+  }
+ },
+ "note": "k1 칸은 기존 결과 (results/coco2017_custom/raw/vanilla, raw/m1) 를 쓴다. m1 은 seed 1 만 돌린다."
+}
