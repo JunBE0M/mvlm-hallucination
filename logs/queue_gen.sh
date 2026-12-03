@@ -3,6 +3,9 @@
 #   steps: e1 m1 m2 m0 var big m1big e3 lens m2big  (기본: e1 m1 m2 m0 var big m1big e3)
 #   COCO 2017 분할 steps: coco_e1 coco_m1 coco_m2 coco_dab coco_dabtune coco_teacher coco_train_<loss> coco_eval_<loss>
 #                         coco_ctrl_<rule> coco_single_<kind> coco_m1s_<이름>  (아래 coco 블록)
+#   MIHBench Existence steps: mih_e1 mih_m1 mih_m2 mih_dab mih_eval_<체크포인트 이름>  (아래 mih 블록)
+#   NLVR2 순수 ∀/∃ steps: nlvr2_e1 nlvr2_m1 nlvr2_dab nlvr2_eval_<체크포인트 이름>  (아래 nlvr2 블록)
+#   Visual Haystacks / LIVE steps: {vhs,live}_e1 {vhs,live}_m1 {vhs,live}_dab {vhs,live}_eval_<체크포인트 이름>  (아래 블록)
 cd /workspace/mvlm-hallucination
 source /venv/main/bin/activate
 export HF_HOME=/workspace/.hf_home
@@ -15,6 +18,15 @@ run(){ echo "=== $(date +%H:%M) START $*"; "$@" 2>&1 | grep --line-buffered -vE 
 CC=results/coco2017_custom; CR=$CC/raw; mkdir -p $CR/{vanilla,dab,m1,m2,teacher,b}   # raw 는 방법별 하위 폴더
 export COMPUTE_LOG=$CC/compute/runs.csv
 trun(){ run python -m src.track "$@"; }      # src.track 으로 감싸 실행 (기록만 추가, 실행 결과는 run 과 같음)
+# MIHBench Existence (docs/mihbench_students.md): 문항 data/mih/existence.jsonl, 결과 results/mihbench/raw, 실행 기록은 따로
+MB=results/mihbench; MR=$MB/raw; MQ=data/mih/existence.jsonl; mkdir -p $MR
+mrun(){ run env COMPUTE_LOG=$MB/compute/runs.csv python -m src.track "$@"; }
+# NLVR2 순수 ∀/∃ (docs/nlvr2_check.md): 문항 data/nlvr2/quant.jsonl, 결과 results/nlvr2/raw, 실행 기록은 따로
+NB2=results/nlvr2; NR=$NB2/raw; NQ=data/nlvr2/quant.jsonl; mkdir -p $NR
+nrun(){ run env COMPUTE_LOG=$NB2/compute/runs.csv python -m src.track "$@"; }
+# Visual Haystacks / LIVE (docs/external_benchmarks.md): 문항 data/{vhs,live}/quant.jsonl, 결과 results/{vhs,live}/raw
+mkdir -p results/vhs/raw results/live/raw
+xrun(){ local b=$1; shift; run env COMPUTE_LOG=results/$b/compute/runs.csv python -m src.track "$@"; }
 for s in $STEPS; do case $s in
   e1)    run python -m src.run_eval --model $M --out $R/e1_$T.csv ;;
   m1agg) run python -m src.per_image --aggregate --single $R/m1_single_$T.csv --out $R/m1_agg_$T.csv ;;
@@ -78,5 +90,41 @@ for s in $STEPS; do case $s in
   coco_eval_*) L=${s#coco_eval_}; for S in ${DSEEDS:-1 2 3}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
               for sp in ${SPLITS:-val}; do
                 trun src.run_eval --model $M --adapter $A --questions data/splits/coco2017_seed$S/$sp.jsonl --out $CR/b/coco2017_s${S}_B_e1_${sp}_${T}_$L.csv; done; done ;;
+  # ---- MIHBench Existence (docs/mihbench_students.md, 2026-12-01). 사진은 먼저 bash logs/fetch_mih.sh
+  #   외부 데이터로 학습하거나 임계값을 고르지 않는다. 결과 파일 이름은 src/bench_mih.py 의 find_methods 와 맞춘다
+  #   mih_m1: 사진별 판독 (평균·min 은 집계 파일 하나에). mih_dab: ALPHAS (기본 0.5). mih_eval_<이름>: 학생, DSEEDS 기본 1
+  mih_e1)   mrun src.run_eval --model $M --questions $MQ --out $MR/mih_e1_$T.csv ;;
+  mih_m1)   mrun src.per_image --model $M --questions $MQ --out $MR/mih_m1_single_$T.csv
+            mrun src.per_image --aggregate --questions $MQ --single $MR/mih_m1_single_$T.csv --out $MR/mih_m1_agg_$T.csv ;;
+  mih_m2)   mrun src.isolated --model $M --questions $MQ --mode post --out $MR/mih_m2_post_$T.csv ;;
+  mih_dab)  for a in ${ALPHAS:-0.5}; do
+              mrun src.dab --model $M --questions $MQ --alpha $a --base_ratio ${BR:-0.2} --out $MR/mih_dab_a${a}_$T.csv; done ;;
+  mih_eval_*) L=${s#mih_eval_}; for S in ${DSEEDS:-1}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
+              mrun src.run_eval --model $M --adapter $A --questions $MQ --out $MR/mih_s${S}_B_${T}_$L.csv; done ;;
+  # ---- NLVR2 순수 ∀/∃ (docs/nlvr2_check.md, 2026-12-01). 사진과 문항은 먼저 bash logs/fetch_nlvr2.sh
+  #   nlvr2_m1: 문항의 single_prompt(주어를 "The image" 로 바꾼 문장)로 사진마다 판독, ∀ min / ∃ max. 파일 이름은 src/bench_nlvr2.py 와 맞춘다
+  nlvr2_e1)  nrun src.run_eval --model $M --questions $NQ --out $NR/nlvr2_e1_$T.csv ;;
+  nlvr2_m1)  nrun src.per_image --model $M --questions $NQ --out $NR/nlvr2_m1_single_$T.csv
+             nrun src.per_image --aggregate --questions $NQ --single $NR/nlvr2_m1_single_$T.csv --out $NR/nlvr2_m1_agg_$T.csv ;;
+  nlvr2_dab) for a in ${ALPHAS:-0.5}; do
+               nrun src.dab --model $M --questions $NQ --alpha $a --base_ratio ${BR:-0.2} --out $NR/nlvr2_dab_a${a}_$T.csv; done ;;
+  nlvr2_eval_*) L=${s#nlvr2_eval_}; for S in ${DSEEDS:-1}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
+               nrun src.run_eval --model $M --adapter $A --questions $NQ --out $NR/nlvr2_s${S}_B_${T}_$L.csv; done ;;
+  # ---- Visual Haystacks 여러 장 / LIVE 본 실험 (docs/external_benchmarks.md, 2026-12-01). 사진은 bash logs/fetch_coco_images.sh vhs|live
+  #   vhs_m1: 기준·대상 물체를 사진마다 단일 질문으로 판독만 한다 (분해 점수는 python -m src.bench_vhs report 가 계산)
+  #   live_*: 사진 4장 앞에 "Image k: " 번호 (--image_labels). live_m1: 지정 사진마다 바꾼 질문으로 판독 후 ∀ min / ∃·한 장 max
+  vhs_e1)   xrun vhs src.run_eval --model $M --questions data/vhs/quant.jsonl --out results/vhs/raw/vhs_e1_$T.csv ;;
+  vhs_m1)   xrun vhs src.per_image --model $M --questions data/vhs/m1_aux.jsonl --out results/vhs/raw/vhs_m1_single_$T.csv ;;
+  vhs_dab)  for a in ${ALPHAS:-0.5}; do
+              xrun vhs src.dab --model $M --questions data/vhs/quant.jsonl --alpha $a --base_ratio ${BR:-0.2} --out results/vhs/raw/vhs_dab_a${a}_$T.csv; done ;;
+  vhs_eval_*) L=${s#vhs_eval_}; for S in ${DSEEDS:-1}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
+              xrun vhs src.run_eval --model $M --adapter $A --questions data/vhs/quant.jsonl --out results/vhs/raw/vhs_s${S}_B_${T}_$L.csv; done ;;
+  live_e1)  xrun live src.run_eval --model $M --image_labels --questions data/live/quant.jsonl --out results/live/raw/live_e1_$T.csv ;;
+  live_m1)  xrun live src.per_image --model $M --questions data/live/m1_aux.jsonl --out results/live/raw/live_m1_single_$T.csv
+            xrun live src.per_image --aggregate --questions data/live/m1_aux.jsonl --single results/live/raw/live_m1_single_$T.csv --out results/live/raw/live_m1_agg_$T.csv ;;
+  live_dab) for a in ${ALPHAS:-0.5}; do
+              xrun live src.dab --model $M --image_labels --questions data/live/quant.jsonl --alpha $a --base_ratio ${BR:-0.2} --out results/live/raw/live_dab_a${a}_$T.csv; done ;;
+  live_eval_*) L=${s#live_eval_}; for S in ${DSEEDS:-1}; do A=ckpt/coco2017_s${S}_B_${T}_$L/${EPOCH:-epoch1}
+              xrun live src.run_eval --model $M --image_labels --adapter $A --questions data/live/quant.jsonl --out results/live/raw/live_s${S}_B_${T}_$L.csv; done ;;
 esac; done
 echo QUEUE_DONE $T
