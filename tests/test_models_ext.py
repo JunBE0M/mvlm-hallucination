@@ -104,3 +104,18 @@ def test_run_eval_row_with_ext_model():
     row = score_from_logits(vlm, vlm.forward_last_logits(x), q, x)
     assert set(row) == set(COLUMNS) and row["n_image_tokens"] == [169, 169] and row["m"] == pytest.approx(row["logit_yes"] - row["logit_no"])
     assert row["logit_yes"] == pytest.approx(row["logit_yes_space"])          # 이 모델의 답 토큰은 공백 변형이다
+
+
+def test_pilot_reports_variant_and_self_check():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import pilot_ext as P
+    vlm = tiny("gemma4_t140")
+    qs = [dict(qid="a", cls="dog", N=2, image_ids=[1, 2], image_paths=["a.jpg", "b.jpg"], present_positions=[0], qtype="forall_no"),
+          dict(qid="b", cls="cat", N=2, image_ids=[3, 4], image_paths=["c.jpg", "d.jpg"], present_positions=[1], qtype="forall_no")]
+    items, prompts = P.pick_items(qs, 4)
+    assert [it["present"] for it in items] == [1, 1, 0, 0] and all("in the image?" in prompts[it["key"]] for it in items)
+    res = P.run_pilot(vlm, items, prompts, lambda p: Image.new("RGB", (96, 72), "gray"))
+    assert res["n"] == 4 and 0 <= res["top1_primary_share"] <= 1 and res["self_check"]["ok"] and len(res["rows"][0]["n_image_tokens"]) == 1
+    assert res["ok"] == (res["top1_primary_share"] >= 0.9)          # 무작위 가중치라 보통 실패로 판정된다 (판정 규칙만 확인)
