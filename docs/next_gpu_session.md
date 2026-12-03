@@ -41,11 +41,11 @@
 | 극성 2×2: 5개 모델 (seed 1은 문형 2개, seed 2·3은 주 문형) | 5 | 새 "모두 없음" 짝 400 × seed 3. 나머지는 기존 사진 묶음에 질문만 바꿈 | 66,000 | 0 | 약 8.8 |
 | 극성 2×2: 7B 학생 2개 (seed 1, 주 문형) | 2 | 없음 | 7,200 | 0 | 약 0.9 |
 | 극성 2×2: 신규 모델 2개 (seed 1, 주 문형) | 2 | 없음 | 7,200 | 0 | 약 0.7–1.6 |
-| 토큰 수 통제: 주 실험 | 3 | 없음 (기존 test 문항) | ≤ 31,200 | 0 | 약 4 |
-| 토큰 수 통제: 보조 실험 | 3 | 없음 | ≤ 45,600 | 0 | 약 1.6 |
+| 토큰 수 통제: 주 실험 | 3 | 없음 (기존 test 문항) | 27,738 | 0 | 약 4 |
+| 토큰 수 통제: 보조 실험 | 3 | 없음 | 37,866 | 0 | 약 1.6 |
 | 신규 모델 2개: 바닐라와 사진별 분해 (+ Gemma 4 점검) | 2 | 없음 | 약 44,200 | 0 | 약 2.2–6.7 |
 | 단계별 추론 (조건 8개) | 5 (생성은 3) | 없음 (기존 test·큰 N 문항) | 약 25,400 | 최대 약 40만 | 약 6.8 |
-| **합** | 기존 5 + 신규 2 | | **약 23만** | **최대 약 40만** | **약 26–31** |
+| **합** | 기존 5 + 신규 2 | | **약 22만** | **최대 약 40만** | **약 26–31** |
 
 - 산정 근거: 실측 실행 시간 (`results/coco2017_custom/compute/runs.csv`). test 1,600문항 평가 1회에 3B 635초, 7B 752초, Qwen3-VL 571초, InternVL3 654초, LLaVA 1,249초.
 - 추정이 들어간 곳: 생성 속도(토큰당 0.03초 가정), 해상도를 바꾼 칸의 문항당 시간(토큰 수에 비례한다고 가정), 새 모델의 속도(기존 8B급의 범위로 가정). 서버에서 첫 20문항으로 다시 잰다.
@@ -93,3 +93,22 @@
 | MIHBench 재실행 | 7B 바닐라, b, M2-Mean |
 | 추가 학습 | 없음 |
 | 사전 예측 | 실행 전 커밋. push와 GPU 실행은 보고 뒤 승인 |
+
+## 8. 구현 상태와 실행 명령 (2026-12-04 02:02 한국시간. CPU 테스트까지 끝, GPU 실행 전)
+- 새 코드는 모두 작성했고 CPU 테스트를 통과했다 (전체 163개 통과, 1개 건너뜀. 새 테스트 23개). 기존 코드에서 바꾼 것은 `src/models.py`의 모델 등록과 불러오기 분기 10줄뿐이다.
+- 문항 파일: 극성 2×2는 seed 3개 모두 생성·점검 통과 (`polarity_check.md` 7절에 sha256). 토큰 수 통제와 단계별 추론은 기존 test 문항을 쓴다.
+- 실행 전에 남은 것: 코드 커밋, 원격 push, 서버 생성 (모두 사용자 승인 뒤). 서버용 작업 목록 스크립트는 승인 뒤에 아래 명령으로 만든다.
+
+실행 명령 (서버의 레포 루트에서. `R="python -m src.track"`, 모델 이름과 태그는 `scripts/README.md`)
+
+| 실험 | 명령 |
+|---|---|
+| 7B MIHBench 재실행 | `bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b mih_e1`, `DSEEDS=1 bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b mih_eval_both mih_eval_both_m2mean` (출력 폴더는 `results/mihbench/raw_rerun1204/`로 옮겨 기존 파일을 덮어쓰지 않는다) |
+| 극성 2×2 | `$R src.run_eval --model <모델> --questions data/polarity/polarity_s<S>_<main\|aux>.jsonl --out results/polarity/raw/pol_s<S>_<main\|aux>_e1_<tag>.csv`. 학생은 `--adapter ckpt/coco2017_s1_B_qwen7b_<both\|both_m2mean>/epoch1 --out …/pol_s1_main_B_qwen7b_<이름>.csv` |
+| 토큰 수 통제 | 칸마다 `$R src.run_eval --config configs/tok_<k>.yaml --model <모델> --questions data/tokctl/test_s<S>_N<n>.jsonl --out results/tokctl/raw/tok_s<S>_N<n>_<k>_e1_<tag>.csv`, 단일 사진은 `$R src.per_image --config configs/tok_<k>.yaml --model <모델> --questions data/tokctl/test_s1_N<n>.jsonl --out results/tokctl/raw/tok_s1_N<n>_<k>_m1_<tag>.csv` (칸 목록 `data/tokctl/cells.json`) |
+| 신규 모델 | `DSEEDS='1 2 3' SPLITS=test bash logs/queue_gen.sh <idefics3-8b\|gemma4-12b> <tag> coco_e1 coco_m1`, 극성 2×2는 위와 같은 명령, Gemma 4 점검은 `--model gemma4-12b-t140` |
+| 단계별 추론 | `$R src.cot_eval --model <모델> --cond <R\|Z\|S\|SR\|SL\|O\|F> --questions data/splits/coco2017_seed1/<test\|test_extN>.jsonl --out results/cot/raw/cot_s1_<split>_<조건>_<tag>.csv` (Z와 F는 `--qtypes forall_yes forall_no`) |
+| 실행 기록 | `python -m src.run_manifest --out results/session1204/run.json --session session1204 --pred_commit 8e54060 --questions … --models … --adapters … --configs …` (커밋되지 않은 코드가 있으면 거부한다) |
+
+분석 (로컬, CPU): `python scripts/polarity_analysis.py`, `python scripts/token_control_analysis.py`, `python scripts/cot_analysis.py`. 신규 모델의 기본 분석은 기존 스크립트(`src.dab_eval`, `scripts/mean_check.py`)에 태그를 넣어 돌린다.
+

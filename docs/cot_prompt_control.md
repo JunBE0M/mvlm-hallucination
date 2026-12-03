@@ -213,3 +213,11 @@
 | **합** | | **25,400** | **최대 약 40만** | **약 6.8** |
 
 - 가정은 8-6과 같다 (생성은 토큰당 0.03초로 가정, 첫 20문항으로 다시 잰다). 다시 묻는 forward가 빠지고 조건 두 개가 늘어, 합은 약 6.3에서 약 6.8 GPU시간이 됐다.
+
+## 10. 구현과 확인한 것 (2026-12-04 02:01 한국시간. GPU 실행 전)
+- 코드: `src/cot_eval.py` (조건 8개), `tests/test_cot_eval.py`, `scripts/cot_analysis.py`. 기존 코드는 바꾸지 않았다. 실행은 `python -m src.track src.cot_eval --model <모델> --cond <조건> --questions <문항> --out results/cot/raw/cot_s1_{test|test_extN}_{조건}_{tag}.csv`. 조건 이름은 D, R, Z, S, SR, SL, O, F다.
+- **9-3의 답 토큰 변형을 고정한다 (결과를 보기 전).** Qwen 계열 토크나이저에서 `Final answer: Yes`는 […, `:`, ` Yes`]로 나뉜다 (테스트로 확인). 그래서 Z·S·SR·SL·O·F의 점수는 `Final answer:` 다음 자리의 logit(` Yes`) − logit(` No`)다. D와 R은 기존대로 첫 토큰의 logit(`Yes`) − logit(`No`)다. 생성 조건을 돌리는 세 모델(7B, 3B, InternVL3)은 모두 이 토크나이저를 쓴다. 공백 없는 변형의 값도 함께 저장한다.
+- CPU에서 확인 (실제 처리기 + 작은 무작위 가중치 모델): D 조건의 점수가 기존 `run_eval` 경로의 점수와 같다. O와 F는 써 넣은 글이 다르면 점수가 달라진다. 생성 조건은 생성 → `Final answer:` 찾기(없으면 형식 실패로 기록하고 붙임) → 같은 글을 다시 넣어 점수 읽기까지 돈다.
+- 판정 줄 읽기: `Image k: Present|Absent`를 대소문자 구분 없이 읽고, 1..N이 한 번씩 나와야 형식이 맞는 것으로 본다.
+- 반사실 주입(F)에서 뒤집는 줄: ∀ 정답 Yes는 무작위 한 줄을 Absent로, ∀ 정답 No는 반례 줄을 Present로, ∃ 정답 Yes는 있는 사진 줄을 Absent로, ∃ 정답 No는 무작위 한 줄을 Present로. 난수는 문항마다 고정.
+- 분석 스크립트는 모의 결과로 표와 P24–P28, P94–P96, P101–P102 판정이 계산되는 것을 확인했다.
