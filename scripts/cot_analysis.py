@@ -54,15 +54,33 @@ def gamma(groups, Ns) -> float:
     return float("nan") if (mu <= 0).any() else float(-np.polyfit(np.log(Ns), np.log(mu), 1)[0])
 
 
-def boot_pairs(dfs: list[pd.DataFrame], fn, nb, rng):
-    """같은 쌍(pair_id)을 뽑아 fn(재추출한 표들) 을 nb 번. dfs 는 같은 문항의 ∀ 결과들."""
-    pids = sorted(set.intersection(*[set(d.pair_id) for d in dfs]))
-    by = [{p: g for p, g in d[d.pair_id.isin(pids)].groupby("pair_id")} for d in dfs]
-    out = []
+def pair_arrays(dfs: list[pd.DataFrame]):
+    """∀ 최소 쌍을 표마다 같은 순서로: N[P], [(정답 Yes 쪽 m[P], 정답 No 쪽 m[P]) …]. 모든 표에 있는 쌍만 쓴다."""
+    piv = [d[d.family == "forall"].pivot_table(index=["pair_id", "N"], columns="yes", values="m").dropna() for d in dfs]
+    idx = piv[0].index
+    for x in piv[1:]:
+        idx = idx.intersection(x.index)
+    return idx.get_level_values("N").to_numpy(), [(x.loc[idx][True].to_numpy(), x.loc[idx][False].to_numpy()) for x in piv]
+
+
+def auc_pairs(my, mn) -> float:
+    return auc(np.r_[my, mn], np.r_[np.ones(len(my), bool), np.zeros(len(mn), bool)])
+
+
+def gamma_pairs(my, mn, N) -> float:
+    Ns = np.unique(N)
+    mu = np.array([(my[N == n] - mn[N == n]).mean() for n in Ns])
+    return float("nan") if (mu <= 0).any() else float(-np.polyfit(np.log(Ns), np.log(mu), 1)[0])
+
+
+def boot_pairs(dfs: list[pd.DataFrame], stat, nb, rng) -> tuple[float, float, float]:
+    """쌍(pair_id) 단위 재추출. stat([(my, mn) …], N) -> 값. 반환: 점추정, CI 하한, 상한."""
+    N, arrs = pair_arrays(dfs)
+    bs = []
     for _ in range(nb):
-        s = rng.choice(len(pids), len(pids))
-        out.append(fn([pd.concat([b[pids[i]].assign(pair_id=f"{pids[i]}#{j}") for j, i in enumerate(s)]) for b in by]))
-    return np.array(out, float)
+        s = rng.integers(0, len(N), len(N))
+        bs.append(stat([(a[s], b[s]) for a, b in arrs], N[s]))
+    return (stat(arrs, N), *ci(np.array(bs, float)))
 
 
 def ci(v):
@@ -175,10 +193,7 @@ def main(argv=None):
         say(f"P25 S 의 집계 일치율 ≥ 90%: {r['집계일치율']:.3f} ->", ok(r["집계일치율"] >= .90))
         Sd, Dd = both_splits(M, "S"), both_splits(M, "D")
         if Dd is not None:
-            f = lambda ds: gamma(gamma_groups(ds[0]), sorted(gamma_groups(ds[0]))) - gamma(gamma_groups(ds[1]), sorted(gamma_groups(ds[1])))  # noqa: E731
-            fa_s, fa_d = Sd[Sd.family == "forall"], Dd[Dd.family == "forall"].loc[lambda x: x.index.isin(Sd.index)]
-            dg = f([fa_s, fa_d])
-            lo, hi = ci(boot_pairs([fa_s, fa_d], f, a.nb, rng))
+            dg, lo, hi = boot_pairs([Sd, Dd[Dd.index.isin(Sd.index)]], lambda A, N: gamma_pairs(*A[0], N) - gamma_pairs(*A[1], N), a.nb, rng)
             m1p = f"{a.base_raw}/m1/coco2017_s{S}_m1_agg_test_{M}.csv"
             msg = f"P26 γ(S) − γ(D) = {dg:+.2f} [{lo:+.2f}, {hi:+.2f}] (CI 상한 < 0 이어야 함)"
             good = hi < 0
@@ -187,9 +202,7 @@ def main(argv=None):
                 st = get(M, "S")
                 st = st[st.family == "forall"]
                 u = st.assign(m=m1.m.loc[st.index].to_numpy())
-                fa2 = lambda ds: auc(ds[0].m, ds[0].yes) - auc(ds[1].m, ds[1].yes)  # noqa: E731
-                da = fa2([st, u])
-                lo2, hi2 = ci(boot_pairs([st, u], fa2, a.nb, rng))
+                da, lo2, hi2 = boot_pairs([st, u], lambda A, N: auc_pairs(*A[0]) - auc_pairs(*A[1]), a.nb, rng)
                 msg += f", ∀ AUC(S) − AUC(m1 상한) = {da:+.3f} [{lo2:+.3f}, {hi2:+.3f}] (CI 상한 < 0 이어야 함)"
                 good &= hi2 < 0
             say(msg, "->", ok(good))
@@ -204,11 +217,9 @@ def main(argv=None):
         say(f"P28 F 에서 최종 답이 글을 따르는 비율 ≥ 80%: 생성 답 {r['글을_따름']:.3f}, logit 판정 {r['글을_따름_logit']:.3f} ->", ok(r["글을_따름"] >= .80))
     Zd, Sd, Dd = get(M, "Z"), get(M, "S"), get(M, "D")
     if Zd is not None and Sd is not None:
-        fz, fs = Zd[Zd.family == "forall"], Sd[Sd.family == "forall"].loc[lambda x: x.index.isin(Zd.index)]
-        f = lambda ds: auc(ds[0].m, ds[0].yes) - auc(ds[1].m, ds[1].yes)  # noqa: E731
-        lo, hi = ci(boot_pairs([fz, fs], f, a.nb, rng))
+        dz, lo, hi = boot_pairs([Zd, Sd[Sd.index.isin(Zd.index)]], lambda A, N: auc_pairs(*A[0]) - auc_pairs(*A[1]), a.nb, rng)
         zacc, dacc = row(M, "Z").get("한번에쓴답_정확도_forall", float("nan")), row(M, "D")["logit_정확도_forall"] if row(M, "D") is not None else float("nan")
-        say(f"P95 ∀ AUC(Z) − AUC(S) = {f([fz, fs]):+.3f} [{lo:+.3f}, {hi:+.3f}] (CI 상한 < 0), Z 의 한 번에 쓴 답 정확도 {zacc:.3f} > 바닐라 {dacc:.3f} ->",
+        say(f"P95 ∀ AUC(Z) − AUC(S) = {dz:+.3f} [{lo:+.3f}, {hi:+.3f}] (CI 상한 < 0), Z 의 한 번에 쓴 답 정확도 {zacc:.3f} > 바닐라 {dacc:.3f} ->",
             ok(hi < 0 and zacc > dacc))
     if a.others:
         res = {}

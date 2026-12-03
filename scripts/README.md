@@ -54,13 +54,15 @@
 | `mih_bb_analysis.py` | 21 (P75–P79) | `results/mihbench/raw` | `python scripts/mih_bb_analysis.py` | `results/mihbench/analysis/backbones/` |
 | `extn_analysis.py` | 22 (P68–P74) | `raw/{vanilla,b}`의 test·test_extN·test_unseen | `python scripts/extn_analysis.py` | `results/coco2017_custom/analysis/extn_repro/` |
 | `rep_compare.py` | 서버 재현 확인 | 서버에서 다시 돌린 24문항 | `python scripts/rep_compare.py <rep 폴더>` | 표준 출력 |
-| `make_polarity.py` | (다음 GPU 세션) 극성 2×2 문항 생성·점검 | test 문항, COCO 주석, m1 점수 | `python scripts/make_polarity.py build --seed S` / `check --seed S` | `data/polarity/` |
-| `polarity_analysis.py` | (다음 GPU 세션) 극성 2×2, P80–P88 | `results/polarity/raw`, 기존 test 결과, m1 | `python scripts/polarity_analysis.py` | `results/polarity/analysis/` |
-| `make_token_cells.py` | (다음 GPU 세션) 토큰 수 통제 준비 | `configs/default.yaml`, test 문항 | `python scripts/make_token_cells.py` | `configs/tok_k*.yaml`, `data/tokctl/` |
-| `token_control_analysis.py` | (다음 GPU 세션) 토큰 수 통제, P89–P93·P103–P105 | `results/tokctl/raw`, 기존 test 결과, m1 | `python scripts/token_control_analysis.py` | `results/tokctl/analysis/` |
-| `cot_analysis.py` | (다음 GPU 세션) 단계별 추론, P24–P28·P94–P96·P101–P102 | `results/cot/raw` (`python -m src.cot_eval`), 기존 test 결과 | `python scripts/cot_analysis.py` | `results/cot/analysis/` |
+| `make_polarity.py` | 23 (문항 생성·점검) | test 문항, COCO 주석, m1 점수 | `python scripts/make_polarity.py build --seed S` / `check --seed S` | `data/polarity/` |
+| `polarity_analysis.py` | 23 (P80–P88) | `results/polarity/raw`, 기존 test 결과, m1 | `python scripts/polarity_analysis.py` | `results/polarity/analysis/` |
+| `make_token_cells.py` | 24 (준비) | `configs/default.yaml`, test 문항 | `python scripts/make_token_cells.py` | `configs/tok_k*.yaml`, `data/tokctl/` |
+| `token_control_analysis.py` | 24 (P89–P93·P103–P105) | `results/tokctl/raw`, 기존 test 결과, m1 | `python scripts/token_control_analysis.py` | `results/tokctl/analysis/` |
+| `nonqwen_analysis.py` | 25 (P97–P100) | `raw/{vanilla,m1}`의 idefics3·gemma4 결과 | `python scripts/nonqwen_analysis.py` | `results/coco2017_custom/analysis/nonqwen/` |
+| `pilot_ext.py` | 모델 점검 (서버, 단일 사진 질문) | 모델 가중치 | `python scripts/pilot_ext.py --model <모델> --out <json>` | 점검 결과 json |
+| `cot_analysis.py` | 27. 단계별 추론, P24–P28·P94–P96·P101–P102 | `results/cot/raw` (`python -m src.cot_eval`), 기존 test 결과 | `python scripts/cot_analysis.py` | `results/cot/analysis/` |
 
-- "(다음 GPU 세션)"이라고 적은 스크립트는 2026-12-04에 만들었고 아직 실제 결과에 돌리지 않았다. 모의 결과로 판정 로직만 확인했다 (`docs/next_gpu_session.md`). 실행 기록은 `python -m src.run_manifest`가 `run.json`으로 남긴다.
+- 23–27절의 스크립트는 2026-12-04 세션의 것이다. 실행 전에 모의 결과로 판정 로직을 확인했고, 실행 기록은 `python -m src.run_manifest`가 `results/session1204/run.json`으로 남겼다 (`docs/next_gpu_session.md` 9절). `cot_analysis.py`는 결과를 본 뒤 재추출 계산만 배열 방식으로 고쳤다 (통계의 정의는 같음).
 - `attention_analysis.py`, `swap_analysis.py`, `mean_check.py`는 출력 폴더에 `res.pkl`(중간 계산 저장)도 쓴다. 다시 만들 수 있는 파일이다.
 - `cross_table2.py forall`은 `results/mihbench/raw`에 있는 모든 학생을 읽는다. 2026-12-04부터 seed 2·3 학생 4줄이 더 나온다 (기존 줄의 숫자는 그대로).
 - 결과표 2–5절(바닐라, 방법 비교, 격리·집계 분해, 강건성)의 집계는 `python -m src.dab_eval` (출력 기본값 `results/coco2017_custom/analysis/`의 `auc.csv`, `diff.csv`, `beta.csv`, `dab_alpha.csv`, `summary.txt`)과 `src.agg_analysis`에 있다.
