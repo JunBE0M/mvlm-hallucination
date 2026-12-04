@@ -1,0 +1,116 @@
+{
+ "doc": "docs/openimages_check.md",
+ "created_by": "python scripts/make_openimages.py build",
+ "seed": 3,
+ "created_kst": "2026-12-04 17:18",
+ "pools_sha256": "8b4719565680646bedda2dead23dd2d004a4af23aedf817cf90a53a209b80077",
+ "rng": "random.Random('oiv7-s{S}|{cls}|{N}'), 자리는 random.Random('oiv7-s{S}|pos|{SA|SB}|{N}')",
+ "n_pairs": {
+  "SA": 240,
+  "SB": 240
+ },
+ "n_bundles": 960,
+ "n_images": 2354,
+ "max_uses_per_image": 11,
+ "images_used_once": 647,
+ "images_per_class": {
+  "airplane": 223,
+  "boat": 221,
+  "bus": 172,
+  "car": 237,
+  "cat": 190,
+  "dog": 220,
+  "horse": 207,
+  "laptop": 169,
+  "motorcycle": 189,
+  "person": 239,
+  "train": 183,
+  "tv": 158
+ },
+ "decisive_positions": {
+  "SA|N2": {
+   "0": 30,
+   "1": 30
+  },
+  "SA|N4": {
+   "0": 15,
+   "1": 15,
+   "2": 15,
+   "3": 15
+  },
+  "SA|N6": {
+   "0": 10,
+   "1": 10,
+   "2": 10,
+   "3": 10,
+   "4": 10,
+   "5": 10
+  },
+  "SA|N8": {
+   "0": 8,
+   "1": 8,
+   "2": 8,
+   "3": 7,
+   "4": 7,
+   "5": 7,
+   "6": 7,
+   "7": 8
+  },
+  "SB|N2": {
+   "0": 30,
+   "1": 30
+  },
+  "SB|N4": {
+   "0": 15,
+   "1": 15,
+   "2": 15,
+   "3": 15
+  },
+  "SB|N6": {
+   "0": 10,
+   "1": 10,
+   "2": 10,
+   "3": 10,
+   "4": 10,
+   "5": 10
+  },
+  "SB|N8": {
+   "0": 7,
+   "1": 7,
+   "2": 7,
+   "3": 7,
+   "4": 8,
+   "5": 8,
+   "6": 8,
+   "7": 8
+  }
+ },
+ "files": {
+  "main": {
+   "path": "data/openimages/oi_s3_main.jsonl",
+   "sha256": "b699fd6f85cd84c587c36f96bd4f3ae7e873bd007e1e8b0af1c84905f1010c2c",
+   "n_records": 1920,
+   "counts": {
+    "all|allP": 240,
+    "all|oneN": 240,
+    "any|allN": 240,
+    "any|oneP": 240,
+    "none_a|allN": 240,
+    "none_a|oneP": 240,
+    "notall_a|allP": 240,
+    "notall_a|oneN": 240
+   }
+  },
+  "extreme": {
+   "path": "data/openimages/oi_s3_extreme.jsonl",
+   "sha256": "407d02e4f83694cfac5a9d67f4c50c1e774ab5b69a8cdff12dc7aac0b49b7999",
+   "n_records": 960,
+   "counts": {
+    "all|allN": 240,
+    "any|allP": 240,
+    "none_a|allP": 240,
+    "notall_a|allN": 240
+   }
+  }
+ }
+}

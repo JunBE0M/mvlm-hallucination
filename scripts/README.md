@@ -60,6 +60,17 @@
 | `token_control_analysis.py` | 24 (P89–P93·P103–P105) | `results/tokctl/raw`, 기존 test 결과, m1 | `python scripts/token_control_analysis.py` | `results/tokctl/analysis/` |
 | `nonqwen_analysis.py` | 25 (P97–P100) | `raw/{vanilla,m1}`의 idefics3·gemma4 결과 | `python scripts/nonqwen_analysis.py` | `results/coco2017_custom/analysis/nonqwen/` |
 | `pilot_ext.py` | 모델 점검 (서버, 단일 사진 질문) | 모델 가중치 | `python scripts/pilot_ext.py --model <모델> --out <json>` | 점검 결과 json |
+| `cot_protocol_check.py` | (최종 검증, 사후) 생성 조건의 자연 완료·붙여 읽음 구분, 답 토큰, 반사실 주입, 외부 AND·OR | `results/cot/raw` | `python scripts/cot_protocol_check.py` | `results/cot/analysis/protocol_check.txt`, `protocol_*.csv` |
+| `cot_prefix_check.py` | (같음) 써 넣은 글의 대화 형식·특수 토큰·답 토큰 (처리기만, 가중치 없음) | 로컬 HF 캐시의 처리기 | `python scripts/cot_prefix_check.py` | `results/cot/analysis/prefix_check.txt` |
+| `margin_calibration.py` | (같음) 토큰 통제의 해상도별 요약, 바닐라의 점수·기준점 | `results/tokctl/analysis`, `raw/vanilla` | `python scripts/margin_calibration.py` | `results/coco2017_custom/analysis/margin_calibration.txt` |
+| `cot_long_analysis.py` | (실험 B, 실행 전) 일반 단계별 추론 재실행의 지표와 P116–P120 판정 | `src.cot_long`의 결과, 기존 Z·바닐라·m1 | `python scripts/cot_long_analysis.py --long <csv>` | `results/cot_long/analysis/report.txt` |
+| `cot_long_pick.py` | (실험 B, 실행 전) 개발 표본으로 생성 상한 고르기 (규칙은 실행 전 고정), 본 평가 비용 추정 | `src.cot_long`의 개발 표본 결과 | `python scripts/cot_long_pick.py --dev <csv> --out results/cot_long/cap.json` | `cap.json` |
+| `fetch_openimages.py` | (실험 A, 승인 뒤) Open Images 사진 받기와 확인 | `data/openimages/images_all.txt` | `python scripts/fetch_openimages.py` | `openimages_v7/test/*.jpg`, `data/openimages/download_manifest.csv` |
+| `openimages_analysis.py` | (실험 A, 실행 전) 지표, 기준 R1–R3, P106–P115 판정 | `results/openimages/raw` | `python scripts/openimages_analysis.py` (`--simulate <폴더>`는 로직 확인용) | `results/openimages/analysis/report.txt` |
+| `make_openimages.py` | (Open Images V7 외부 재현, 실행 전) 풀·문항 생성·점검 | `data/openimages/meta/`의 주석 파일, `annotations/instances_{train,val}2017.json` | `python scripts/make_openimages.py pools`, `build`, `check` | `data/openimages/pools.json`, `oi_s{S}_{main,extreme}.jsonl`, `manifest_s{S}.json`, `images_all.txt` |
+| `polarity_subset.py` | (같음) COCO 극성 2×2의 12개 클래스 재산출, 사진별 집계 비교 | `results/polarity/raw`, `raw/vanilla`, `raw/b`, `raw/m1` | `python scripts/polarity_subset.py` | `results/polarity/analysis_subset12/` |
+| `cot_checks.py` | 27-1 – 27-5 (사후: 분모, 외부 집계, 반사실 주입, 줄의 위치) | `results/cot/raw`, `raw/vanilla`, `raw/m1`의 seed 1 결과 | `python scripts/cot_checks.py` | `results/cot/analysis/checks.txt`, `checks_*.csv` |
+| `token_reg_check.py` | 24 끝 (사후: 회귀 신뢰구간 확인) | `results/tokctl/raw`, 표준 칸의 `raw/vanilla`·`raw/m1` | `python scripts/token_reg_check.py` | `results/tokctl/analysis/reg_check.txt`, `reg_check.csv` |
 | `cot_analysis.py` | 27. 단계별 추론, P24–P28·P94–P96·P101–P102 | `results/cot/raw` (`python -m src.cot_eval`), 기존 test 결과 | `python scripts/cot_analysis.py` | `results/cot/analysis/` |
 
 - 23–27절의 스크립트는 2026-12-04 세션의 것이다. 실행 전에 모의 결과로 판정 로직을 확인했고, 실행 기록은 `python -m src.run_manifest`가 `results/session1204/run.json`으로 남겼다 (`docs/next_gpu_session.md` 9절). `cot_analysis.py`는 결과를 본 뒤 재추출 계산만 배열 방식으로 고쳤다 (통계의 정의는 같음).
