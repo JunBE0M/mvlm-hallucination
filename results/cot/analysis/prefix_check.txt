@@ -1,0 +1,36 @@
+정답 판정 주입(O)·반사실 주입(F)의 입력 글과 답 토큰 확인. 가중치 없이 처리기만 쓴 확인이다 (logit 값 자체는 GPU 에서만 다시 잴 수 있다).
+
+######## Qwen2.5-VL-7B (Qwen/Qwen2.5-VL-7B-Instruct)
+- O · forall (forall_no): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+  assistant 자리 직전의 글: "Yes' or 'Final answer: No'.<|im_end|>\n<|im_start|>assistant\n"
+  써 넣은 글: 'Image 1: Present\nImage 2: Present\nImage 3: Absent\nImage 4: Present\nFinal answer:'
+  특수 토큰 수: <|im_end|> 2, <|im_start|> 3, <|vision_start|> 4, <|vision_end|> 4, <|image_pad|> 4
+- F · forall (forall_no): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- O · exists (exists_yes): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- F · exists (exists_yes): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- D·R 의 첫 답 토큰: 'Yes' -> [9454], 'No' -> [2753], 글 끝에 붙이면 한 토큰만 늘어남: 예
+- 생성 설정 (generation_config.json): {'bos_token_id': 151643, 'pad_token_id': 151643, 'do_sample': True, 'eos_token_id': [151645, 151643], 'repetition_penalty': 1.05, 'temperature': 1e-06}
+  src.cot_eval.generate 는 do_sample=False, temperature·top_p·top_k=None 만 덮어쓴다. 나머지 기본값 (repetition_penalty 등) 은 그대로 걸린다.
+
+######## Qwen2.5-VL-3B (Qwen/Qwen2.5-VL-3B-Instruct)
+- O · forall (forall_no): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+  assistant 자리 직전의 글: "Yes' or 'Final answer: No'.<|im_end|>\n<|im_start|>assistant\n"
+  써 넣은 글: 'Image 1: Present\nImage 2: Present\nImage 3: Absent\nImage 4: Present\nFinal answer:'
+  특수 토큰 수: <|im_end|> 2, <|im_start|> 3, <|vision_start|> 4, <|vision_end|> 4, <|image_pad|> 4
+- F · forall (forall_no): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- O · exists (exists_yes): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- F · exists (exists_yes): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- D·R 의 첫 답 토큰: 'Yes' -> [9454], 'No' -> [2753], 글 끝에 붙이면 한 토큰만 늘어남: 예
+- 생성 설정 (generation_config.json): {'bos_token_id': 151643, 'pad_token_id': 151643, 'do_sample': True, 'eos_token_id': [151645, 151643], 'repetition_penalty': 1.05, 'temperature': 1e-06}
+  src.cot_eval.generate 는 do_sample=False, temperature·top_p·top_k=None 만 덮어쓴다. 나머지 기본값 (repetition_penalty 등) 은 그대로 걸린다.
+
+######## InternVL3-8B (OpenGVLab/InternVL3-8B-hf)
+- O · forall (forall_no): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+  assistant 자리 직전의 글: "Yes' or 'Final answer: No'.<|im_end|>\n<|im_start|>assistant\n"
+  써 넣은 글: 'Image 1: Present\nImage 2: Present\nImage 3: Absent\nImage 4: Present\nFinal answer:'
+  특수 토큰 수: <|im_end|> 1, <IMG_CONTEXT> 4, <|im_start|> 2
+- F · forall (forall_no): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- O · exists (exists_yes): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- F · exists (exists_yes): 대화 형식을 적용한 글과 같은가 예 (뺀 끝 부분 '<|im_end|>\n') | 끝의 세 토큰 ['Final', ' answer', ':'] | 다음 토큰 ' Yes' -> [7414], ' No' -> [2308] -> 맞음
+- D·R 의 첫 답 토큰: 'Yes' -> [9454], 'No' -> [2753], 글 끝에 붙이면 한 토큰만 늘어남: 예
+- 생성 설정 파일이 로컬 캐시에 없다 (모델 저장소에 없으면 transformers 기본값: 반복 벌점 없음).

@@ -1,0 +1,131 @@
+{
+ "session": "evidence_d",
+ "created_kst": "2026-12-04 18:54:40",
+ "created_utc": "2026-12-04T09:54:40+00:00",
+ "doc": "docs/next_gpu_session.md",
+ "prediction_commit": {
+  "hash": "91ca4643c35bb76b7acf8151aee93b543760a4ee",
+  "committed": "2026-12-04T18:42:57+09:00",
+  "subject": "EXP: 실험 C·D의 사전 예측·설계·코드 (실행 전) — 증거 강도 매칭, 증거 구성비",
+  "n_files": 8,
+  "has_index": false,
+  "is_ancestor_of_code": true
+ },
+ "code_commit": {
+  "hash": "91ca4643c35bb76b7acf8151aee93b543760a4ee",
+  "branch": "HEAD",
+  "committed": "2026-12-04T18:42:57+09:00",
+  "clean": true,
+  "modified": [],
+  "untracked": []
+ },
+ "question_files": [
+  {
+   "path": "data/composition/composition_s1.jsonl",
+   "sha256": "843f73bf64a30d736b339ebddc42ccc0f2d44192d861f9868bf41e6dd402891f",
+   "n": 1800
+  }
+ ],
+ "models": [
+  {
+   "name": "qwen2.5-vl-7b",
+   "family": "qwen2_5_vl",
+   "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "snapshots": [
+    "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+   ],
+   "ref_main": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  {
+   "name": "internvl3-8b",
+   "family": "internvl3",
+   "hf_id": "OpenGVLab/InternVL3-8B-hf",
+   "snapshots": [
+    "259a3b64a14623c0ec91a045cb43f7c5af5fa6af"
+   ],
+   "ref_main": "259a3b64a14623c0ec91a045cb43f7c5af5fa6af"
+  }
+ ],
+ "adapters": [],
+ "libraries": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132",
+  "transformers": "5.22.2",
+  "peft": "0.22.0",
+  "accelerate": "1.15.0",
+  "numpy": "2.3.0",
+  "pandas": "2.3.3",
+  "scipy": "1.16.2",
+  "pillow": "11.3.0",
+  "tokenizers": "0.23.3"
+ },
+ "pip_freeze": "/workspace/mvlm-hallucination/results/final1204/pip_freeze.txt",
+ "gpu": {
+  "devices": [
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02"
+  ],
+  "cuda": "13.2",
+  "count": 4
+ },
+ "seeds": {
+  "data": [
+   1
+  ],
+  "rules": {
+   "극성 2×2의 새 짝": "random.Random('polarity|<exists_yes qid>')",
+   "반사실 주입에서 뒤집는 줄": "random.Random('cot|<qid>')",
+   "분석 재추출": "numpy default_rng(0)"
+  }
+ },
+ "inference": {
+  "precision": "본체는 설정의 dtype(bfloat16), 마지막 위치의 lm_head 만 float32",
+  "score": "m = logit(Yes) − logit(No), 첫 답 토큰 자리. forward 1회, 생성 없음 (단계별 추론의 생성 조건 제외)",
+  "answer_tokens": {
+   "qwen 계열 (기존 5개 모델)": "공백 없는 변형 'Yes'/'No' (id 9454/2753)",
+   "idefics3": "공백 변형 ' Yes'/' No'",
+   "gemma4": "공백 없는 변형 'Yes'/'No'",
+   "gemma4_t140": "공백 없는 변형 'Yes'/'No'",
+   "단계별 추론의 Final answer 자리": "공백 변형 ' Yes'/' No'"
+  },
+  "image": {
+   "idefics3": {
+    "do_image_splitting": false
+   },
+   "gemma4": {
+    "max_soft_tokens": 280
+   },
+   "gemma4_t140": {
+    "max_soft_tokens": 140
+   }
+  },
+  "configs": {
+   "configs/default.yaml": {
+    "sha256": "f64eb2fdcac5a25be7698d2a3f8ac41046fb950b46d52f647e87e191e2023114",
+    "max_pixels": 200704,
+    "min_pixels": null,
+    "dtype": "bfloat16",
+    "attn_impl": "sdpa"
+   }
+  },
+  "generation": {
+   "decoding": "greedy (do_sample=False)",
+   "final_marker": "Final answer:",
+   "max_new_tokens": {
+    "Z": 128,
+    "S·SR·SL": "8N + 24"
+   }
+  }
+ },
+ "commands": {
+  "/workspace/d_jobs.txt": [
+   "env COMPUTE_LOG=results/evidence_cd/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/composition/composition_s1.jsonl --out results/evidence_cd/d_raw/comp_s1_e1_qwen7b.csv",
+   "env COMPUTE_LOG=results/evidence_cd/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/composition/composition_s1.jsonl --out results/evidence_cd/d_raw/comp_s1_e1_internvl8b.csv"
+  ]
+ },
+ "note": "실험 D. A·B (final1204) 와 같은 서버, 별도 작업 트리. A·B 작업이 끝난 GPU 에서 차례로 돌림."
+}

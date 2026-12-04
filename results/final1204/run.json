@@ -1,0 +1,226 @@
+{
+ "session": "final1204",
+ "created_kst": "2026-12-04 18:54:35",
+ "created_utc": "2026-12-04T09:54:35+00:00",
+ "doc": "docs/next_gpu_session.md",
+ "prediction_commit": {
+  "hash": "0260d4fd87496f51e765099be71f7b041e16031f",
+  "committed": "2026-12-04T17:56:47+09:00",
+  "subject": "EXP: 마지막 GPU 평가의 사전 예측·설계·코드 (실행 전) — Open Images V7 외부 재현, 일반 CoT 재실행, 기존 평가의 검증",
+  "n_files": 37,
+  "has_index": true,
+  "is_ancestor_of_code": true
+ },
+ "code_commit": {
+  "hash": "29bc7c3e9694d4acd4d07bccc49d689a09d8790d",
+  "branch": "exp/coco2017-single-controls",
+  "committed": "2026-12-04T17:56:47+09:00",
+  "clean": true,
+  "modified": [],
+  "untracked": []
+ },
+ "question_files": [
+  {
+   "path": "data/openimages/oi_s1_main.jsonl",
+   "sha256": "56c407cfbaa1e9cfe7beb223150c9d9635c7ed8acfcb8bed7cf6eb25852730aa",
+   "n": 1920
+  },
+  {
+   "path": "data/openimages/oi_s2_main.jsonl",
+   "sha256": "1f7526eab4a91a4dbd108053a94bd4734da632131a4b6d17da04d031cb4be751",
+   "n": 1920
+  },
+  {
+   "path": "data/openimages/oi_s3_main.jsonl",
+   "sha256": "b699fd6f85cd84c587c36f96bd4f3ae7e873bd007e1e8b0af1c84905f1010c2c",
+   "n": 1920
+  },
+  {
+   "path": "data/openimages/oi_s1_extreme.jsonl",
+   "sha256": "dc7d234ce7af9eb6370e1b3ad4ec8e10adc7b408a551a9f15cad772bd834147a",
+   "n": 960
+  },
+  {
+   "path": "data/openimages/oi_s2_extreme.jsonl",
+   "sha256": "9cca9eac504cfe7fe62823ffe23ef7a01743a345a82281fdaaaffbcc495b1cf9",
+   "n": 960
+  },
+  {
+   "path": "data/openimages/oi_s3_extreme.jsonl",
+   "sha256": "407d02e4f83694cfac5a9d67f4c50c1e774ab5b69a8cdff12dc7aac0b49b7999",
+   "n": 960
+  },
+  {
+   "path": "data/splits/coco2017_seed1/test.jsonl",
+   "sha256": "a86039e4c38196de51c9c76b7250ed5bb54fd407fba7064ae474d1f14c5be2fb",
+   "n": 1600
+  },
+  {
+   "path": "data/splits/coco2017_seed1/val.jsonl",
+   "sha256": "e59086228e351b3294d8b8739493cc6f2540c01a4c87bb638b298af2902ce921",
+   "n": 1600
+  }
+ ],
+ "models": [
+  {
+   "name": "qwen2.5-vl-7b",
+   "family": "qwen2_5_vl",
+   "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "snapshots": [
+    "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+   ],
+   "ref_main": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  {
+   "name": "internvl3-8b",
+   "family": "internvl3",
+   "hf_id": "OpenGVLab/InternVL3-8B-hf",
+   "snapshots": [
+    "259a3b64a14623c0ec91a045cb43f7c5af5fa6af"
+   ],
+   "ref_main": "259a3b64a14623c0ec91a045cb43f7c5af5fa6af"
+  },
+  {
+   "name": "gemma4-12b",
+   "family": "gemma4",
+   "hf_id": "google/gemma-4-12B-it",
+   "snapshots": [
+    "43c9d014b231474fa7212dbb48a762566c2b255d"
+   ],
+   "ref_main": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  }
+ ],
+ "adapters": [
+  {
+   "path": "ckpt/coco2017_s1_B_qwen7b_both/epoch1",
+   "sha256": "d6af43b2ee4f5a82bc3e6a530e4d7c30c05fee6340411c0e2b988892a3920608"
+  },
+  {
+   "path": "ckpt/coco2017_s1_B_qwen7b_both_m2mean/epoch1",
+   "sha256": "1faf2b62f68a9326f00ffbca33e242a19acd76081e57e09d7bd4baff61edae2f"
+  }
+ ],
+ "libraries": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132",
+  "transformers": "5.22.2",
+  "peft": "0.22.0",
+  "accelerate": "1.15.0",
+  "numpy": "2.3.0",
+  "pandas": "2.3.3",
+  "scipy": "1.16.2",
+  "pillow": "11.3.0",
+  "tokenizers": "0.23.3"
+ },
+ "pip_freeze": "results/final1204/pip_freeze.txt",
+ "gpu": {
+  "devices": [
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02"
+  ],
+  "cuda": "13.2",
+  "count": 4
+ },
+ "seeds": {
+  "data": [
+   1,
+   2,
+   3
+  ],
+  "rules": {
+   "극성 2×2의 새 짝": "random.Random('polarity|<exists_yes qid>')",
+   "반사실 주입에서 뒤집는 줄": "random.Random('cot|<qid>')",
+   "분석 재추출": "numpy default_rng(0)"
+  }
+ },
+ "inference": {
+  "precision": "본체는 설정의 dtype(bfloat16), 마지막 위치의 lm_head 만 float32",
+  "score": "m = logit(Yes) − logit(No), 첫 답 토큰 자리. forward 1회, 생성 없음 (단계별 추론의 생성 조건 제외)",
+  "answer_tokens": {
+   "qwen 계열 (기존 5개 모델)": "공백 없는 변형 'Yes'/'No' (id 9454/2753)",
+   "idefics3": "공백 변형 ' Yes'/' No'",
+   "gemma4": "공백 없는 변형 'Yes'/'No'",
+   "gemma4_t140": "공백 없는 변형 'Yes'/'No'",
+   "단계별 추론의 Final answer 자리": "공백 변형 ' Yes'/' No'"
+  },
+  "image": {
+   "idefics3": {
+    "do_image_splitting": false
+   },
+   "gemma4": {
+    "max_soft_tokens": 280
+   },
+   "gemma4_t140": {
+    "max_soft_tokens": 140
+   }
+  },
+  "configs": {
+   "configs/default.yaml": {
+    "sha256": "f64eb2fdcac5a25be7698d2a3f8ac41046fb950b46d52f647e87e191e2023114",
+    "max_pixels": 200704,
+    "min_pixels": null,
+    "dtype": "bfloat16",
+    "attn_impl": "sdpa"
+   }
+  },
+  "generation": {
+   "decoding": "greedy (do_sample=False)",
+   "final_marker": "Final answer:",
+   "max_new_tokens": {
+    "Z": 128,
+    "S·SR·SL": "8N + 24"
+   }
+  }
+ },
+ "commands": {
+  "/tmp/f_jobs_g0.txt": [
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_main_e1_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_main_e1_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_main_e1_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model gemma4-12b --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_m1_single_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model gemma4-12b --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_m1_single_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model gemma4-12b --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_m1_single_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/openimages/oi_s1_extreme.jsonl --out results/openimages/raw/oi_s1_extreme_e1_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/openimages/oi_s2_extreme.jsonl --out results/openimages/raw/oi_s2_extreme_e1_gemma4.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/openimages/oi_s3_extreme.jsonl --out results/openimages/raw/oi_s3_extreme_e1_gemma4.csv"
+  ],
+  "/tmp/f_jobs_g1.txt": [
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_main_e1_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_main_e1_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_main_e1_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model qwen2.5-vl-7b --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_m1_single_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model qwen2.5-vl-7b --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_m1_single_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model qwen2.5-vl-7b --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_m1_single_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_main_e1_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_main_e1_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_main_e1_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/openimages/oi_s1_extreme.jsonl --out results/openimages/raw/oi_s1_extreme_e1_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/openimages/oi_s2_extreme.jsonl --out results/openimages/raw/oi_s2_extreme_e1_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --questions data/openimages/oi_s3_extreme.jsonl --out results/openimages/raw/oi_s3_extreme_e1_qwen7b.csv"
+  ],
+  "/tmp/f_jobs_g2.txt": [
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s1_B_qwen7b_both/epoch1 --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_main_B_qwen7b_both.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s1_B_qwen7b_both/epoch1 --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_main_B_qwen7b_both.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s1_B_qwen7b_both/epoch1 --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_main_B_qwen7b_both.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model internvl3-8b --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_m1_single_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model internvl3-8b --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_m1_single_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.per_image --model internvl3-8b --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_m1_single_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s1_B_qwen7b_both_m2mean/epoch1 --questions data/openimages/oi_s3_main.jsonl --out results/openimages/raw/oi_s3_main_B_qwen7b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/openimages/oi_s1_extreme.jsonl --out results/openimages/raw/oi_s1_extreme_e1_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/openimages/oi_s2_extreme.jsonl --out results/openimages/raw/oi_s2_extreme_e1_internvl8b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --questions data/openimages/oi_s3_extreme.jsonl --out results/openimages/raw/oi_s3_extreme_e1_internvl8b.csv"
+  ],
+  "/tmp/f_jobs_g3.txt": [
+   "env COMPUTE_LOG=results/cot_long/compute/runs.csv python -m src.track src.cot_long --model qwen2.5-vl-7b --questions data/splits/coco2017_seed1/val.jsonl --pairs_per_N 10 --max_new_tokens 1024 --out results/cot_long/raw/cotlong_s1_val_dev_Z1024_qwen7b.csv",
+   "GATE python scripts/cot_long_pick.py --dev results/cot_long/raw/cotlong_s1_val_dev_Z1024_qwen7b.csv --out results/cot_long/cap.json",
+   "AFTER_GATE env COMPUTE_LOG=results/cot_long/compute/runs.csv python -m src.track src.cot_long --model qwen2.5-vl-7b --questions data/splits/coco2017_seed1/test.jsonl --max_new_tokens $(python -c \"import json; print(json.load(open('results/cot_long/cap.json'))['cap'])\") --out results/cot_long/raw/cotlong_s1_test_Z_qwen7b.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s1_B_qwen7b_both_m2mean/epoch1 --questions data/openimages/oi_s1_main.jsonl --out results/openimages/raw/oi_s1_main_B_qwen7b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/openimages/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s1_B_qwen7b_both_m2mean/epoch1 --questions data/openimages/oi_s2_main.jsonl --out results/openimages/raw/oi_s2_main_B_qwen7b_both_m2mean.csv"
+  ]
+ },
+ "note": "GPU 4장. 실험 A: Open Images V7 외부 재현 (EXTREME=1). 실험 B: 일반 단계별 추론, 생성 상한은 개발 표본으로 고른 값 (results/cot_long/cap.json). 생성은 탐욕적, 모델 기본 반복 벌점 그대로."
+}

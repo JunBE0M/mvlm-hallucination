@@ -1,0 +1,289 @@
+{
+ "model": "idefics3-8b",
+ "n": 20,
+ "answer_tokens": {
+  "yes": 7566,
+  "no": 2360,
+  "yes_text": " Yes",
+  "no_text": " No"
+ },
+ "top1_primary_share": 1.0,
+ "top1_tokens": {
+  " Yes": 10,
+  " No": 10
+ },
+ "single_acc": 1.0,
+ "m_present": 5.559114456176758,
+ "m_absent": -6.818144035339356,
+ "sec_per_image": 0.245,
+ "rows": [
+  {
+   "key": "airplane|109900",
+   "present": 1,
+   "m": 4.6537322998046875,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|110359",
+   "present": 1,
+   "m": 6.257696151733398,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|110721",
+   "present": 1,
+   "m": 5.981048583984375,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|114770",
+   "present": 1,
+   "m": 3.895294189453125,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|13348",
+   "present": 1,
+   "m": 6.264217376708984,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|135673",
+   "present": 1,
+   "m": 4.177755355834961,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|137950",
+   "present": 1,
+   "m": 6.314613342285156,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|139871",
+   "present": 1,
+   "m": 5.60017204284668,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|144114",
+   "present": 1,
+   "m": 5.747135162353516,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|167540",
+   "present": 1,
+   "m": 6.699480056762695,
+   "top1_id": 7566,
+   "top1_token": " Yes",
+   "top1_is_primary": true,
+   "top1_variant": "primary_yes",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|103548",
+   "present": 0,
+   "m": -5.897851943969727,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|10583",
+   "present": 0,
+   "m": -7.595420837402344,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|110449",
+   "present": 0,
+   "m": -7.201333999633789,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|112997",
+   "present": 0,
+   "m": -6.983598709106445,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|116439",
+   "present": 0,
+   "m": -7.619327545166016,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|119038",
+   "present": 0,
+   "m": -7.097724914550781,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|121417",
+   "present": 0,
+   "m": -7.106311798095703,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|121586",
+   "present": 0,
+   "m": -6.101886749267578,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|124659",
+   "present": 0,
+   "m": -7.039907455444336,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  },
+  {
+   "key": "airplane|128051",
+   "present": 0,
+   "m": -5.538076400756836,
+   "top1_id": 2360,
+   "top1_token": " No",
+   "top1_is_primary": true,
+   "top1_variant": "primary_no",
+   "n_image_tokens": [
+    169
+   ],
+   "n_input_tokens": 198
+  }
+ ],
+ "self_check": {
+  "top1_same": true,
+  "max_abs_diff": 0.05389976501464844,
+  "m_ref": 4.75,
+  "m_fp32": 4.6537322998046875,
+  "ok": true
+ },
+ "ok": true
+}

@@ -1,0 +1,38 @@
+{
+ "cmd": "train",
+ "model": "qwen2.5-vl-3b",
+ "teacher": "results/coco2017_custom/raw/teacher/coco2017_s2_teacher_qwen3b.csv",
+ "train_q": "data/splits/coco2017_seed2/train.jsonl",
+ "config": "configs/default.yaml",
+ "loss": "both",
+ "teacher_rule": "m2mean",
+ "teacher_m1": null,
+ "out_dir": "ckpt/coco2017_s2_B_qwen3b_both_m2mean",
+ "r": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "lr": 0.0001,
+ "epochs": 1,
+ "group": 8,
+ "margin": 0.1,
+ "rank_weight": 1.0,
+ "seed": 2,
+ "grad_ckpt": false,
+ "max_steps": 0,
+ "device": "cuda",
+ "stats": {
+  "exists": {
+   "mu_t": -0.6033365875,
+   "sd_t": 2.5925874230204577,
+   "mu_b": -1.6264363515377045,
+   "sd_b": 3.1629442898724593
+  },
+  "forall": {
+   "mu_t": -1.1837599317708334,
+   "sd_t": 1.1239718407203467,
+   "mu_b": 0.12296406030654908,
+   "sd_b": 1.4637455031364353
+  }
+ },
+ "lora_regex": ".*language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)"
+}

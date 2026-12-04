@@ -1,0 +1,68 @@
+{
+ "dataset": "visual_haystacks_multi_needle",
+ "doc": "docs/external_benchmarks.md",
+ "created_by": "python -m src.bench_vhs convert",
+ "created_kst": "2026-12-01 23:49",
+ "source": "huggingface.co/datasets/tsunghanwu/visual_haystacks",
+ "files": {
+  "5": {
+   "path": "bench/vhs/multi_needle/visual_haystack_5.json",
+   "sha256": "970dfb647013a38d498a62ea711c34e9a461f9d972d48dd6b45513dfc5c562aa"
+  },
+  "10": {
+   "path": "bench/vhs/multi_needle/visual_haystack_10.json",
+   "sha256": "d96ecc8b18da7cacd5e29f8be5e2468daaac034051f36053efb963580e7dd971"
+  },
+  "20": {
+   "path": "bench/vhs/multi_needle/visual_haystack_20.json",
+   "sha256": "3dc713749421110e72c3194bc7af833b79469b0e82edfa3cef528dfcb22f9159"
+  }
+ },
+ "rule": "7B seed 1 학습·val 문항 사진이 한 장이라도 들어간 문항 제외 (seed 1·2·3 기준은 clean_s123 열)",
+ "suffix": " Please answer with Yes or No.",
+ "counts": {
+  "5": {
+   "total": 1000,
+   "kept": 679
+  },
+  "10": {
+   "total": 1000,
+   "kept": 496
+  },
+  "20": {
+   "total": 1000,
+   "kept": 204
+  }
+ },
+ "table": {
+  "N5": {
+   "forall_Yes": 183,
+   "forall_No": 174,
+   "exists_Yes": 147,
+   "exists_No": 175
+  },
+  "N10": {
+   "forall_Yes": 112,
+   "forall_No": 130,
+   "exists_Yes": 142,
+   "exists_No": 112
+  },
+  "N20": {
+   "forall_Yes": 45,
+   "forall_No": 56,
+   "exists_Yes": 40,
+   "exists_No": 63
+  }
+ },
+ "clean_s123": 449,
+ "n_images": 8068,
+ "questions": {
+  "path": "data/vhs/quant.jsonl",
+  "sha256": "6cf97e97b8a61ae52cd15f575e377a40ce4ace78da22eb919d6da8f5fcb53ead",
+  "n": 1379
+ },
+ "aux": {
+  "path": "data/vhs/m1_aux.jsonl",
+  "sha256": "c1e696a57baef6f34fe3221e5e99c77cd38ae2cb3f58bc357898821fc9d62e71"
+ }
+}

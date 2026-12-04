@@ -1,0 +1,21 @@
+subset,cat,desc,n,n_yes,n_no
+forall,A,둘 다 맞음,1416,595,821
+forall,B,"바닐라 틀림, m1-규칙 맞음",177,177,0
+forall,C,둘 다 틀림,41,41,0
+forall,D,"바닐라 맞음, m1-규칙 틀림",8,8,0
+exists,A,둘 다 맞음,1121,326,795
+exists,B,"바닐라 틀림, m1-규칙 맞음",474,474,0
+exists,C,둘 다 틀림,20,20,0
+exists,D,"바닐라 맞음, m1-규칙 틀림",25,0,25
+single,A,둘 다 맞음,1330,617,713
+single,B,"바닐라 틀림, m1-규칙 맞음",83,83,0
+single,C,둘 다 틀림,26,25,1
+single,D,"바닐라 맞음, m1-규칙 틀림",15,2,13
+forall_objects,A,둘 다 맞음,1289,547,742
+forall_objects,B,"바닐라 틀림, m1-규칙 맞음",161,161,0
+forall_objects,C,둘 다 틀림,32,32,0
+forall_objects,D,"바닐라 맞음, m1-규칙 틀림",2,2,0
+exists_objects,A,둘 다 맞음,1017,298,719
+exists_objects,B,"바닐라 틀림, m1-규칙 맞음",429,429,0
+exists_objects,C,둘 다 틀림,14,14,0
+exists_objects,D,"바닐라 맞음, m1-규칙 틀림",22,0,22

@@ -1,0 +1,136 @@
+{
+ "doc": "docs/swap_check.md",
+ "created_by": "python scripts/make_swap.py build",
+ "seed": 1,
+ "created_kst": "2026-12-03 16:42",
+ "ref_model": "qwen7b",
+ "bins": {
+  "strong_absent": [
+   false,
+   -Infinity,
+   -8.0
+  ],
+  "mild_absent": [
+   false,
+   -6.0,
+   -2.0
+  ],
+  "weak_present": [
+   true,
+   0.0,
+   4.0
+  ],
+  "medium_present": [
+   true,
+   4.0,
+   7.0
+  ],
+  "strong_present": [
+   true,
+   7.0,
+   Infinity
+  ]
+ },
+ "conds": {
+  "C1": [
+   "no",
+   "present",
+   "strong_present"
+  ],
+  "C2": [
+   "no",
+   "present",
+   "weak_present"
+  ],
+  "C3": [
+   "no",
+   "cx",
+   "strong_absent"
+  ],
+  "C4": [
+   "no",
+   "cx",
+   "mild_absent"
+  ],
+  "C5": [
+   "yes",
+   "any",
+   "weak_present"
+  ],
+  "C6": [
+   "yes",
+   "any",
+   "strong_present"
+  ],
+  "C7w": [
+   "no",
+   "cx",
+   "weak_present"
+  ],
+  "C7m": [
+   "no",
+   "cx",
+   "medium_present"
+  ],
+  "C7s": [
+   "no",
+   "cx",
+   "strong_present"
+  ]
+ },
+ "rng": "random.Random('swap|<pair_id>')",
+ "sources": {
+  "test": {
+   "path": "data/splits/coco2017_seed1/test.jsonl",
+   "sha256": "a86039e4c38196de51c9c76b7250ed5bb54fd407fba7064ae474d1f14c5be2fb"
+  },
+  "m1_ref": {
+   "path": "results/coco2017_custom/raw/m1/coco2017_s1_m1_single_test_qwen7b.csv",
+   "sha256": "8da64a55557d59ad15fcd4142e1e1220581aa45c90b27bd6278bef3b1c68f965"
+  }
+ },
+ "counts": {
+  "C0_N2": 200,
+  "C0_N4": 200,
+  "C0_N8": 200,
+  "C1_N2": 100,
+  "C1_N4": 100,
+  "C1_N8": 100,
+  "C2_N2": 100,
+  "C2_N4": 100,
+  "C2_N8": 100,
+  "C3_N2": 100,
+  "C3_N4": 100,
+  "C3_N8": 100,
+  "C4_N2": 90,
+  "C4_N4": 90,
+  "C4_N8": 90,
+  "C5_N2": 100,
+  "C5_N4": 100,
+  "C5_N8": 100,
+  "C6_N2": 100,
+  "C6_N4": 100,
+  "C6_N8": 100,
+  "C7w_N2": 100,
+  "C7w_N4": 100,
+  "C7w_N8": 100,
+  "C7m_N2": 100,
+  "C7m_N4": 100,
+  "C7m_N8": 99,
+  "C7s_N2": 100,
+  "C7s_N4": 100,
+  "C7s_N8": 100
+ },
+ "skipped": {
+  "C4_N2": 10,
+  "C4_N4": 10,
+  "C4_N8": 10,
+  "C7m_N8": 1
+ },
+ "n_records": 3269,
+ "n_images": 1785,
+ "questions": {
+  "path": "data/swap/swap_s1.jsonl",
+  "sha256": "c833530b4c27458c8a270d0090539c44488ab2dfa35a6861004c3d576d2a8a86"
+ }
+}

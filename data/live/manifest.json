@@ -1,0 +1,67 @@
+{
+ "dataset": "live_main_k4",
+ "doc": "docs/external_benchmarks.md",
+ "created_by": "python -m src.bench_live convert",
+ "created_kst": "2026-12-01 23:49",
+ "source": "huggingface.co/datasets/Tong613/LIVE-multi-image-bench",
+ "files": {
+  "objects": {
+   "path": "bench/live/main/main_k4_questions_objects.json",
+   "sha256": "f980685f81ef3033a679976a3ffe3a50bde5fa2e5d7b96a5131b3c66ab2f3b12",
+   "n": 4768
+  },
+  "attributes": {
+   "path": "bench/live/main/main_k4_questions_attributes.json",
+   "sha256": "2e4896501c670a971957cba5407243dff9c2a0d264460ca5838ba9d928641640",
+   "n": 9083
+  },
+  "relationships": {
+   "path": "bench/live/main/main_k4_questions_relationships.json",
+   "sha256": "d298e7a797441bb6d74740a985ee79b237b04ef7b904cd861924a4286c9e486f",
+   "n": 7168
+  }
+ },
+ "dropped_items": {
+  "학습·val 사진 겹침": 5286,
+  "부정어": 63,
+  "형식": 24
+ },
+ "usable_items": {
+  "forall": 821,
+  "exists": 9936,
+  "single": 4889
+ },
+ "selected_items": {
+  "forall": 821,
+  "exists": 820,
+  "single": 727
+ },
+ "questions_by_family_task": {
+  "forall/objects": 1484,
+  "forall/attributes": 44,
+  "forall/relationships": 114,
+  "exists/objects": 1482,
+  "exists/attributes": 44,
+  "exists/relationships": 114,
+  "single/objects": 1296,
+  "single/attributes": 44,
+  "single/relationships": 114
+ },
+ "match": {
+  "∀": 821,
+  "같은 지정 사진 수": 818,
+  "같은 묶음": 729
+ },
+ "scenarios": 179,
+ "n_images": 711,
+ "clean_s123_scenarios": 104,
+ "questions": {
+  "path": "data/live/quant.jsonl",
+  "sha256": "13bdbcd6af29599dbe53bf1548dcad247081ab3454c461c056efcccee0bf9472",
+  "n": 4736
+ },
+ "aux": {
+  "path": "data/live/m1_aux.jsonl",
+  "sha256": "415affe5ab74e65fdffddbc3b05014e04e2f9c31eb1143c09681798c3d1fe3bb"
+ }
+}

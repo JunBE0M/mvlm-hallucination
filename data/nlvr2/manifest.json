@@ -1,0 +1,78 @@
+{
+ "dataset": "nlvr2_quant",
+ "doc": "docs/nlvr2_check.md",
+ "created_by": "python -m src.bench_nlvr2 convert",
+ "created_kst": "2026-12-01 23:12",
+ "source": "https://raw.githubusercontent.com/lil-lab/nlvr/master/nlvr2",
+ "files": {
+  "dev": {
+   "path": "bench/nlvr2/data/dev.json",
+   "sha256": "7c44bc7831c0e060ae7d31807c91cc0c9791322363d8d86828fb44a77f09ae88"
+  },
+  "test1": {
+   "path": "bench/nlvr2/data/test1.json",
+   "sha256": "f49a6c512d6868f8faf3b3bbe1a816bf5e8643f13c1bf26e527a21b84e27e2ec"
+  },
+  "test2": {
+   "path": "bench/nlvr2/data/test2.json",
+   "sha256": "1eda97084a83030f5cc0d57efdb3826589718f232133c5f470ebd6c54cf87d89"
+  }
+ },
+ "hashes": {
+  "dev": "a6dac70ad2a1539c079787ff1553914478ef3ab3888a7f0bdd3c13737bf8673f",
+  "test1": "c3ecb421e35dcebc6fe181db2e749d4f27ad5cd1dc22c2325c75313b908ec2bb",
+  "test2": null
+ },
+ "rules": {
+  "select": "dev + test1 + test2. 순수 ∀: Both images / Each image / In both images / In each image (picture·photo 동의어 포함)로 시작, 순수 ∃: One image / At least one image / One of the images / In (at least) one image 로 시작. 나머지에 image·picture·photo·left·right·pair·other 와 ', and', ';' 가 없음. 두 사진 모두 받아졌고 원저자 해시가 있으면 해밍 거리 HASH_MAX 이하",
+  "hash_max": 6,
+  "multi_template": "Is the following statement true for the {n} images? Statement: {s} Please answer with Yes or No.",
+  "single_template": "Is the following statement true for the image? Statement: {s} Please answer with Yes or No."
+ },
+ "images": {
+  "needed": 4498,
+  "ok": 2596,
+  "failed": 1902,
+  "hash_compared": 1766,
+  "hash_over_max": 21
+ },
+ "dropped_questions": {
+  "받지 못함": 1530,
+  "해시 불일치": 21
+ },
+ "counts": {
+  "forall": {
+   "selected": 467,
+   "used": 177,
+   "yes": 85,
+   "no": 92,
+   "sentences": 96,
+   "by_split": {
+    "dev": 64,
+    "test1": 53,
+    "test2": 60
+   },
+   "hash_checked": 117,
+   "verb_ok": 174
+  },
+  "exists": {
+   "selected": 1926,
+   "used": 665,
+   "yes": 344,
+   "no": 321,
+   "sentences": 392,
+   "by_split": {
+    "dev": 211,
+    "test1": 252,
+    "test2": 202
+   },
+   "hash_checked": 463,
+   "verb_ok": 662
+  }
+ },
+ "questions": {
+  "path": "data/nlvr2/quant.jsonl",
+  "sha256": "9a54ef9008a4bc05b0220f4c03bda63d557d0cea49629fc6252047bb4e03ef71",
+  "n": 842
+ }
+}

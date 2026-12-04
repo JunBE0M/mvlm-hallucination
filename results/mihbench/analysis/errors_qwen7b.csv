@@ -1,0 +1,13 @@
+subset,cat,desc,n,n_yes,n_no
+official,A,둘 다 맞음,1546,417,1129
+official,B,"바닐라 틀림, m1-min 맞음",288,228,60
+official,C,둘 다 틀림,470,467,3
+official,D,"바닐라 맞음, m1-min 틀림",96,88,8
+label_consistent,A,둘 다 맞음,1424,335,1089
+label_consistent,B,"바닐라 틀림, m1-min 맞음",191,156,35
+label_consistent,C,둘 다 틀림,110,110,0
+label_consistent,D,"바닐라 맞음, m1-min 틀림",41,40,1
+single_cx,A,둘 다 맞음,329,125,204
+single_cx,B,"바닐라 틀림, m1-min 맞음",81,51,30
+single_cx,C,둘 다 틀림,43,43,0
+single_cx,D,"바닐라 맞음, m1-min 틀림",12,11,1

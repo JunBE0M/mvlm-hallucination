@@ -1,0 +1,29 @@
+{
+ "qwen3b": {
+  "corr_all_notall": 0.4036738651013466
+ },
+ "qwen7b": {
+  "corr_all_notall": 0.7253984292942439
+ },
+ "qwen3vl8b": {
+  "corr_all_notall": 0.7445405618037779
+ },
+ "internvl8b": {
+  "corr_all_notall": 0.7290816858327264
+ },
+ "llavaov7b": {
+  "corr_all_notall": 0.4764767227908073
+ },
+ "qwen7b:both": {
+  "corr_all_notall": 0.8780548500402469
+ },
+ "qwen7b:both_m2mean": {
+  "corr_all_notall": 0.7685109706130316
+ },
+ "idefics3": {
+  "corr_all_notall": 0.40454540249679893
+ },
+ "gemma4": {
+  "corr_all_notall": 0.844557416385169
+ }
+}
