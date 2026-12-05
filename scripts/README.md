@@ -72,6 +72,11 @@
 | `cot_checks.py` | 27-1 – 27-5 (사후: 분모, 외부 집계, 반사실 주입, 줄의 위치) | `results/cot/raw`, `raw/vanilla`, `raw/m1`의 seed 1 결과 | `python scripts/cot_checks.py` | `results/cot/analysis/checks.txt`, `checks_*.csv` |
 | `token_reg_check.py` | 24 끝 (사후: 회귀 신뢰구간 확인) | `results/tokctl/raw`, 표준 칸의 `raw/vanilla`·`raw/m1` | `python scripts/token_reg_check.py` | `results/tokctl/analysis/reg_check.txt`, `reg_check.csv` |
 | `cot_analysis.py` | 27. 단계별 추론, P24–P28·P94–P96·P101–P102 | `results/cot/raw` (`python -m src.cot_eval`), 기존 test 결과 | `python scripts/cot_analysis.py` | `results/cot/analysis/` |
+| `cot_long_text_check.py` | (실험 B, 사후) 글에 적은 반례를 결론이 무시하는 비율 (`final_verification.md` 7-4) | `results/cot_long/raw/cotlong_s1_test_Z_qwen7b.csv` (`cot_long_analysis.load`를 씀) | `python scripts/cot_long_text_check.py` | 표준 출력 (2026-12-05 출력은 `results/cot_long/analysis/text_check.txt`) |
+| `gamma_fit_check.py` | (사후, 기준은 계산 전 고정) γ 적합도·통계 안정성 F1–F9, 예측구간 F3b, 대안 함수(멱함수·지수함수·GAVR 누출·평균 + 상수), 극성 칸별 ϱ (`gamma_fit_check.md`) | `raw/vanilla` test·test_extN (7개 모델 × seed 1–3), `raw/b` 학생, `results/polarity/raw` | `python scripts/gamma_fit_check.py` | `results/coco2017_custom/analysis/gamma_check/` |
+| `d_shortcut_check.py` | (실험 D, 사후) 균일 무작위 한 장 선택 가설 시험 (`prior_work_detail.md` 4-3) | `results/evidence_cd/d_raw`, `raw/m1` seed 1 단일 사진 점수 | `python scripts/d_shortcut_check.py` | `results/evidence_cd/shortcut_check/` |
+| `c_dependence_check.py` | (실험 C, 사후) L2 매칭 재현, N별 SMD, 매칭 표본 안의 사진 재사용 (`claims_evidence_map.md` S2) | `strength_match.py`의 공변량·매칭 함수 (공동 판단 점수는 읽지 않음) | `python scripts/c_dependence_check.py` | `results/evidence_cd/c_dependence/` |
+| `mih_k_check.py` | (사후) MIHBench Existence의 반례 수 k별 Yes 비율·평균 점수 (`prior_work_detail.md` 3-3) | `data/mih/existence.jsonl`, `results/mihbench/raw/mih_e1_*.csv` | `python scripts/mih_k_check.py` | `results/mihbench/analysis/k_check/` |
 
 - 23–27절의 스크립트는 2026-12-04 세션의 것이다. 실행 전에 모의 결과로 판정 로직을 확인했고, 실행 기록은 `python -m src.run_manifest`가 `results/session1204/run.json`으로 남겼다 (`docs/next_gpu_session.md` 9절). `cot_analysis.py`는 결과를 본 뒤 재추출 계산만 배열 방식으로 고쳤다 (통계의 정의는 같음).
 - `attention_analysis.py`, `swap_analysis.py`, `mean_check.py`는 출력 폴더에 `res.pkl`(중간 계산 저장)도 쓴다. 다시 만들 수 있는 파일이다.
@@ -131,3 +136,13 @@ env COMPUTE_LOG=results/swap/compute/runs.csv python -m src.track src.run_eval -
 - `mih_extra.py`와 `mih_figs.py`는 원본 파일이 임시 폴더와 함께 지워져서, 2026-12-04에 작업 기록(작성 1회와 수정 이력)을 순서대로 다시 적용해 복원했다. 복원본은 `logs/run/mih_s1/recovered_1204/`에도 있다.
 - 비교할 저장 출력이 없어 실행만 확인한 것: `ext_md.py` (종료 코드 0).
 - 이번에 다시 돌리지 않은 것: `teacher_check.py`, `judge_controls.py`, `delta_gamma_beta.py`, `calibrate*.py`, `make_swap.py`, `vhs_oracle_prep.py`, `rep_compare.py`.
+
+### 4-1. 2026-12-05 추가 스크립트의 검증 (CPU)
+| 스크립트 | 비교 대상 | 결과 |
+|---|---|---|
+| `gamma_fit_check.py` | 임시 폴더에서 처음 돌린 출력 (1–3절)과 별도 계산(4절의 곡률 CI·seed 이질성) | 숫자 모두 같음 (절 제목 줄만 다름). 5–7절은 새 계산 |
+| `cot_long_text_check.py` | `docs/final_verification.md` 7-4절 | 같음 (N=8에서 37/95 = 38.9% 등) |
+| `mih_k_check.py` | 임시 폴더 계산 (`prior_work_detail.md` 3-3절 표) | 같음 |
+| `c_dependence_check.py` | `docs/evidence_cd.md` 2절의 L2 매칭 쌍 수 | 5개 모델 모두 같음 |
+| `d_shortcut_check.py` | 실험 D 출력의 k별 Yes 비율 (`results/evidence_cd/d_main/report.txt`) | 관측 Yes 비율 같음 |
+- 모두 원자료를 읽기만 하고 GPU를 쓰지 않는다. 새 출력은 위 표의 새 폴더에만 쓴다.
