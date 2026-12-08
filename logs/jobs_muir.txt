@@ -3,6 +3,12 @@
 # 이 파일은 스케줄러(sched_novelty.sh) 형식이 아니다. 서버 셸에 단계별로 붙여 실행한다.
 # 순서 (설계 9절): 0 준비 → 1 어댑터 점검 → 2 7B Vanilla 주 설정 → 3 파이프라인 점검 → 4 나머지 11개 조건 → 5 보고
 # 태그 이름은 src/bench_muir.py 의 TAGS 와 같아야 report 가 읽는다.
+# GPU 4장(48GB) 배치 예 (각 tmux 에서 export CUDA_VISIBLE_DEVICES=<번호> 뒤 실행):
+#   GPU0: 2단계 (7B Vanilla)           -> 4-A 의 ce, m1mean, m1min
+#   GPU1: 3단계 (파이프라인 점검)       -> 4-A 의 m2mean, m2min
+#   GPU2: 4-C (교체 실험, MuirBench 와 무관해 처음부터)  -> 4-B 의 3B 3개
+#   GPU3: 1단계 (어댑터 점검)           -> 4-B 의 InternVL3 3개
+#   4-A·4-B 는 1단계가 모두 OK 이고 3단계가 "범위 안"일 때 시작한다.
 
 ########## 0. 준비 (레포 루트)
 cd /workspace/mvlm-hallucination && source /venv/main/bin/activate
@@ -26,9 +32,9 @@ python -m src.bench_muir adapter-check --model x --ref results/coco2017_custom/r
 mkdir -p val2017 && while read -r p; do [ -s "$p" ] || wget -q -T 30 -t 3 -O "$p" "http://images.cocodataset.org/$p"; done < /tmp/muir_coco.txt
 while read -r p; do [ -s "$p" ] || echo "없음: $p"; done < /tmp/muir_coco.txt   # 아무것도 출력되지 않아야 한다
 
-# 0-5 실행 기록 run.json (<PRED> = P135–P137 이 들어간 커밋 해시, docs/PREREGISTRATION.md 3절)
+# 0-5 실행 기록 run.json (--pred_commit = P135–P138 이 들어간 커밋 c3c5068, docs/PREREGISTRATION.md 3절)
 pip freeze > results/muirbench/pip_freeze.txt
-python -m src.run_manifest --out results/muirbench/run.json --session muirbench1208 --pred_commit <PRED> \
+python -m src.run_manifest --out results/muirbench/run.json --session muirbench1208 --pred_commit c3c5068c6d51660beab351e094f8fe8d066608b4 \
   --questions data/muirbench/muirbench.jsonl data/splits/coco2017_seed1/test.jsonl data/swap/swap_s1.jsonl \
   --models qwen2.5-vl-3b qwen2.5-vl-7b internvl3-8b \
   --adapters ckpt/coco2017_s1_B_{qwen3b_both,qwen3b_both_m2mean,qwen7b_both,qwen7b_both_m2mean,qwen7b_both_m1mean,qwen7b_both_m1min,qwen7b_ce,internvl8b_both,internvl8b_both_m2mean}/epoch1 \
