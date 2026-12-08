@@ -1,0 +1,26 @@
+{
+ "created": "2026-12-08 22:14:34 KST",
+ "hf_id": "MUIRBENCH/MUIRBENCH",
+ "revision": "4c393cffc985c77d28de3b9045e2e5186920df80",
+ "lmms_eval_ref": "EvolvingLMMs-Lab/lmms-eval@757f01500c77fd9043611bcea6ad8b012579426b lmms_eval/tasks/muirbench/{utils.py,muirbench.yaml}",
+ "parquet": {
+  "test-00000-of-00005.parquet": "96fd87726ffec5d6a337cccf54d6178835217367acebe2be9d3f54b1325dd53c",
+  "test-00001-of-00005.parquet": "0869604f9ed84cff144e168a027f20aca13dda72bb8a7b841b1ef7d1d1643aa5",
+  "test-00002-of-00005.parquet": "1025c536cc73c4ce3c2a78de65929979b14798e5090dc966bca4d8b0835ed76f",
+  "test-00003-of-00005.parquet": "7acdfe55af599f7d6a967b8b2186adef194431cc7f51ac4c64d32766f9ef55e8",
+  "test-00004-of-00005.parquet": "51ff6c59b5abe3f75218c4fdd5d88fb2cc172e0d9e05b78ad689ec2581430ef4"
+ },
+ "questions": "data/muirbench/muirbench.jsonl",
+ "questions_sha256": "b3882ff8d7d465bc48d4b1c9b87708b7767082ee54705a5ed7936fcc04a002ce",
+ "n_items": 2600,
+ "n_images": 11264,
+ "n_answerable": 1300,
+ "n_fallback": 0,
+ "n_options": {
+  "3": 308,
+  "4": 1256,
+  "5": 1036
+ },
+ "problems": [],
+ "n_problems": 0
+}

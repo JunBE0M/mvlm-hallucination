@@ -58,5 +58,6 @@ docs/*
 !docs/openimages_check.md
 !docs/final_verification.md
 !docs/evidence_cd.md
+!docs/general_bench.md
 # Open Images 주석 파일 (약 206MB, 주소와 sha256 은 data/openimages/pools.json 에 있다)
 data/openimages/meta/
