@@ -303,3 +303,10 @@ C·D(P139–P142)는 메커니즘의 보조 근거다. 5-1의 판정은 A·B만�
   - "부드러운 max"는 이 결과에 맞춘 사후 설명이다. 확인하려면 새 예측과 새 자료가 필요하다.
 - **Gemma 4 (참고)는 깨끗한 층과 매칭 표본에서 비대칭이 뚜렷해진다** (Any γ 0.12, 매칭 G_adj 0.39). 판정 대상이 아니므로 근거로 쓰지 않는다.
 - InternVL3는 깨끗한 층과 매칭 모두 표본이 모자라 T1으로 대신했다. T1은 N ≥ 4에서 h > 0인 묶음을 포함한다 (3절). 이 모델의 판정은 "층화만"이다.
+
+## 8. 사후 인용 정정 (2026-12-09, 원문 확인 뒤)
+- 5-2절 H-general 칸의 MIOH 연결 문장("MIOH의 any 악화 보고와 일치한다")은 원문과 맞지 않는다.
+  - MIOH(CVPR 2026)는 이미지 수 조건(NI)의 존재 과제 하락을 any와 all을 합친 값으로만 보고한다.
+  - §4.6은 N을 바꾸지 않는다. ∃를 한 번에 묻는 것과 이미지별로 쪼개 묻는 것을 비교했다.
+- 예측, 판정 기준, 판정(H-general 지지)은 바꾸지 않는다. 바꾸는 것은 인용 문장뿐이다. 5-2절 아래 문장("원문에서 다시 확인한다")이 미리 허용한 범위다.
+- 논문 문장: "MIOH reports that multi-image existence accuracy (any and all combined) drops as images are added, and that per-image decomposition outperforms joint ∃ queries (§4.6); our Open Images result is consistent with ∃ queries not being immune."
