@@ -33,6 +33,7 @@ class ModelSpec:
 MODEL_REGISTRY: dict[str, ModelSpec] = {
     "qwen2.5-vl-3b": ModelSpec("qwen2_5_vl", "Qwen/Qwen2.5-VL-3B-Instruct"),
     "qwen2.5-vl-7b": ModelSpec("qwen2_5_vl", "Qwen/Qwen2.5-VL-7B-Instruct"),
+    "qwen2.5-vl-32b": ModelSpec("qwen2_5_vl", "Qwen/Qwen2.5-VL-32B-Instruct"),  # 2026-12-09 large_model.md. --device auto (GPU 2장 분할)
     # transformers 5.22.2 에서 확인 (2026-11-25): 클래스는 AutoModelForImageTextToText 로 로드.
     "qwen3-vl-8b": ModelSpec("qwen3_vl", "Qwen/Qwen3-VL-8B-Instruct"),          # Qwen3VLForConditionalGeneration
     "internvl3-8b": ModelSpec("internvl3", "OpenGVLab/InternVL3-8B-hf"),         # InternVLForConditionalGeneration
@@ -188,7 +189,7 @@ class QwenVL25(BaseVLM):
             hidden = self.model.model(**inputs, use_cache=False)[0][0, -1]          # [D]
             if getattr(self, "_lm_head_fp32", None) is None:
                 self._lm_head_fp32 = self.model.lm_head.weight.detach().float()     # [V, D]
-            logits = torch.nn.functional.linear(hidden.float(), self._lm_head_fp32)
+            logits = torch.nn.functional.linear(hidden.float().to(self._lm_head_fp32.device), self._lm_head_fp32)  # 분할 시 장치 맞춤 (단일 GPU면 변화 없음)
         return logits.cpu()
 
     def segments(self, inputs) -> Segments:
@@ -276,7 +277,7 @@ class GenericVLM(QwenVL25):
             hidden = self.model.model(**inputs, use_cache=False)[0][0, -1]
             if getattr(self, "_lm_head_fp32", None) is None:
                 self._lm_head_fp32 = self.model.lm_head.weight.detach().float()
-            logits = torch.nn.functional.linear(hidden.float(), self._lm_head_fp32)
+            logits = torch.nn.functional.linear(hidden.float().to(self._lm_head_fp32.device), self._lm_head_fp32)  # 분할 시 장치 맞춤 (단일 GPU면 변화 없음)
         return logits.cpu()
 
     def segments(self, inputs) -> Segments:
