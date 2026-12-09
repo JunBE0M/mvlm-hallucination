@@ -62,5 +62,6 @@ docs/*
 !docs/commercial_check.md
 !docs/general_ability.md
 !docs/sofa_baseline.md
+!docs/oi_evidence_check.md
 # Open Images 주석 파일 (약 206MB, 주소와 sha256 은 data/openimages/pools.json 에 있다)
 data/openimages/meta/
