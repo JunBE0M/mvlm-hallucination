@@ -55,16 +55,16 @@
 
 ## 4. 체크리스트
 - [x] 예측 문서 3개 커밋 (결과 보기 전)
-- [ ] 사용자 push 확인 → `touch logs/run/PUSHED`
+- [x] 사용자 push 확인 → `touch logs/run/PUSHED`
 - [x] 모델 4개, COCO 사진, POPE 사진 받기
 - [x] 재학습 시작 (원래 명령 그대로, 출력만 `raw/retrain/`)
-- [ ] 재학습 재현 점검: 재학습 학생의 test ∀ AUC가 기존 csv와 .005 이내인지 (`general_ability.md` 2절 기준). 어긋나면 POPE 결과에 "재학습한 학생"을 표시한다
-- [ ] 32B 점검 통과 (`results/large_model/CHECK_OK`). 실패하면 32B 본 실행을 하지 않고 POPE로 넘어간다 (큐가 자동으로 처리)
-- [ ] 32B 본 실행, m1 shard 합치기, 분석 → `large_model.md` 결과 절
-- [ ] POPE 16개 → 분석 → `general_ability.md` 결과 절
-- [ ] SoFA 18개 → val에서 σ* 고르기 → test 분석 → `sofa_baseline.md` 결과 절
-- [ ] 재현 점검 24문항 (`logs/run/rep/rep_compare.txt`): 판정 일치 100%, 점수 차이 최대 < 1e-3
-- [ ] run.json, sha256 기록, 커밋
+- [x] 재학습 재현 점검: 재학습 학생의 test ∀ AUC가 기존 csv와 .005 이내인지 (`general_ability.md` 2절 기준). 어긋나면 POPE 결과에 "재학습한 학생"을 표시한다
+- [x] 32B 점검 통과 (`results/large_model/CHECK_OK`). 실패하면 32B 본 실행을 하지 않고 POPE로 넘어간다 (큐가 자동으로 처리)
+- [x] 32B 본 실행, m1 shard 합치기, 분석 → `large_model.md` 결과 절
+- [x] POPE 16개 → 분석 → `general_ability.md` 결과 절
+- [x] SoFA 18개 → val에서 σ* 고르기 → test 분석 → `sofa_baseline.md` 결과 절
+- [x] 재현 점검 24문항 (`logs/run/rep/rep_compare.txt`): 판정 일치 100%, 점수 차이 최대 < 1e-3
+- [x] run.json, sha256 기록, 커밋
 - [ ] 사용자 push → 원격의 sha256 대조
 - [ ] 인스턴스 정지 또는 삭제. 사용자 결정이다. 삭제 전에 push 확인이 필요하다 (`/workspace`가 영구인지 모름)
 
@@ -72,3 +72,12 @@
 - 32B 점검 실패 (top-1이 Yes/No가 아니거나 분할 불일치): 32B를 돌리지 않는다. `large_model.md`에 "판정 불가 (점검 실패)"로 적는다.
 - OOM: 32B는 2장 묶음이라 장당 약 35GB다. OOM이 나면 `max_pixels`를 바꾸지 않고 판정 불가로 적는다 (해상도는 기존 결과와 같아야 한다).
 - 큐 중단: 출력은 이어 쓰기(ResumableCsvWriter)라 같은 명령을 다시 실행하면 이어서 돈다.
+
+## 5. 세션 결과 요약 (2026-12-10 03:55 한국시간)
+- 실행 70건, 종료 코드 0이 아닌 것 0건, 합 24.8 GPU시간 (32B는 2장 묶음이라 실제로는 더 씀). 기록은 `results/session1209/run.json`이다 (결과 77개, adapter 13개의 sha256).
+- 재학습: 13개 중 12개 재현. single_cnt는 "재학습한 학생"으로 표시한다.
+- 32B (`large_model.md` 8절): H-persist. γ 1.10 [1.02, 1.19], 격차 .261. 맞음 6, 틀림 1.
+- POPE (`general_ability.md` 9절): 판별력 11/11 유지. 맞음 4, 틀림 1 (P170: GT·CE의 기준점 이동).
+- SoFA (`sofa_baseline.md` 9절): σ*=0, H-nothing. 맞음 3, 틀림 2. σ=0 재현은 기준을 넘었다 (경로 차이, 바닐라 재현은 0.0000).
+- 재현 24문항: 3개 모델 모두 판정 일치 100%, 점수 차이 0.0000.
+- 남은 것: 사용자 push → 원격 sha256 대조, 인스턴스 정지/삭제 (사용자 결정).
