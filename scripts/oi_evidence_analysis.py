@@ -93,9 +93,22 @@ def load_oi_cov():
     return out
 
 
+def coco_seeds(tag):
+    """COCO 극성 원자료가 있는 seed (Gemma 4 는 seed 1 뿐, openimages_check.md 4절과 같음)"""
+    return tuple(S for S in sm.SEEDS if os.path.exists(f"results/polarity/raw/pol_s{S}_main_e1_{tag}.csv"))
+
+
+def coco12_outcomes(C, tag):
+    keep, sm.SEEDS = sm.SEEDS, coco_seeds(tag)
+    try:
+        return sm.add_outcomes(C, tag)
+    finally:
+        sm.SEEDS = keep
+
+
 def load_coco12_cov(tag):
     parts = []
-    for S in sm.SEEDS:
+    for S in coco_seeds(tag):
         s = sm.single_scores(tag, S)
         P = sm.pair_table(S)
         P = P[P.cls.isin(CLS12)]
@@ -267,7 +280,7 @@ def support(out_dir):
     for tag in TAGS:
         C = load_coco12_cov(tag)
         ok = C[C.ok]
-        say(f"  {TAGS[tag]:15s} A {int((ok.kind == 'A').sum())} / B {int((ok.kind == 'B').sum())}, B 의 h 중앙값 N=2/8 "
+        say(f"  {TAGS[tag]:15s} seed {coco_seeds(tag)} A {int((ok.kind == 'A').sum())} / B {int((ok.kind == 'B').sum())}, B 의 h 중앙값 N=2/8 "
             f"{ok[(ok.kind == 'B') & (ok.N == 2)].x.median():+.2f} / {ok[(ok.kind == 'B') & (ok.N == 8)].x.median():+.2f}, h < 0 비율 {(ok[ok.kind == 'B'].x < 0).mean():.0%}")
     open(f"{out_dir}/support_report.txt", "w").write("\n".join(L) + "\n")
 
@@ -389,7 +402,7 @@ def run(out_dir):
     for tag in TAGS:
         sets = {"OI": keep[tag]}
         Cc = load_coco12_cov(tag)
-        sets["COCO12"] = sm.add_outcomes(Cc[Cc.ok].reset_index(drop=True), tag)
+        sets["COCO12"] = coco12_outcomes(Cc[Cc.ok].reset_index(drop=True), tag)
         for ds, C in sets.items():
             for q in QS:
                 r = agg_r2(bundle_rows(C, q), rng)
