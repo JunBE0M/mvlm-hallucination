@@ -1,0 +1,2607 @@
+{
+ "doc": "docs/evidence_cd.md",
+ "created_by": "python scripts/make_composition.py build 3",
+ "seed": 3,
+ "created_kst": "2026-12-11 00:55",
+ "rng": "random.Random('composition|<pair_id>')",
+ "N": 8,
+ "n_sequences": 100,
+ "n_items": 1800,
+ "n_bundles": 900,
+ "n_images": 1341,
+ "candidates_min": 157,
+ "step_slot_count": [
+  [
+   6,
+   15,
+   14,
+   14,
+   16,
+   13,
+   14,
+   8
+  ],
+  [
+   14,
+   12,
+   13,
+   12,
+   12,
+   12,
+   12,
+   13
+  ],
+  [
+   14,
+   12,
+   12,
+   12,
+   12,
+   12,
+   12,
+   14
+  ],
+  [
+   13,
+   12,
+   12,
+   12,
+   12,
+   13,
+   13,
+   13
+  ],
+  [
+   14,
+   12,
+   11,
+   13,
+   12,
+   13,
+   12,
+   13
+  ],
+  [
+   13,
+   12,
+   13,
+   13,
+   12,
+   12,
+   12,
+   13
+  ],
+  [
+   13,
+   12,
+   13,
+   12,
+   12,
+   13,
+   12,
+   13
+  ],
+  [
+   13,
+   13,
+   12,
+   12,
+   12,
+   12,
+   13,
+   13
+  ]
+ ],
+ "sources": {
+  "test": {
+   "path": "data/splits/coco2017_seed3/test.jsonl",
+   "sha256": "d96f159f3f358a29d877a1ad84f06cee4bca4b1daaff29247a84af7a033cf494"
+  }
+ },
+ "files": {
+  "composition_s3.jsonl": "87a304380c6ab94ed914e73ab35e56dd2389397b971a59ff3b9032f9289c9590",
+  "images_s3.txt": "de88b60a88613e625c3ccd1572306c9034e61093c82a6ae4cfaadcf891b0b1ca"
+ },
+ "sequences": [
+  {
+   "seq": "coco2017-s3-comp-airplane_seq00",
+   "base_pair": "coco2017-s3-test-airplane_N8_pair0000",
+   "cls": "airplane",
+   "order": [
+    7,
+    0,
+    3,
+    6,
+    1,
+    2,
+    4,
+    5
+   ],
+   "new_ids": [
+    276434,
+    63965,
+    547144,
+    556193,
+    403122,
+    105264,
+    129062,
+    449661
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-airplane_seq01",
+   "base_pair": "coco2017-s3-test-airplane_N8_pair0001",
+   "cls": "airplane",
+   "order": [
+    3,
+    4,
+    2,
+    0,
+    6,
+    1,
+    5,
+    7
+   ],
+   "new_ids": [
+    266768,
+    331075,
+    236426,
+    538067,
+    68078,
+    474170,
+    407646,
+    131431
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-airplane_seq02",
+   "base_pair": "coco2017-s3-test-airplane_N8_pair0002",
+   "cls": "airplane",
+   "order": [
+    6,
+    1,
+    0,
+    3,
+    5,
+    4,
+    7,
+    2
+   ],
+   "new_ids": [
+    312340,
+    163314,
+    385719,
+    341681,
+    104669,
+    12748,
+    56545,
+    384661
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-airplane_seq03",
+   "base_pair": "coco2017-s3-test-airplane_N8_pair0003",
+   "cls": "airplane",
+   "order": [
+    1,
+    6,
+    5,
+    2,
+    4,
+    7,
+    3,
+    0
+   ],
+   "new_ids": [
+    724,
+    61658,
+    322864,
+    171050,
+    198915,
+    543047,
+    547816,
+    442993
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-airplane_seq04",
+   "base_pair": "coco2017-s3-test-airplane_N8_pair0004",
+   "cls": "airplane",
+   "order": [
+    6,
+    5,
+    1,
+    7,
+    0,
+    3,
+    2,
+    4
+   ],
+   "new_ids": [
+    106235,
+    524280,
+    44699,
+    575372,
+    166521,
+    267933,
+    499266,
+    159399
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-boat_seq00",
+   "base_pair": "coco2017-s3-test-boat_N8_pair0000",
+   "cls": "boat",
+   "order": [
+    4,
+    2,
+    6,
+    7,
+    3,
+    5,
+    0,
+    1
+   ],
+   "new_ids": [
+    39951,
+    581357,
+    128699,
+    101022,
+    502732,
+    354072,
+    31093,
+    94326
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-boat_seq01",
+   "base_pair": "coco2017-s3-test-boat_N8_pair0001",
+   "cls": "boat",
+   "order": [
+    1,
+    4,
+    2,
+    5,
+    7,
+    0,
+    6,
+    3
+   ],
+   "new_ids": [
+    117719,
+    67406,
+    424349,
+    221281,
+    313783,
+    389933,
+    66886,
+    135670
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-boat_seq02",
+   "base_pair": "coco2017-s3-test-boat_N8_pair0002",
+   "cls": "boat",
+   "order": [
+    4,
+    3,
+    7,
+    1,
+    5,
+    6,
+    0,
+    2
+   ],
+   "new_ids": [
+    54123,
+    521141,
+    464824,
+    445792,
+    9448,
+    32861,
+    94852,
+    281759
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-boat_seq03",
+   "base_pair": "coco2017-s3-test-boat_N8_pair0003",
+   "cls": "boat",
+   "order": [
+    4,
+    7,
+    3,
+    2,
+    0,
+    1,
+    5,
+    6
+   ],
+   "new_ids": [
+    477441,
+    25986,
+    329455,
+    300842,
+    23023,
+    145020,
+    571008,
+    526728
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-boat_seq04",
+   "base_pair": "coco2017-s3-test-boat_N8_pair0004",
+   "cls": "boat",
+   "order": [
+    5,
+    6,
+    4,
+    3,
+    2,
+    7,
+    1,
+    0
+   ],
+   "new_ids": [
+    219485,
+    223130,
+    198915,
+    317024,
+    199681,
+    530146,
+    294783,
+    157756
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-bus_seq00",
+   "base_pair": "coco2017-s3-test-bus_N8_pair0000",
+   "cls": "bus",
+   "order": [
+    5,
+    0,
+    1,
+    4,
+    2,
+    3,
+    7,
+    6
+   ],
+   "new_ids": [
+    134034,
+    364557,
+    236592,
+    377113,
+    127955,
+    213816,
+    273712,
+    196185
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-bus_seq01",
+   "base_pair": "coco2017-s3-test-bus_N8_pair0001",
+   "cls": "bus",
+   "order": [
+    3,
+    2,
+    4,
+    5,
+    6,
+    0,
+    1,
+    7
+   ],
+   "new_ids": [
+    297681,
+    472375,
+    236166,
+    224807,
+    370270,
+    421834,
+    89556,
+    130613
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-bus_seq02",
+   "base_pair": "coco2017-s3-test-bus_N8_pair0002",
+   "cls": "bus",
+   "order": [
+    5,
+    1,
+    6,
+    0,
+    7,
+    2,
+    4,
+    3
+   ],
+   "new_ids": [
+    49810,
+    260470,
+    319696,
+    267903,
+    291791,
+    385190,
+    397354,
+    471756
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-bus_seq03",
+   "base_pair": "coco2017-s3-test-bus_N8_pair0003",
+   "cls": "bus",
+   "order": [
+    3,
+    5,
+    0,
+    1,
+    7,
+    6,
+    2,
+    4
+   ],
+   "new_ids": [
+    462576,
+    411665,
+    368752,
+    304291,
+    91921,
+    83172,
+    511398,
+    371699
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-bus_seq04",
+   "base_pair": "coco2017-s3-test-bus_N8_pair0004",
+   "cls": "bus",
+   "order": [
+    7,
+    0,
+    2,
+    4,
+    1,
+    3,
+    6,
+    5
+   ],
+   "new_ids": [
+    127494,
+    431876,
+    389812,
+    279887,
+    173371,
+    170116,
+    505565,
+    546556
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-car_seq00",
+   "base_pair": "coco2017-s3-test-car_N8_pair0000",
+   "cls": "car",
+   "order": [
+    2,
+    3,
+    7,
+    6,
+    4,
+    0,
+    5,
+    1
+   ],
+   "new_ids": [
+    479732,
+    485480,
+    402096,
+    516871,
+    542073,
+    52413,
+    39914,
+    428218
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-car_seq01",
+   "base_pair": "coco2017-s3-test-car_N8_pair0001",
+   "cls": "car",
+   "order": [
+    5,
+    7,
+    1,
+    2,
+    3,
+    6,
+    0,
+    4
+   ],
+   "new_ids": [
+    103723,
+    289229,
+    378873,
+    431727,
+    128675,
+    449198,
+    104666,
+    242946
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-car_seq02",
+   "base_pair": "coco2017-s3-test-car_N8_pair0002",
+   "cls": "car",
+   "order": [
+    4,
+    2,
+    5,
+    0,
+    6,
+    1,
+    3,
+    7
+   ],
+   "new_ids": [
+    267434,
+    468577,
+    568814,
+    189775,
+    458045,
+    1490,
+    131444,
+    197870
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-car_seq03",
+   "base_pair": "coco2017-s3-test-car_N8_pair0003",
+   "cls": "car",
+   "order": [
+    3,
+    5,
+    0,
+    7,
+    2,
+    4,
+    1,
+    6
+   ],
+   "new_ids": [
+    133244,
+    265816,
+    99024,
+    256916,
+    551304,
+    195165,
+    300842,
+    307658
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-car_seq04",
+   "base_pair": "coco2017-s3-test-car_N8_pair0004",
+   "cls": "car",
+   "order": [
+    4,
+    7,
+    5,
+    1,
+    3,
+    2,
+    6,
+    0
+   ],
+   "new_ids": [
+    299887,
+    88269,
+    23899,
+    373315,
+    416758,
+    537812,
+    140439,
+    88265
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-cat_seq00",
+   "base_pair": "coco2017-s3-test-cat_N8_pair0000",
+   "cls": "cat",
+   "order": [
+    5,
+    4,
+    6,
+    1,
+    0,
+    7,
+    3,
+    2
+   ],
+   "new_ids": [
+    392722,
+    348243,
+    459887,
+    31296,
+    83113,
+    118594,
+    350679,
+    156924
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-cat_seq01",
+   "base_pair": "coco2017-s3-test-cat_N8_pair0001",
+   "cls": "cat",
+   "order": [
+    7,
+    6,
+    3,
+    4,
+    5,
+    0,
+    2,
+    1
+   ],
+   "new_ids": [
+    410487,
+    378099,
+    167128,
+    398652,
+    345385,
+    459500,
+    165500,
+    507575
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-cat_seq02",
+   "base_pair": "coco2017-s3-test-cat_N8_pair0002",
+   "cls": "cat",
+   "order": [
+    7,
+    1,
+    2,
+    6,
+    4,
+    5,
+    3,
+    0
+   ],
+   "new_ids": [
+    296969,
+    522393,
+    320632,
+    131386,
+    407646,
+    58636,
+    388215,
+    171298
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-cat_seq03",
+   "base_pair": "coco2017-s3-test-cat_N8_pair0003",
+   "cls": "cat",
+   "order": [
+    5,
+    2,
+    7,
+    6,
+    1,
+    4,
+    0,
+    3
+   ],
+   "new_ids": [
+    368456,
+    320664,
+    148508,
+    335177,
+    353180,
+    200162,
+    276018,
+    161875
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-cat_seq04",
+   "base_pair": "coco2017-s3-test-cat_N8_pair0004",
+   "cls": "cat",
+   "order": [
+    2,
+    3,
+    0,
+    5,
+    6,
+    1,
+    4,
+    7
+   ],
+   "new_ids": [
+    194716,
+    65798,
+    312552,
+    407403,
+    74058,
+    423971,
+    335427,
+    216636
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-dog_seq00",
+   "base_pair": "coco2017-s3-test-dog_N8_pair0000",
+   "cls": "dog",
+   "order": [
+    1,
+    6,
+    4,
+    2,
+    0,
+    5,
+    7,
+    3
+   ],
+   "new_ids": [
+    261706,
+    126137,
+    468632,
+    361142,
+    501023,
+    243867,
+    129062,
+    499313
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-dog_seq01",
+   "base_pair": "coco2017-s3-test-dog_N8_pair0001",
+   "cls": "dog",
+   "order": [
+    1,
+    0,
+    7,
+    3,
+    4,
+    6,
+    2,
+    5
+   ],
+   "new_ids": [
+    519764,
+    217425,
+    311002,
+    390826,
+    205324,
+    116439,
+    267537,
+    566758
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-dog_seq02",
+   "base_pair": "coco2017-s3-test-dog_N8_pair0002",
+   "cls": "dog",
+   "order": [
+    4,
+    3,
+    6,
+    0,
+    7,
+    2,
+    5,
+    1
+   ],
+   "new_ids": [
+    459634,
+    139684,
+    257624,
+    5001,
+    416256,
+    40083,
+    60449,
+    561465
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-dog_seq03",
+   "base_pair": "coco2017-s3-test-dog_N8_pair0003",
+   "cls": "dog",
+   "order": [
+    3,
+    5,
+    0,
+    7,
+    2,
+    4,
+    1,
+    6
+   ],
+   "new_ids": [
+    47010,
+    15254,
+    484978,
+    438304,
+    311950,
+    485237,
+    532129,
+    574425
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-dog_seq04",
+   "base_pair": "coco2017-s3-test-dog_N8_pair0004",
+   "cls": "dog",
+   "order": [
+    4,
+    1,
+    3,
+    5,
+    0,
+    7,
+    6,
+    2
+   ],
+   "new_ids": [
+    477118,
+    25424,
+    371529,
+    522889,
+    539445,
+    175438,
+    314182,
+    217872
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-elephant_seq00",
+   "base_pair": "coco2017-s3-test-elephant_N8_pair0000",
+   "cls": "elephant",
+   "order": [
+    2,
+    7,
+    1,
+    0,
+    3,
+    5,
+    4,
+    6
+   ],
+   "new_ids": [
+    95707,
+    286907,
+    154213,
+    258388,
+    416885,
+    173183,
+    292488,
+    58636
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-elephant_seq01",
+   "base_pair": "coco2017-s3-test-elephant_N8_pair0001",
+   "cls": "elephant",
+   "order": [
+    2,
+    0,
+    4,
+    3,
+    5,
+    6,
+    7,
+    1
+   ],
+   "new_ids": [
+    151820,
+    373705,
+    12670,
+    217948,
+    66817,
+    450399,
+    38576,
+    70229
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-elephant_seq02",
+   "base_pair": "coco2017-s3-test-elephant_N8_pair0002",
+   "cls": "elephant",
+   "order": [
+    3,
+    4,
+    5,
+    2,
+    6,
+    1,
+    7,
+    0
+   ],
+   "new_ids": [
+    570664,
+    21879,
+    402433,
+    473121,
+    321887,
+    229849,
+    285,
+    81394
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-elephant_seq03",
+   "base_pair": "coco2017-s3-test-elephant_N8_pair0003",
+   "cls": "elephant",
+   "order": [
+    5,
+    7,
+    0,
+    4,
+    1,
+    3,
+    6,
+    2
+   ],
+   "new_ids": [
+    244379,
+    524108,
+    418062,
+    91615,
+    394611,
+    296231,
+    508639,
+    115898
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-elephant_seq04",
+   "base_pair": "coco2017-s3-test-elephant_N8_pair0004",
+   "cls": "elephant",
+   "order": [
+    7,
+    6,
+    5,
+    1,
+    2,
+    0,
+    3,
+    4
+   ],
+   "new_ids": [
+    355325,
+    176778,
+    22969,
+    125211,
+    68078,
+    361506,
+    312421,
+    289992
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-giraffe_seq00",
+   "base_pair": "coco2017-s3-test-giraffe_N8_pair0000",
+   "cls": "giraffe",
+   "order": [
+    0,
+    1,
+    4,
+    6,
+    7,
+    3,
+    2,
+    5
+   ],
+   "new_ids": [
+    320232,
+    338191,
+    295231,
+    28809,
+    508917,
+    500257,
+    459195,
+    24027
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-giraffe_seq01",
+   "base_pair": "coco2017-s3-test-giraffe_N8_pair0001",
+   "cls": "giraffe",
+   "order": [
+    0,
+    3,
+    6,
+    5,
+    4,
+    2,
+    1,
+    7
+   ],
+   "new_ids": [
+    376284,
+    296224,
+    137294,
+    382122,
+    256407,
+    110721,
+    347664,
+    169356
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-giraffe_seq02",
+   "base_pair": "coco2017-s3-test-giraffe_N8_pair0002",
+   "cls": "giraffe",
+   "order": [
+    3,
+    2,
+    7,
+    0,
+    1,
+    6,
+    5,
+    4
+   ],
+   "new_ids": [
+    229311,
+    553990,
+    480021,
+    501005,
+    466835,
+    338625,
+    467776,
+    346703
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-giraffe_seq03",
+   "base_pair": "coco2017-s3-test-giraffe_N8_pair0003",
+   "cls": "giraffe",
+   "order": [
+    7,
+    5,
+    1,
+    2,
+    6,
+    4,
+    0,
+    3
+   ],
+   "new_ids": [
+    442009,
+    258911,
+    10583,
+    313182,
+    242287,
+    1584,
+    78266,
+    360325
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-giraffe_seq04",
+   "base_pair": "coco2017-s3-test-giraffe_N8_pair0004",
+   "cls": "giraffe",
+   "order": [
+    3,
+    0,
+    2,
+    4,
+    1,
+    7,
+    6,
+    5
+   ],
+   "new_ids": [
+    146667,
+    314251,
+    79651,
+    369310,
+    296634,
+    233033,
+    416343,
+    446522
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-horse_seq00",
+   "base_pair": "coco2017-s3-test-horse_N8_pair0000",
+   "cls": "horse",
+   "order": [
+    1,
+    4,
+    2,
+    7,
+    3,
+    5,
+    0,
+    6
+   ],
+   "new_ids": [
+    407646,
+    312213,
+    196185,
+    390826,
+    403565,
+    270402,
+    405195,
+    345469
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-horse_seq01",
+   "base_pair": "coco2017-s3-test-horse_N8_pair0001",
+   "cls": "horse",
+   "order": [
+    3,
+    7,
+    6,
+    1,
+    5,
+    2,
+    4,
+    0
+   ],
+   "new_ids": [
+    90062,
+    407298,
+    326082,
+    367386,
+    33109,
+    68078,
+    151629,
+    2299
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-horse_seq02",
+   "base_pair": "coco2017-s3-test-horse_N8_pair0002",
+   "cls": "horse",
+   "order": [
+    2,
+    5,
+    3,
+    6,
+    4,
+    0,
+    1,
+    7
+   ],
+   "new_ids": [
+    245320,
+    50943,
+    170613,
+    111207,
+    93437,
+    43314,
+    215723,
+    444275
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-horse_seq03",
+   "base_pair": "coco2017-s3-test-horse_N8_pair0003",
+   "cls": "horse",
+   "order": [
+    4,
+    6,
+    0,
+    3,
+    5,
+    7,
+    2,
+    1
+   ],
+   "new_ids": [
+    344268,
+    67534,
+    179214,
+    158945,
+    115245,
+    266981,
+    268378,
+    461275
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-horse_seq04",
+   "base_pair": "coco2017-s3-test-horse_N8_pair0004",
+   "cls": "horse",
+   "order": [
+    5,
+    2,
+    1,
+    7,
+    0,
+    6,
+    4,
+    3
+   ],
+   "new_ids": [
+    546325,
+    528399,
+    369370,
+    493566,
+    95155,
+    236730,
+    9891,
+    14831
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-laptop_seq00",
+   "base_pair": "coco2017-s3-test-laptop_N8_pair0000",
+   "cls": "laptop",
+   "order": [
+    5,
+    1,
+    7,
+    3,
+    2,
+    0,
+    6,
+    4
+   ],
+   "new_ids": [
+    578545,
+    407868,
+    457848,
+    104455,
+    316054,
+    100283,
+    16451,
+    456303
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-laptop_seq01",
+   "base_pair": "coco2017-s3-test-laptop_N8_pair0001",
+   "cls": "laptop",
+   "order": [
+    5,
+    2,
+    3,
+    4,
+    6,
+    1,
+    7,
+    0
+   ],
+   "new_ids": [
+    390555,
+    140929,
+    64718,
+    405432,
+    310072,
+    312586,
+    64359,
+    104612
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-laptop_seq02",
+   "base_pair": "coco2017-s3-test-laptop_N8_pair0002",
+   "cls": "laptop",
+   "order": [
+    4,
+    0,
+    5,
+    6,
+    7,
+    1,
+    3,
+    2
+   ],
+   "new_ids": [
+    416758,
+    167572,
+    227765,
+    64499,
+    557916,
+    328238,
+    185472,
+    154339
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-laptop_seq03",
+   "base_pair": "coco2017-s3-test-laptop_N8_pair0003",
+   "cls": "laptop",
+   "order": [
+    2,
+    3,
+    6,
+    0,
+    7,
+    4,
+    1,
+    5
+   ],
+   "new_ids": [
+    5586,
+    261061,
+    460147,
+    170739,
+    429109,
+    263299,
+    528980,
+    435299
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-laptop_seq04",
+   "base_pair": "coco2017-s3-test-laptop_N8_pair0004",
+   "cls": "laptop",
+   "order": [
+    5,
+    1,
+    4,
+    7,
+    0,
+    3,
+    2,
+    6
+   ],
+   "new_ids": [
+    64495,
+    504711,
+    32334,
+    75612,
+    136466,
+    417085,
+    183437,
+    182417
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-motorcycle_seq00",
+   "base_pair": "coco2017-s3-test-motorcycle_N8_pair0000",
+   "cls": "motorcycle",
+   "order": [
+    5,
+    4,
+    6,
+    2,
+    3,
+    7,
+    0,
+    1
+   ],
+   "new_ids": [
+    121242,
+    42070,
+    411665,
+    479912,
+    76468,
+    113403,
+    299720,
+    20992
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-motorcycle_seq01",
+   "base_pair": "coco2017-s3-test-motorcycle_N8_pair0001",
+   "cls": "motorcycle",
+   "order": [
+    1,
+    6,
+    2,
+    5,
+    0,
+    3,
+    4,
+    7
+   ],
+   "new_ids": [
+    451435,
+    450303,
+    104669,
+    516804,
+    485972,
+    57232,
+    357430,
+    297396
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-motorcycle_seq02",
+   "base_pair": "coco2017-s3-test-motorcycle_N8_pair0002",
+   "cls": "motorcycle",
+   "order": [
+    6,
+    4,
+    7,
+    0,
+    1,
+    2,
+    5,
+    3
+   ],
+   "new_ids": [
+    234779,
+    193245,
+    45728,
+    177357,
+    512657,
+    396580,
+    307172,
+    243075
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-motorcycle_seq03",
+   "base_pair": "coco2017-s3-test-motorcycle_N8_pair0003",
+   "cls": "motorcycle",
+   "order": [
+    0,
+    3,
+    4,
+    1,
+    6,
+    5,
+    7,
+    2
+   ],
+   "new_ids": [
+    453634,
+    447465,
+    266082,
+    69224,
+    328117,
+    304365,
+    436551,
+    393838
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-motorcycle_seq04",
+   "base_pair": "coco2017-s3-test-motorcycle_N8_pair0004",
+   "cls": "motorcycle",
+   "order": [
+    1,
+    7,
+    5,
+    4,
+    2,
+    0,
+    3,
+    6
+   ],
+   "new_ids": [
+    516871,
+    482917,
+    402096,
+    458109,
+    448410,
+    301981,
+    453040,
+    227765
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-person_seq00",
+   "base_pair": "coco2017-s3-test-person_N8_pair0000",
+   "cls": "person",
+   "order": [
+    6,
+    0,
+    1,
+    3,
+    7,
+    4,
+    5,
+    2
+   ],
+   "new_ids": [
+    227511,
+    139883,
+    375763,
+    419653,
+    446207,
+    450100,
+    485972,
+    122745
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-person_seq01",
+   "base_pair": "coco2017-s3-test-person_N8_pair0001",
+   "cls": "person",
+   "order": [
+    1,
+    6,
+    7,
+    5,
+    3,
+    2,
+    0,
+    4
+   ],
+   "new_ids": [
+    154213,
+    172856,
+    426372,
+    226058,
+    91615,
+    425390,
+    20059,
+    319617
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-person_seq02",
+   "base_pair": "coco2017-s3-test-person_N8_pair0002",
+   "cls": "person",
+   "order": [
+    4,
+    7,
+    3,
+    6,
+    5,
+    1,
+    2,
+    0
+   ],
+   "new_ids": [
+    276720,
+    530052,
+    491757,
+    493284,
+    404191,
+    546829,
+    231527,
+    242934
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-person_seq03",
+   "base_pair": "coco2017-s3-test-person_N8_pair0003",
+   "cls": "person",
+   "order": [
+    2,
+    1,
+    0,
+    5,
+    4,
+    6,
+    7,
+    3
+   ],
+   "new_ids": [
+    488385,
+    268996,
+    27982,
+    389381,
+    221017,
+    462614,
+    177935,
+    525083
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-person_seq04",
+   "base_pair": "coco2017-s3-test-person_N8_pair0004",
+   "cls": "person",
+   "order": [
+    6,
+    5,
+    2,
+    0,
+    1,
+    7,
+    3,
+    4
+   ],
+   "new_ids": [
+    289516,
+    165351,
+    522751,
+    480842,
+    274687,
+    416758,
+    494863,
+    157390
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-pizza_seq00",
+   "base_pair": "coco2017-s3-test-pizza_N8_pair0000",
+   "cls": "pizza",
+   "order": [
+    0,
+    2,
+    4,
+    1,
+    5,
+    3,
+    6,
+    7
+   ],
+   "new_ids": [
+    535578,
+    60090,
+    89296,
+    545958,
+    257865,
+    256518,
+    377239,
+    375078
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-pizza_seq01",
+   "base_pair": "coco2017-s3-test-pizza_N8_pair0001",
+   "cls": "pizza",
+   "order": [
+    4,
+    6,
+    1,
+    3,
+    2,
+    0,
+    7,
+    5
+   ],
+   "new_ids": [
+    55167,
+    6818,
+    383339,
+    409424,
+    40471,
+    442306,
+    292330,
+    33221
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-pizza_seq02",
+   "base_pair": "coco2017-s3-test-pizza_N8_pair0002",
+   "cls": "pizza",
+   "order": [
+    6,
+    2,
+    0,
+    7,
+    3,
+    5,
+    4,
+    1
+   ],
+   "new_ids": [
+    369503,
+    406417,
+    97988,
+    338325,
+    370677,
+    460967,
+    363188,
+    152870
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-pizza_seq03",
+   "base_pair": "coco2017-s3-test-pizza_N8_pair0003",
+   "cls": "pizza",
+   "order": [
+    5,
+    0,
+    3,
+    2,
+    7,
+    4,
+    1,
+    6
+   ],
+   "new_ids": [
+    478420,
+    219440,
+    114770,
+    499181,
+    530052,
+    297022,
+    175251,
+    51738
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-pizza_seq04",
+   "base_pair": "coco2017-s3-test-pizza_N8_pair0004",
+   "cls": "pizza",
+   "order": [
+    1,
+    3,
+    7,
+    6,
+    4,
+    2,
+    0,
+    5
+   ],
+   "new_ids": [
+    549167,
+    214192,
+    417608,
+    154087,
+    76731,
+    388258,
+    539962,
+    335328
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-refrigerator_seq00",
+   "base_pair": "coco2017-s3-test-refrigerator_N8_pair0000",
+   "cls": "refrigerator",
+   "order": [
+    3,
+    4,
+    2,
+    7,
+    1,
+    5,
+    6,
+    0
+   ],
+   "new_ids": [
+    207538,
+    579902,
+    240250,
+    422998,
+    22755,
+    99182,
+    121586,
+    347335
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-refrigerator_seq01",
+   "base_pair": "coco2017-s3-test-refrigerator_N8_pair0001",
+   "cls": "refrigerator",
+   "order": [
+    4,
+    3,
+    5,
+    1,
+    0,
+    6,
+    2,
+    7
+   ],
+   "new_ids": [
+    213422,
+    257084,
+    189310,
+    23034,
+    515445,
+    190923,
+    404534,
+    50165
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-refrigerator_seq02",
+   "base_pair": "coco2017-s3-test-refrigerator_N8_pair0002",
+   "cls": "refrigerator",
+   "order": [
+    1,
+    7,
+    3,
+    4,
+    6,
+    0,
+    5,
+    2
+   ],
+   "new_ids": [
+    471789,
+    361551,
+    513580,
+    554579,
+    573094,
+    221155,
+    493284,
+    406417
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-refrigerator_seq03",
+   "base_pair": "coco2017-s3-test-refrigerator_N8_pair0003",
+   "cls": "refrigerator",
+   "order": [
+    6,
+    0,
+    4,
+    5,
+    2,
+    7,
+    3,
+    1
+   ],
+   "new_ids": [
+    7281,
+    21604,
+    464872,
+    435208,
+    532855,
+    462031,
+    337498,
+    338625
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-refrigerator_seq04",
+   "base_pair": "coco2017-s3-test-refrigerator_N8_pair0004",
+   "cls": "refrigerator",
+   "order": [
+    1,
+    7,
+    6,
+    2,
+    0,
+    3,
+    4,
+    5
+   ],
+   "new_ids": [
+    554735,
+    278749,
+    144932,
+    331352,
+    243034,
+    54628,
+    117197,
+    356432
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-teddy_bear_seq00",
+   "base_pair": "coco2017-s3-test-teddy_bear_N8_pair0000",
+   "cls": "teddy bear",
+   "order": [
+    4,
+    5,
+    1,
+    6,
+    2,
+    7,
+    0,
+    3
+   ],
+   "new_ids": [
+    173057,
+    79837,
+    502347,
+    345466,
+    536947,
+    405691,
+    442463,
+    342128
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-teddy_bear_seq01",
+   "base_pair": "coco2017-s3-test-teddy_bear_N8_pair0001",
+   "cls": "teddy bear",
+   "order": [
+    4,
+    2,
+    7,
+    3,
+    5,
+    1,
+    6,
+    0
+   ],
+   "new_ids": [
+    379441,
+    279774,
+    551439,
+    455597,
+    577149,
+    162858,
+    559543,
+    304180
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-teddy_bear_seq02",
+   "base_pair": "coco2017-s3-test-teddy_bear_N8_pair0002",
+   "cls": "teddy bear",
+   "order": [
+    0,
+    4,
+    6,
+    2,
+    3,
+    5,
+    1,
+    7
+   ],
+   "new_ids": [
+    560178,
+    255747,
+    433774,
+    217872,
+    357742,
+    240754,
+    281693,
+    57027
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-teddy_bear_seq03",
+   "base_pair": "coco2017-s3-test-teddy_bear_N8_pair0003",
+   "cls": "teddy bear",
+   "order": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    3,
+    5,
+    6
+   ],
+   "new_ids": [
+    577976,
+    6954,
+    375015,
+    521052,
+    499266,
+    223955,
+    490470,
+    216277
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-teddy_bear_seq04",
+   "base_pair": "coco2017-s3-test-teddy_bear_N8_pair0004",
+   "cls": "teddy bear",
+   "order": [
+    6,
+    5,
+    0,
+    7,
+    4,
+    2,
+    1,
+    3
+   ],
+   "new_ids": [
+    325306,
+    201072,
+    102411,
+    266082,
+    68078,
+    395903,
+    534827,
+    166747
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-toilet_seq00",
+   "base_pair": "coco2017-s3-test-toilet_N8_pair0000",
+   "cls": "toilet",
+   "order": [
+    1,
+    3,
+    4,
+    0,
+    5,
+    6,
+    7,
+    2
+   ],
+   "new_ids": [
+    139,
+    389812,
+    113403,
+    128148,
+    80949,
+    174018,
+    76211,
+    469192
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-toilet_seq01",
+   "base_pair": "coco2017-s3-test-toilet_N8_pair0001",
+   "cls": "toilet",
+   "order": [
+    6,
+    4,
+    5,
+    3,
+    0,
+    7,
+    2,
+    1
+   ],
+   "new_ids": [
+    872,
+    51938,
+    542625,
+    32081,
+    507223,
+    483050,
+    548246,
+    147745
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-toilet_seq02",
+   "base_pair": "coco2017-s3-test-toilet_N8_pair0002",
+   "cls": "toilet",
+   "order": [
+    4,
+    6,
+    0,
+    2,
+    3,
+    1,
+    5,
+    7
+   ],
+   "new_ids": [
+    562448,
+    509719,
+    197528,
+    170474,
+    246454,
+    125778,
+    514586,
+    535253
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-toilet_seq03",
+   "base_pair": "coco2017-s3-test-toilet_N8_pair0003",
+   "cls": "toilet",
+   "order": [
+    4,
+    1,
+    7,
+    0,
+    6,
+    5,
+    3,
+    2
+   ],
+   "new_ids": [
+    545129,
+    566436,
+    129756,
+    146363,
+    147205,
+    488270,
+    231822,
+    152771
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-toilet_seq04",
+   "base_pair": "coco2017-s3-test-toilet_N8_pair0004",
+   "cls": "toilet",
+   "order": [
+    2,
+    0,
+    3,
+    5,
+    1,
+    4,
+    7,
+    6
+   ],
+   "new_ids": [
+    30675,
+    206994,
+    429109,
+    66706,
+    318455,
+    163746,
+    42102,
+    54593
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-train_seq00",
+   "base_pair": "coco2017-s3-test-train_N8_pair0000",
+   "cls": "train",
+   "order": [
+    2,
+    3,
+    6,
+    1,
+    7,
+    4,
+    0,
+    5
+   ],
+   "new_ids": [
+    447611,
+    340175,
+    489924,
+    403584,
+    196141,
+    464089,
+    134689,
+    436617
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-train_seq01",
+   "base_pair": "coco2017-s3-test-train_N8_pair0001",
+   "cls": "train",
+   "order": [
+    6,
+    7,
+    5,
+    4,
+    2,
+    0,
+    3,
+    1
+   ],
+   "new_ids": [
+    33368,
+    201676,
+    365886,
+    405970,
+    384527,
+    360325,
+    227765,
+    110282
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-train_seq02",
+   "base_pair": "coco2017-s3-test-train_N8_pair0002",
+   "cls": "train",
+   "order": [
+    7,
+    5,
+    1,
+    6,
+    4,
+    3,
+    2,
+    0
+   ],
+   "new_ids": [
+    97337,
+    334309,
+    378244,
+    22623,
+    402334,
+    133343,
+    415194,
+    310622
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-train_seq03",
+   "base_pair": "coco2017-s3-test-train_N8_pair0003",
+   "cls": "train",
+   "order": [
+    6,
+    2,
+    3,
+    7,
+    5,
+    1,
+    0,
+    4
+   ],
+   "new_ids": [
+    310980,
+    19109,
+    517832,
+    90003,
+    39484,
+    169996,
+    208363,
+    275198
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-train_seq04",
+   "base_pair": "coco2017-s3-test-train_N8_pair0004",
+   "cls": "train",
+   "order": [
+    6,
+    1,
+    2,
+    7,
+    0,
+    5,
+    4,
+    3
+   ],
+   "new_ids": [
+    270244,
+    253742,
+    410612,
+    363666,
+    103585,
+    426297,
+    372307,
+    79031
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-tv_seq00",
+   "base_pair": "coco2017-s3-test-tv_N8_pair0000",
+   "cls": "tv",
+   "order": [
+    2,
+    6,
+    1,
+    3,
+    7,
+    0,
+    5,
+    4
+   ],
+   "new_ids": [
+    104619,
+    166747,
+    252716,
+    391140,
+    230450,
+    98633,
+    347370,
+    559160
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-tv_seq01",
+   "base_pair": "coco2017-s3-test-tv_N8_pair0001",
+   "cls": "tv",
+   "order": [
+    1,
+    0,
+    4,
+    2,
+    3,
+    6,
+    7,
+    5
+   ],
+   "new_ids": [
+    112378,
+    55072,
+    312489,
+    161820,
+    455219,
+    245173,
+    429109,
+    185409
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-tv_seq02",
+   "base_pair": "coco2017-s3-test-tv_N8_pair0002",
+   "cls": "tv",
+   "order": [
+    2,
+    3,
+    7,
+    5,
+    6,
+    4,
+    1,
+    0
+   ],
+   "new_ids": [
+    528862,
+    367680,
+    570448,
+    224724,
+    418281,
+    431876,
+    154718,
+    423971
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-tv_seq03",
+   "base_pair": "coco2017-s3-test-tv_N8_pair0003",
+   "cls": "tv",
+   "order": [
+    2,
+    5,
+    0,
+    3,
+    4,
+    1,
+    6,
+    7
+   ],
+   "new_ids": [
+    235241,
+    396580,
+    335177,
+    28449,
+    308587,
+    18737,
+    320743,
+    346703
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-tv_seq04",
+   "base_pair": "coco2017-s3-test-tv_N8_pair0004",
+   "cls": "tv",
+   "order": [
+    1,
+    4,
+    5,
+    0,
+    6,
+    7,
+    2,
+    3
+   ],
+   "new_ids": [
+    172856,
+    207306,
+    165336,
+    308531,
+    32610,
+    351823,
+    166642,
+    401250
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-umbrella_seq00",
+   "base_pair": "coco2017-s3-test-umbrella_N8_pair0000",
+   "cls": "umbrella",
+   "order": [
+    2,
+    7,
+    6,
+    1,
+    3,
+    0,
+    5,
+    4
+   ],
+   "new_ids": [
+    365521,
+    311190,
+    85195,
+    294783,
+    311950,
+    544565,
+    541123,
+    245102
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-umbrella_seq01",
+   "base_pair": "coco2017-s3-test-umbrella_N8_pair0001",
+   "cls": "umbrella",
+   "order": [
+    2,
+    6,
+    7,
+    4,
+    1,
+    3,
+    0,
+    5
+   ],
+   "new_ids": [
+    398203,
+    308753,
+    9772,
+    140987,
+    347930,
+    502336,
+    370270,
+    366141
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-umbrella_seq02",
+   "base_pair": "coco2017-s3-test-umbrella_N8_pair0002",
+   "cls": "umbrella",
+   "order": [
+    3,
+    0,
+    1,
+    6,
+    5,
+    2,
+    4,
+    7
+   ],
+   "new_ids": [
+    22479,
+    566282,
+    235778,
+    10583,
+    513580,
+    311180,
+    385205,
+    334521
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-umbrella_seq03",
+   "base_pair": "coco2017-s3-test-umbrella_N8_pair0003",
+   "cls": "umbrella",
+   "order": [
+    6,
+    2,
+    4,
+    5,
+    1,
+    7,
+    3,
+    0
+   ],
+   "new_ids": [
+    89880,
+    401244,
+    305343,
+    398237,
+    463527,
+    210502,
+    474786,
+    490125
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-umbrella_seq04",
+   "base_pair": "coco2017-s3-test-umbrella_N8_pair0004",
+   "cls": "umbrella",
+   "order": [
+    3,
+    5,
+    2,
+    1,
+    0,
+    6,
+    7,
+    4
+   ],
+   "new_ids": [
+    377635,
+    94185,
+    314264,
+    97988,
+    382696,
+    224093,
+    499181,
+    359677
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-zebra_seq00",
+   "base_pair": "coco2017-s3-test-zebra_N8_pair0000",
+   "cls": "zebra",
+   "order": [
+    3,
+    4,
+    0,
+    7,
+    5,
+    2,
+    1,
+    6
+   ],
+   "new_ids": [
+    387148,
+    95069,
+    82180,
+    139077,
+    157390,
+    570782,
+    384527,
+    2006
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-zebra_seq01",
+   "base_pair": "coco2017-s3-test-zebra_N8_pair0001",
+   "cls": "zebra",
+   "order": [
+    3,
+    2,
+    5,
+    0,
+    7,
+    4,
+    6,
+    1
+   ],
+   "new_ids": [
+    452122,
+    415882,
+    205834,
+    430377,
+    98287,
+    407943,
+    35062,
+    534639
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-zebra_seq02",
+   "base_pair": "coco2017-s3-test-zebra_N8_pair0002",
+   "cls": "zebra",
+   "order": [
+    7,
+    1,
+    0,
+    6,
+    3,
+    5,
+    4,
+    2
+   ],
+   "new_ids": [
+    97679,
+    58655,
+    412362,
+    167898,
+    401244,
+    313454,
+    191288,
+    52412
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-zebra_seq03",
+   "base_pair": "coco2017-s3-test-zebra_N8_pair0003",
+   "cls": "zebra",
+   "order": [
+    1,
+    7,
+    3,
+    4,
+    0,
+    2,
+    5,
+    6
+   ],
+   "new_ids": [
+    488075,
+    557172,
+    416170,
+    19109,
+    387098,
+    491213,
+    374545,
+    372819
+   ]
+  },
+  {
+   "seq": "coco2017-s3-comp-zebra_seq04",
+   "base_pair": "coco2017-s3-test-zebra_N8_pair0004",
+   "cls": "zebra",
+   "order": [
+    6,
+    0,
+    7,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "new_ids": [
+    422670,
+    376900,
+    137576,
+    110721,
+    409630,
+    482719,
+    294783,
+    197022
+   ]
+  }
+ ]
+}
