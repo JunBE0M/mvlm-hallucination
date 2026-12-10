@@ -155,3 +155,22 @@
 - 사후 관찰 (예측 없음):
   - M2-Mean 학생의 k_있음은 M1-Mean 학생과 N마다 .02 안에서 같다. k_반례는 N=2에서 .113으로 M1-Mean(.160)보다 작다.
   - 그림 1(a) 문항: M2-Mean −3.98 → −0.39 (+3.58), 0을 넘지 않는다 (계속 No, 경계 근처). M1-Mean은 −2.39 → +0.77로 Yes가 되었다. M2-Min −2.67 → −2.08 (+0.60). 문항은 8절 규칙대로 바꾸지 않는다. M2 짝으로 그리면 이 문항은 "Yes로 뒤집힌다"가 아니라 "평균 학생은 크게 움직이고 min 학생은 거의 움직이지 않는다"로 읽힌다.
+
+## 9. 추가: InternVL3 M2-Mean·M2-Min(b) 학생 (실행 전 기록 2026-12-11 04:04 한국시간)
+- 이유: "평균을 가르친 학생에서는 교체 반응이 남고 min을 가르친 학생에서는 사라진다"(8-1절 결론)가 7B·분할 1 하나에만 걸려 있다. 논문 5절(바닐라의 평균 같은 집계)과 6절(학습 목표가 집계를 옮긴다)을 잇는 근거라서 두 번째 모델로 확인한다. 사용자 요청 (2026-12-11 04:00 "이것도 추가 가능?"). 통제 학생 확장(`b_controls_ext.md`)과 같은 서버에서 그 뒤에 돌린다.
+- 방법: 6절·8절과 같다. 문항 `data/swap/swap_s1.jsonl` (3,269문항, 사진 1,785장). 학생은 InternVL3-8B 분할 1의 기존 가중치 2개다 (로컬 `ckpt/coco2017_s1_B_internvl8b_both`, `..._both_m2mean`을 서버에 올린다. 새 학습 없음).
+  - `python -m src.run_eval --questions data/swap/swap_s1.jsonl --model internvl3-8b --adapter ckpt/coco2017_s1_B_internvl8b_both/epoch1 --out results/swap/raw/swap_s1_B_internvl8b_both.csv`
+  - `python -m src.run_eval --questions data/swap/swap_s1.jsonl --model internvl3-8b --adapter ckpt/coco2017_s1_B_internvl8b_both_m2mean/epoch1 --out results/swap/raw/swap_s1_B_internvl8b_both_m2mean.csv`
+- 분석: `logs/run/all1203/swap_analysis.py`의 RUNS 끝에 두 줄을 더했다 (M2-Mean, b 순서. 끝에 두어 기존 8개 실행의 재추출 난수가 바뀌지 않게 함). Δs는 InternVL3 바닐라의 단일 사진 점수(`coco2017_s1_m1_single_test_internvl8b.csv`)다. 판정 두 줄(P207, P208)도 실행 전에 넣었다. 새 파일 없이 돌리면 기존 출력이 그대로 나오는지 확인한다.
+- 품질 점검: 교체 전 문항(C0)의 점수가 기존 test 결과(`results/coco2017_custom/raw/b/coco2017_s1_B_e1_test_internvl8b_both.csv`, `..._both_m2mean.csv`)와 문항마다 0.05 이내여야 한다. 넘으면 분석하지 않고 원인을 본다 (가중치가 그 결과를 낸 것과 같은지 이 점검으로 확인한다).
+- 이 기록 전에 본 것: 7절·8-1절의 결과 전부. InternVL3 바닐라의 k_있음 .219 / .308 / .086 (N = 2 / 4 / 8), 꺾임 비율 1.06. 7B b의 k_있음 .016 / .019 / .004, 비율 0.06. 7B M2-Mean 학생 .270 / .225 / .101, 비율 0.78. InternVL3 학생의 test 결과 (∀ AUC b .937, M2-Mean .847, γ 0.65 / 1.04). InternVL3 학생의 교체 문항 출력은 본 적이 없다.
+- **P207 (평균 목표, InternVL3)**: InternVL3 M2-Mean 학생은 P138의 기준을 충족한다. 즉 k_있음의 CI 하한 > 0 (N = 2·4·8 모두), 꺾임 비율(N = 2·4·8 평균) > 0.5. 확신 중간 이상.
+- **P208 (min 목표, InternVL3)**: InternVL3 b는 P55에서 7B b에 쓴 기준을 충족한다. 즉 k_있음(8)이 InternVL3 바닐라(.086)의 절반 미만이고, 꺾임 비율(N = 2·4·8 평균) < 0.5. 확신 중간 (InternVL3의 b는 7B의 b보다 min에서 멀다: γ 0.65 대 0.55, val의 ∀ β +0.83 대 +1.61).
+- 결과에 따른 문장
+  - 둘 다 맞음: 8-1절 결론을 "7B와 InternVL3 두 모델에서"로 넓힌다. 범위는 분할 1, 학습 1회다.
+  - P208 틀림: 숫자를 그대로 적고, "min 목표 학생에서 교체 반응이 사라진다"는 7B에만 쓴다. InternVL3는 "줄었다 / 남았다"를 측정값대로 적는다.
+  - P207 틀림: 숫자를 그대로 적고, "평균 목표 학생에서 남는다"는 7B에만 쓴다.
+- 결과를 보고 문항이나 기준을 바꾸지 않는다. 두 실행의 결과는 모두 보고한다.
+
+### 9-1. 결과
+(실행 뒤에 적는다.)
