@@ -1,0 +1,119 @@
+{
+ "session": "swap_m2mean1209",
+ "created_kst": "2026-12-09 01:07:05",
+ "created_utc": "2026-12-08T16:07:05+00:00",
+ "doc": "docs/next_gpu_session.md",
+ "prediction_commit": {
+  "hash": "c3c5068c6d51660beab351e094f8fe8d066608b4",
+  "committed": "2026-12-09T00:46:02+09:00",
+  "subject": "EXP: MuirBench 일반 능력 점검과 교체 실험 M2-Mean 추가의 사전 예측·설계·코드 (실행 전) — P135–P138",
+  "n_files": 9,
+  "has_index": true,
+  "is_ancestor_of_code": true
+ },
+ "code_commit": {
+  "hash": "8755bba38edbb57dbbd213bc3e4fb94b6cc7b281",
+  "branch": "exp/muirbench-check",
+  "committed": "2026-12-09T00:52:00+09:00",
+  "clean": true,
+  "modified": [],
+  "untracked": []
+ },
+ "question_files": [
+  {
+   "path": "data/swap/swap_s1.jsonl",
+   "sha256": "c833530b4c27458c8a270d0090539c44488ab2dfa35a6861004c3d576d2a8a86",
+   "n": 3269
+  }
+ ],
+ "models": [
+  {
+   "name": "qwen2.5-vl-7b",
+   "family": "qwen2_5_vl",
+   "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "snapshots": [
+    "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+   ],
+   "ref_main": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  }
+ ],
+ "adapters": [
+  {
+   "path": "ckpt/coco2017_s1_B_qwen7b_both_m2mean/epoch1",
+   "sha256": "1faf2b62f68a9326f00ffbca33e242a19acd76081e57e09d7bd4baff61edae2f"
+  }
+ ],
+ "libraries": {
+  "python": "3.12.16",
+  "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.2",
+  "transformers": "5.22.2",
+  "peft": "0.22.0",
+  "accelerate": "1.15.0",
+  "numpy": "2.3.0",
+  "pandas": "2.3.3",
+  "scipy": "1.16.2",
+  "pillow": "11.3.0",
+  "tokenizers": "0.23.3"
+ },
+ "pip_freeze": "results/swap/pip_freeze_m2mean.txt",
+ "gpu": {
+  "devices": [
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 615.71.09"
+  ],
+  "cuda": "13.2",
+  "count": 1
+ },
+ "seeds": {
+  "data": [
+   1
+  ],
+  "rules": {
+   "극성 2×2의 새 짝": "random.Random('polarity|<exists_yes qid>')",
+   "반사실 주입에서 뒤집는 줄": "random.Random('cot|<qid>')",
+   "분석 재추출": "numpy default_rng(0)"
+  }
+ },
+ "inference": {
+  "precision": "본체는 설정의 dtype(bfloat16), 마지막 위치의 lm_head 만 float32",
+  "score": "m = logit(Yes) − logit(No), 첫 답 토큰 자리. forward 1회, 생성 없음 (단계별 추론의 생성 조건 제외)",
+  "answer_tokens": {
+   "qwen 계열 (기존 5개 모델)": "공백 없는 변형 'Yes'/'No' (id 9454/2753)",
+   "idefics3": "공백 변형 ' Yes'/' No'",
+   "gemma4": "공백 없는 변형 'Yes'/'No'",
+   "gemma4_t140": "공백 없는 변형 'Yes'/'No'",
+   "단계별 추론의 Final answer 자리": "공백 변형 ' Yes'/' No'"
+  },
+  "image": {
+   "idefics3": {
+    "do_image_splitting": false
+   },
+   "gemma4": {
+    "max_soft_tokens": 280
+   },
+   "gemma4_t140": {
+    "max_soft_tokens": 140
+   }
+  },
+  "configs": {
+   "configs/default.yaml": {
+    "sha256": "f64eb2fdcac5a25be7698d2a3f8ac41046fb950b46d52f647e87e191e2023114",
+    "max_pixels": 200704,
+    "min_pixels": null,
+    "dtype": "bfloat16",
+    "attn_impl": "sdpa"
+   }
+  },
+  "generation": {
+   "decoding": "greedy (do_sample=False)",
+   "final_marker": "Final answer:",
+   "max_new_tokens": {
+    "Z": 128,
+    "S·SR·SL": "8N + 24"
+   }
+  }
+ },
+ "commands": {},
+ "note": ""
+}
