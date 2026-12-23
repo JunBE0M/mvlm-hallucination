@@ -456,7 +456,7 @@ def table5(out):
                                      auc=float(np.mean([PT[(S, fam)][m] for S in have])), lo=np.percentile(bm, 2.5), hi=np.percentile(bm, 97.5),
                                      **{f"s{S}": PT[(S, fam)].get(m, np.nan) for S in SEEDS}))
                 for a_, b_ in (("M1-Min", "M2-Min"), ("CE SFT", "M2-Min"), ("M1-Min", "CE SFT"), ("M2-Min", "M2-Mean"), ("M1-Min", "Vanilla"),
-                               ("CE SFT", "Vanilla")):
+                               ("CE SFT", "Vanilla"), ("M1-Min", "M1-Mean"), ("M1-Mean", "M2-Min"), ("M1-Mean", "M2-Mean"), ("M1-Mean", "Vanilla")):
                     have = [S for S in SEEDS if a_ in PT[(S, fam)] and b_ in PT[(S, fam)]]
                     for grp in [[S] for S in have] + ([have] if len(have) > 1 else []):
                         dd = np.mean([BB[(S, fam)][a_] - BB[(S, fam)][b_] for S in grp], axis=0)
@@ -492,6 +492,31 @@ def table5(out):
         say(f"P244 test Any: 학생 ≥ Vanilla − .01 (분할 2·3): {int((x.d >= -0.01).sum())}/12 -> {'맞음' if (x.d >= -0.01).all() and len(x) == 12 else '틀림'}")
         x = pd.concat([q(st, "All", a_, "M2-Min", ["2", "3"]) for st in ("큰 N", "처음 보는 클래스") for a_ in ("M1-Min", "CE SFT")])
         say(f"P245 큰 N·처음 보는 클래스 All: 학생 − M2-Min 의 CI 하한 > 0 (분할 2·3): {int((x.lo > 0).sum())}/24 -> {'맞음' if (x.lo > 0).sum() >= 22 else '틀림'} (기준 22칸 이상)")
+    # 10절: M1-Mean 을 3개 모델·분할 3개로 넓힌 보충 실행 (P246–P251). 이미 본 7B 분할 1 은 새 칸에서 뺀다
+    say("\n######## M1-Mean (10절): 짝지은 차이, test All AUROC")
+    say(Df[(Df.q == "All") & (Df.set == "test") & ((Df.a == "M1-Mean") | (Df.b == "M1-Mean"))].round(3).to_string(index=False))
+    full2 = ((T.method == "M1-Mean") & (T.set == "test") & (T.q == "All") & (T.seeds == "1·2·3")).sum() == 3
+    if not full2:
+        say("\n(M1-Mean 의 결과가 3개 모델·분할 3개로 다 있지 않아 P246–P251 은 판정하지 않는다)")
+    else:
+        new = lambda x: x[x.seeds.isin(["1", "2", "3"]) & ~((x.model == STU_MODELS["qwen7b"]) & (x.seeds == "1"))]  # noqa: E731
+        q2 = lambda st, fam, a_, b_: Df[(Df.set == st) & (Df.q == fam) & (Df.a == a_) & (Df.b == b_)]  # noqa: E731
+        x = new(q2("test", "All", "M1-Min", "M1-Mean"))
+        say(f"\nP246 test All: M1-Min − M1-Mean 의 CI 하한 > 0 (새 8칸): {int((x.lo > 0).sum())}/{len(x)} -> {'맞음' if (x.lo > 0).all() and len(x) == 8 else '틀림'}")
+        x = new(q2("test", "All", "M1-Mean", "M2-Min"))
+        say(f"P247 test All: M1-Mean − M2-Min 의 CI 상한 < 0 (새 8칸): {int((x.hi < 0).sum())}/{len(x)} -> {'맞음' if (x.hi < 0).all() and len(x) == 8 else '틀림'}")
+        x = new(q2("test", "All", "M1-Mean", "Vanilla"))
+        say(f"P248 test All: M1-Mean − Vanilla 의 CI 하한 > 0 (새 8칸): {int((x.lo > 0).sum())}/{len(x)} -> {'맞음' if (x.lo > 0).all() and len(x) == 8 else '틀림'}")
+        x = q2("test", "All", "M1-Mean", "M2-Mean"); x = x[x.seeds == "1·2·3"]
+        say(f"P249 test All: M1-Mean − M2-Mean ≥ −.01 (분할 3개 평균, 3개 모델): {int((x.d >= -0.01).sum())}/{len(x)} -> {'맞음' if (x.d >= -0.01).all() and len(x) == 3 else '틀림'}"
+            f" (값 {', '.join(f'{v:+.3f}' for v in x.d)})")
+        x = new(q2("test", "Any", "M1-Mean", "Vanilla"))
+        say(f"P250 test Any: M1-Mean ≥ Vanilla − .01 (새 8칸): {int((x.d >= -0.01).sum())}/{len(x)} -> {'맞음' if (x.d >= -0.01).all() and len(x) == 8 else '틀림'}")
+        x = pd.concat([new(q2(st, "All", "M1-Min", "M1-Mean")) for st in ("큰 N", "처음 보는 클래스")])
+        if len(x) < 16:
+            say(f"P251 큰 N·처음 보는 클래스 All: 결과가 {len(x)}/16칸뿐이라 판정하지 않는다")
+        else:
+            say(f"P251 큰 N·처음 보는 클래스 All: M1-Min − M1-Mean 의 CI 하한 > 0 (새 16칸): {int((x.lo > 0).sum())}/16 -> {'맞음' if (x.lo > 0).sum() >= 15 else '틀림'} (기준 15칸 이상)")
     open(f"{out}/table5_report.txt", "w").write("\n".join(L) + "\n")
 
 
