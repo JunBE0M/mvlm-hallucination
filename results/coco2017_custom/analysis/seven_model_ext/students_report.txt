@@ -1,0 +1,82 @@
+######## 학생의 극성 결과 (칸마다 분할 평균 AUROC, γ 는 분할을 합친 최소 쌍, 쌍 재추출 2000회)
+        model seeds     subject   cell    n   auc  auc_N2  auc_N8  gamma  gamma_lo  gamma_hi verdict  yes_ratio
+Qwen2.5-VL-3B 1·2·3       Joint    All 2400 0.674   0.824   0.596  1.268     1.162     1.383   희석 있음      0.568
+Qwen2.5-VL-3B 1·2·3       Joint NotAll 2400 0.610   0.663   0.577  1.027     0.834     1.225   희석 있음      0.020
+Qwen2.5-VL-3B 1·2·3       Joint    Any 2400 0.981   0.990   0.977  0.178     0.138     0.220   희석 없음      0.384
+Qwen2.5-VL-3B 1·2·3       Joint   None 2400 0.931   0.968   0.923  0.216     0.162     0.271   희석 없음      0.625
+Qwen2.5-VL-3B 1·2·3  min-target    All 2400 0.858   0.928   0.760  0.883     0.797     0.969   희석 있음      0.437
+Qwen2.5-VL-3B 1·2·3  min-target NotAll 2400 0.716   0.777   0.672  0.947     0.821     1.065   희석 있음      0.009
+Qwen2.5-VL-3B 1·2·3  min-target    Any 2400 0.984   0.992   0.981  0.300     0.263     0.337   희석 없음      0.418
+Qwen2.5-VL-3B 1·2·3  min-target   None 2400 0.973   0.984   0.972  0.322     0.276     0.367   희석 없음      0.602
+Qwen2.5-VL-3B 1·2·3 mean-target    All 2400 0.756   0.909   0.614  1.463     1.391     1.530   희석 있음      0.519
+Qwen2.5-VL-3B 1·2·3 mean-target NotAll 2400 0.660   0.731   0.619  1.187     1.052     1.320   희석 있음      0.008
+Qwen2.5-VL-3B 1·2·3 mean-target    Any 2400 0.983   0.991   0.981  0.301     0.265     0.337   희석 없음      0.414
+Qwen2.5-VL-3B 1·2·3 mean-target   None 2400 0.974   0.985   0.971  0.369     0.325     0.412   희석 없음      0.565
+Qwen2.5-VL-7B 1·2·3       Joint    All 2400 0.749   0.850   0.667  0.973     0.869     1.074   희석 있음      0.418
+Qwen2.5-VL-7B 1·2·3       Joint NotAll 2400 0.713   0.827   0.653  1.202     1.043     1.373   희석 있음      0.200
+Qwen2.5-VL-7B 1·2·3       Joint    Any 2400 0.984   0.996   0.979  0.279     0.234     0.326   희석 없음      0.390
+Qwen2.5-VL-7B 1·2·3       Joint   None 2400 0.981   0.995   0.970  0.392     0.352     0.439   희석 없음      0.593
+Qwen2.5-VL-7B 1·2·3  min-target    All 2400 0.916   0.962   0.909  0.532     0.457     0.605      중간      0.338
+Qwen2.5-VL-7B 1·2·3  min-target NotAll 2400 0.876   0.911   0.867  0.345     0.242     0.440   희석 없음      0.334
+Qwen2.5-VL-7B 1·2·3  min-target    Any 2400 0.987   0.996   0.982  0.302     0.259     0.344   희석 없음      0.416
+Qwen2.5-VL-7B 1·2·3  min-target   None 2400 0.984   0.996   0.973  0.367     0.332     0.402   희석 없음      0.534
+Qwen2.5-VL-7B 1·2·3 mean-target    All 2400 0.787   0.924   0.690  0.918     0.846     0.988   희석 있음      0.359
+Qwen2.5-VL-7B 1·2·3 mean-target NotAll 2400 0.762   0.859   0.718  0.848     0.718     0.981   희석 있음      0.173
+Qwen2.5-VL-7B 1·2·3 mean-target    Any 2400 0.987   0.995   0.983  0.310     0.268     0.352   희석 없음      0.417
+Qwen2.5-VL-7B 1·2·3 mean-target   None 2400 0.984   0.996   0.972  0.418     0.383     0.455   희석 없음      0.563
+ InternVL3-8B 1·2·3       Joint    All 2400 0.796   0.937   0.709  1.256     1.176     1.339   희석 있음      0.633
+ InternVL3-8B 1·2·3       Joint NotAll 2400 0.672   0.835   0.613  1.058     0.939     1.181   희석 있음      0.013
+ InternVL3-8B 1·2·3       Joint    Any 2400 0.985   0.996   0.982  0.272     0.233     0.313   희석 없음      0.439
+ InternVL3-8B 1·2·3       Joint   None 2400 0.978   0.991   0.974  0.384     0.348     0.421   희석 없음      0.498
+ InternVL3-8B 1·2·3  min-target    All 2400 0.930   0.963   0.885  0.601     0.539     0.668      중간      0.527
+ InternVL3-8B 1·2·3  min-target NotAll 2400 0.823   0.880   0.772  0.739     0.644     0.830   희석 있음      0.023
+ InternVL3-8B 1·2·3  min-target    Any 2400 0.985   0.996   0.984  0.338     0.300     0.376   희석 없음      0.451
+ InternVL3-8B 1·2·3  min-target   None 2400 0.976   0.991   0.969  0.348     0.315     0.382   희석 없음      0.520
+ InternVL3-8B 1·2·3 mean-target    All 2400 0.833   0.951   0.746  0.998     0.936     1.059   희석 있음      0.578
+ InternVL3-8B 1·2·3 mean-target NotAll 2400 0.726   0.833   0.660  0.927     0.828     1.021   희석 있음      0.011
+ InternVL3-8B 1·2·3 mean-target    Any 2400 0.985   0.996   0.984  0.348     0.310     0.389   희석 없음      0.450
+ InternVL3-8B 1·2·3 mean-target   None 2400 0.977   0.992   0.973  0.377     0.343     0.411   희석 없음      0.529
+
+######## 짝지은 차이 (a − b): AUROC 는 분할마다 차이를 내고 평균, γ 는 같은 쌍
+        model seeds   cell           a           b  d_auc  d_auc_lo  d_auc_hi  d_gamma  d_gamma_lo  d_gamma_hi
+Qwen2.5-VL-3B 1·2·3    All  min-target       Joint  0.184     0.172     0.195   -0.385      -0.491      -0.281
+Qwen2.5-VL-3B 1·2·3    All mean-target       Joint  0.082     0.073     0.090    0.195       0.114       0.273
+Qwen2.5-VL-3B 1·2·3    All  min-target mean-target  0.102     0.091     0.111   -0.580      -0.640      -0.516
+Qwen2.5-VL-3B 1·2·3 NotAll  min-target       Joint  0.105     0.093     0.118   -0.080      -0.233       0.068
+Qwen2.5-VL-3B 1·2·3 NotAll mean-target       Joint  0.050     0.040     0.062    0.161       0.005       0.302
+Qwen2.5-VL-3B 1·2·3 NotAll  min-target mean-target  0.055     0.047     0.064   -0.240      -0.314      -0.169
+Qwen2.5-VL-3B 1·2·3    Any  min-target       Joint  0.003     0.001     0.006    0.122       0.103       0.142
+Qwen2.5-VL-3B 1·2·3    Any mean-target       Joint  0.003     0.000     0.005    0.123       0.105       0.141
+Qwen2.5-VL-3B 1·2·3    Any  min-target mean-target  0.001    -0.000     0.001   -0.000      -0.005       0.004
+Qwen2.5-VL-3B 1·2·3   None  min-target       Joint  0.042     0.036     0.048    0.106       0.079       0.133
+Qwen2.5-VL-3B 1·2·3   None mean-target       Joint  0.043     0.037     0.050    0.154       0.127       0.178
+Qwen2.5-VL-3B 1·2·3   None  min-target mean-target -0.002    -0.003     0.000   -0.048      -0.060      -0.035
+Qwen2.5-VL-7B 1·2·3    All  min-target       Joint  0.166     0.154     0.179   -0.441      -0.520      -0.363
+Qwen2.5-VL-7B 1·2·3    All mean-target       Joint  0.038     0.031     0.046   -0.055      -0.106      -0.001
+Qwen2.5-VL-7B 1·2·3    All  min-target mean-target  0.128     0.118     0.138   -0.386      -0.431      -0.343
+Qwen2.5-VL-7B 1·2·3 NotAll  min-target       Joint  0.162     0.151     0.174   -0.857      -0.973      -0.750
+Qwen2.5-VL-7B 1·2·3 NotAll mean-target       Joint  0.049     0.042     0.056   -0.354      -0.429      -0.287
+Qwen2.5-VL-7B 1·2·3 NotAll  min-target mean-target  0.114     0.104     0.124   -0.502      -0.574      -0.438
+Qwen2.5-VL-7B 1·2·3    Any  min-target       Joint  0.003     0.001     0.004    0.023       0.009       0.036
+Qwen2.5-VL-7B 1·2·3    Any mean-target       Joint  0.003     0.001     0.004    0.031       0.018       0.044
+Qwen2.5-VL-7B 1·2·3    Any  min-target mean-target -0.000    -0.001     0.000   -0.008      -0.013      -0.004
+Qwen2.5-VL-7B 1·2·3   None  min-target       Joint  0.003     0.002     0.006   -0.025      -0.048      -0.002
+Qwen2.5-VL-7B 1·2·3   None mean-target       Joint  0.003     0.002     0.005    0.026       0.008       0.044
+Qwen2.5-VL-7B 1·2·3   None  min-target mean-target  0.000    -0.000     0.001   -0.051      -0.060      -0.041
+ InternVL3-8B 1·2·3    All  min-target       Joint  0.134     0.122     0.145   -0.655      -0.719      -0.591
+ InternVL3-8B 1·2·3    All mean-target       Joint  0.037     0.031     0.044   -0.258      -0.300      -0.219
+ InternVL3-8B 1·2·3    All  min-target mean-target  0.096     0.087     0.104   -0.397      -0.434      -0.358
+ InternVL3-8B 1·2·3 NotAll  min-target       Joint  0.152     0.140     0.163   -0.319      -0.413      -0.232
+ InternVL3-8B 1·2·3 NotAll mean-target       Joint  0.055     0.048     0.062   -0.131      -0.196      -0.071
+ InternVL3-8B 1·2·3 NotAll  min-target mean-target  0.097     0.089     0.105   -0.187      -0.240      -0.132
+ InternVL3-8B 1·2·3    Any  min-target       Joint  0.001    -0.000     0.002    0.067       0.055       0.078
+ InternVL3-8B 1·2·3    Any mean-target       Joint  0.000    -0.001     0.001    0.077       0.067       0.086
+ InternVL3-8B 1·2·3    Any  min-target mean-target  0.000    -0.000     0.001   -0.010      -0.015      -0.005
+ InternVL3-8B 1·2·3   None  min-target       Joint -0.002    -0.005    -0.000   -0.036      -0.054      -0.017
+ InternVL3-8B 1·2·3   None mean-target       Joint -0.001    -0.002     0.001   -0.007      -0.019       0.007
+ InternVL3-8B 1·2·3   None  min-target mean-target -0.002    -0.003    -0.000   -0.029      -0.042      -0.017
+
+P230 min-target − Joint 의 NotAll AUROC CI 하한 > 0: 3/3 -> 맞음
+P231 min-target − mean-target 의 NotAll AUROC CI 하한 > 0: 3/3 -> 맞음
+P232 min-target − Joint 의 NotAll γ CI 상한 < 0: 2/3 -> 틀림
+P233 Any·None 에서 AUROC(학생) ≥ AUROC(Joint) − .01: 12/12 -> 맞음

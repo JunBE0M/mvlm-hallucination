@@ -1,0 +1,379 @@
+{
+ "session": "seven_ext",
+ "created_kst": "2026-12-23 18:00:18",
+ "created_utc": "2026-12-23T09:00:18+00:00",
+ "doc": "docs/next_gpu_session.md",
+ "prediction_commit": {
+  "hash": "0969d96dde9fc5b585170d594c4497df4669365b",
+  "committed": "2026-12-23T17:22:21+09:00",
+  "subject": "EXP: 부록 항목을 7개 모델로 넓히는 실험의 사전 예측·설계와 분석 코드 (실행 전) — P230–P245",
+  "n_files": 10,
+  "has_index": true,
+  "is_ancestor_of_code": true
+ },
+ "code_commit": {
+  "hash": "b4c626a6a580b2f94ad8fcb2508d91400dd0f0c9",
+  "branch": "exp/muirbench-check",
+  "committed": "2026-12-23T17:22:34+09:00",
+  "clean": true,
+  "modified": [],
+  "untracked": []
+ },
+ "question_files": [
+  {
+   "path": "data/polarity/polarity_s1_main.jsonl",
+   "sha256": "92236c61eeefad1ca40b905751e50971a6209ef55f5488b90b1ad44f48773559",
+   "n": 3600
+  },
+  {
+   "path": "data/polarity/polarity_s2_main.jsonl",
+   "sha256": "4159e7fff77da96c4921e1bdb202a9d65b7ee0142da7ea70de729193864133dd",
+   "n": 3600
+  },
+  {
+   "path": "data/polarity/polarity_s3_main.jsonl",
+   "sha256": "f93764d88c2534f0c1c29fd81699a7539b4c3ad79e319a16fe7e3f86d7922cf2",
+   "n": 3600
+  },
+  {
+   "path": "data/polarity/polarity_s1_aux.jsonl",
+   "sha256": "e9541955db581371258cfca3cabb55097fdfacc73ad70de852366a1a43f8a32c",
+   "n": 2400
+  },
+  {
+   "path": "data/splits/coco2017_seed1/test_extN.jsonl",
+   "sha256": "90efcd8c0a87a8ace6a104e6054aecb067a6581a516d05643c92de0e657613b9",
+   "n": 1200
+  },
+  {
+   "path": "data/splits/coco2017_seed2/test_extN.jsonl",
+   "sha256": "437901922f8b384bd7e85e4312aa1a9589d173bfa80b12989349e4cfc9d33ff7",
+   "n": 1200
+  },
+  {
+   "path": "data/splits/coco2017_seed3/test_extN.jsonl",
+   "sha256": "2ab7f94ee92c5856290a222bdafe410b8a5e7c7c6ca0d2ad1e57b9887fd1068a",
+   "n": 1200
+  },
+  {
+   "path": "data/splits/coco2017_seed2/train.jsonl",
+   "sha256": "a400ec0f0cfad67b6468afc91ec817dcf6e3cd89ec538ff869248a397a3f7c65",
+   "n": 3200
+  },
+  {
+   "path": "data/splits/coco2017_seed2/test.jsonl",
+   "sha256": "b439e2b9def1afe402577f83de1663e47790f5189350df3d6ec76ddcd42f778a",
+   "n": 1600
+  },
+  {
+   "path": "data/splits/coco2017_seed2/test_unseen.jsonl",
+   "sha256": "0ab8704d2e68e38d88f9ffb28a44db837b7044919f553a2f3e3a25b404e40acb",
+   "n": 800
+  },
+  {
+   "path": "data/splits/coco2017_seed3/train.jsonl",
+   "sha256": "d00e4250a349e012aa2f8e1d21f9385264f7256a80e5f9ad342460142d1a7f2a",
+   "n": 3200
+  },
+  {
+   "path": "data/splits/coco2017_seed3/test.jsonl",
+   "sha256": "d96f159f3f358a29d877a1ad84f06cee4bca4b1daaff29247a84af7a033cf494",
+   "n": 1600
+  },
+  {
+   "path": "data/splits/coco2017_seed3/test_unseen.jsonl",
+   "sha256": "5eaaf0c9430a3304eaf387163025b8385ff593f97aee73649a000b56fda6dc83",
+   "n": 800
+  }
+ ],
+ "models": [
+  {
+   "name": "qwen2.5-vl-3b",
+   "family": "qwen2_5_vl",
+   "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+   "snapshots": [
+    "66285546d2b821cf421d4f5eb2576359d3770cd3"
+   ],
+   "ref_main": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+  },
+  {
+   "name": "qwen2.5-vl-7b",
+   "family": "qwen2_5_vl",
+   "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "snapshots": [
+    "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+   ],
+   "ref_main": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  {
+   "name": "qwen3-vl-8b",
+   "family": "qwen3_vl",
+   "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
+   "snapshots": [
+    "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+   ],
+   "ref_main": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+  },
+  {
+   "name": "internvl3-8b",
+   "family": "internvl3",
+   "hf_id": "OpenGVLab/InternVL3-8B-hf",
+   "snapshots": [
+    "259a3b64a14623c0ec91a045cb43f7c5af5fa6af"
+   ],
+   "ref_main": "259a3b64a14623c0ec91a045cb43f7c5af5fa6af"
+  },
+  {
+   "name": "llava-onevision-7b",
+   "family": "llava_onevision",
+   "hf_id": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+   "snapshots": [
+    "0d50680527681998e456c7b78950205bedd8a068"
+   ],
+   "ref_main": "0d50680527681998e456c7b78950205bedd8a068"
+  },
+  {
+   "name": "idefics3-8b",
+   "family": "idefics3",
+   "hf_id": "HuggingFaceM4/Idefics3-8B-Llama3",
+   "snapshots": [
+    "fddb4ff79181e55a994674777e06cd5456ce3dc3"
+   ],
+   "ref_main": "fddb4ff79181e55a994674777e06cd5456ce3dc3"
+  },
+  {
+   "name": "gemma4-12b",
+   "family": "gemma4",
+   "hf_id": "google/gemma-4-12B-it",
+   "snapshots": [
+    "43c9d014b231474fa7212dbb48a762566c2b255d"
+   ],
+   "ref_main": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  }
+ ],
+ "adapters": [
+  {
+   "path": "ckpt/coco2017_s1_B_internvl8b_both/epoch1",
+   "sha256": "e02d1f13b914fd9fed63521a318b82b33631c0fad283a63ff994595d6837f528"
+  },
+  {
+   "path": "ckpt/coco2017_s1_B_internvl8b_both_m2mean/epoch1",
+   "sha256": "28dfe9c013d73990c08647e49c730b9872226412adce1328fdc9d2043c365e19"
+  },
+  {
+   "path": "ckpt/coco2017_s1_B_qwen3b_both/epoch1",
+   "sha256": "cf4daa654088ec8e261e682a65ae9aaa6b5ec3624e929e24a08e295c42d704f7"
+  },
+  {
+   "path": "ckpt/coco2017_s1_B_qwen3b_both_m2mean/epoch1",
+   "sha256": "8ee24db23d8d44bcfcfde35c4eb13df971c99d64313b126163b16418ef89b881"
+  },
+  {
+   "path": "ckpt/coco2017_s2_B_internvl8b_both/epoch1",
+   "sha256": "a5c3d19addb5ac90cdc2c25da6a6661bda4b2bbd240ef6896c9406f6cdc06610"
+  },
+  {
+   "path": "ckpt/coco2017_s2_B_internvl8b_both_m2mean/epoch1",
+   "sha256": "406d10c920b6ccce53db9296c81691524fd31d4268203e9edd268590db4d8cd3"
+  },
+  {
+   "path": "ckpt/coco2017_s2_B_qwen3b_both/epoch1",
+   "sha256": "12672d25042288889a037f487489db09fd3db5fbaa8871e35a5171c7c776ea08"
+  },
+  {
+   "path": "ckpt/coco2017_s2_B_qwen3b_both_m2mean/epoch1",
+   "sha256": "8f5a6545b14abb8fd6a613e0a4bf76f823ea5efbfa993e258bce4606c4d5c0f8"
+  },
+  {
+   "path": "ckpt/coco2017_s2_B_qwen7b_both/epoch1",
+   "sha256": "3ca8f07481f0f37a212581dfcb9a61365ea8f3e32d061cc502d175bdcf2be834"
+  },
+  {
+   "path": "ckpt/coco2017_s2_B_qwen7b_both_m2mean/epoch1",
+   "sha256": "f609c2f87f39047284fd41c2406f5080d4068c84490268095449bf64052b6c43"
+  },
+  {
+   "path": "ckpt/coco2017_s3_B_internvl8b_both/epoch1",
+   "sha256": "9be23f5d4067d53e723ca315e1e018d61eaac0ab67caf23f10055c125ed651fb"
+  },
+  {
+   "path": "ckpt/coco2017_s3_B_internvl8b_both_m2mean/epoch1",
+   "sha256": "0c70f104edb3970de12c50214616703dcd32076aff82540c194983f9940c5a67"
+  },
+  {
+   "path": "ckpt/coco2017_s3_B_qwen3b_both/epoch1",
+   "sha256": "86e50130a5a5692ff295b31c97e43fa3d7f0f5c9c18a4df918a4367f95c34647"
+  },
+  {
+   "path": "ckpt/coco2017_s3_B_qwen3b_both_m2mean/epoch1",
+   "sha256": "39ca71345f5e654f9a43d225333a81d692e1ba3d25edaf523ea0106fe9b061cf"
+  },
+  {
+   "path": "ckpt/coco2017_s3_B_qwen7b_both/epoch1",
+   "sha256": "c1ba643fe14902defb57955c98824009fce4f69bb46be4cf847036971c4fbc08"
+  },
+  {
+   "path": "ckpt/coco2017_s3_B_qwen7b_both_m2mean/epoch1",
+   "sha256": "3eb67fcea8a961f8a05412427fcd8ed4d0d6d042afbee729d45f95bab0d77d6e"
+  }
+ ],
+ "libraries": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu132",
+  "torchvision": "0.29.1+cu132",
+  "transformers": "5.22.2",
+  "peft": "0.22.0",
+  "accelerate": "1.15.0",
+  "numpy": "2.3.0",
+  "pandas": "2.3.3",
+  "scipy": "1.16.2",
+  "pillow": "11.3.0",
+  "tokenizers": "0.23.3"
+ },
+ "pip_freeze": "results/polarity/pip_freeze_seven_ext.txt",
+ "gpu": {
+  "devices": [
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02",
+   "NVIDIA GeForce RTX 4090, 49140 MiB, 595.104.02"
+  ],
+  "cuda": "13.2",
+  "count": 4
+ },
+ "seeds": {
+  "data": [
+   1,
+   2,
+   3
+  ],
+  "rules": {
+   "극성 2×2의 새 짝": "random.Random('polarity|<exists_yes qid>')",
+   "반사실 주입에서 뒤집는 줄": "random.Random('cot|<qid>')",
+   "분석 재추출": "numpy default_rng(0)"
+  }
+ },
+ "inference": {
+  "precision": "본체는 설정의 dtype(bfloat16), 마지막 위치의 lm_head 만 float32",
+  "score": "m = logit(Yes) − logit(No), 첫 답 토큰 자리. forward 1회, 생성 없음 (단계별 추론의 생성 조건 제외)",
+  "answer_tokens": {
+   "qwen 계열 (기존 5개 모델)": "공백 없는 변형 'Yes'/'No' (id 9454/2753)",
+   "idefics3": "공백 변형 ' Yes'/' No'",
+   "gemma4": "공백 없는 변형 'Yes'/'No'",
+   "gemma4_t140": "공백 없는 변형 'Yes'/'No'",
+   "단계별 추론의 Final answer 자리": "공백 변형 ' Yes'/' No'"
+  },
+  "image": {
+   "idefics3": {
+    "do_image_splitting": false
+   },
+   "gemma4": {
+    "max_soft_tokens": 280
+   },
+   "gemma4_t140": {
+    "max_soft_tokens": 140
+   }
+  },
+  "configs": {
+   "configs/default.yaml": {
+    "sha256": "f64eb2fdcac5a25be7698d2a3f8ac41046fb950b46d52f647e87e191e2023114",
+    "max_pixels": 200704,
+    "min_pixels": null,
+    "dtype": "bfloat16",
+    "attn_impl": "sdpa"
+   }
+  },
+  "generation": {
+   "decoding": "greedy (do_sample=False)",
+   "final_marker": "Final answer:",
+   "max_new_tokens": {
+    "Z": 128,
+    "S·SR·SL": "8N + 24"
+   }
+  }
+ },
+ "commands": {
+  "/workspace/seven_ext/jobs_g0.txt": [
+   "DSEEDS=2 SPLITS=train bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_m1",
+   "DSEEDS=2  bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_ctrl_m1min",
+   "DSEEDS=2 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_both_m1min",
+   "DSEEDS=2  bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_train_ce",
+   "DSEEDS=2 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_ce",
+   "DSEEDS=2  bash logs/queue_gen.sh internvl3-8b internvl8b coco_train_ce",
+   "DSEEDS=2 SPLITS=test bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_ce",
+   "DSEEDS=2 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_both_m1min",
+   "DSEEDS=2 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_ce",
+   "DSEEDS=2 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_ce",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/polarity/polarity_s1_aux.jsonl --out results/polarity/raw/pol_s1_aux_e1_gemma4.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/splits/coco2017_seed1/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s1_e1_test_extN_gemma4.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/splits/coco2017_seed2/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s2_e1_test_extN_gemma4.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model gemma4-12b --questions data/splits/coco2017_seed3/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s3_e1_test_extN_gemma4.csv"
+  ],
+  "/workspace/seven_ext/jobs_g1.txt": [
+   "DSEEDS=3 SPLITS=train bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_m1",
+   "DSEEDS=3  bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_ctrl_m1min",
+   "DSEEDS=3 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_both_m1min",
+   "DSEEDS=3  bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_train_ce",
+   "DSEEDS=3 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_ce",
+   "DSEEDS=3  bash logs/queue_gen.sh internvl3-8b internvl8b coco_train_ce",
+   "DSEEDS=3 SPLITS=test bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_ce",
+   "DSEEDS=3 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_both_m1min",
+   "DSEEDS=3 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-7b qwen7b coco_eval_ce",
+   "DSEEDS=3 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_ce",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model idefics3-8b --questions data/polarity/polarity_s1_aux.jsonl --out results/polarity/raw/pol_s1_aux_e1_idefics3.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model idefics3-8b --questions data/splits/coco2017_seed1/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s1_e1_test_extN_idefics3.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model idefics3-8b --questions data/splits/coco2017_seed2/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s2_e1_test_extN_idefics3.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model idefics3-8b --questions data/splits/coco2017_seed3/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s3_e1_test_extN_idefics3.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model qwen3-vl-8b --questions data/splits/coco2017_seed1/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s1_e1_test_extN_qwen3vl8b.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model qwen3-vl-8b --questions data/splits/coco2017_seed2/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s2_e1_test_extN_qwen3vl8b.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model qwen3-vl-8b --questions data/splits/coco2017_seed3/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s3_e1_test_extN_qwen3vl8b.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model llava-onevision-7b --questions data/splits/coco2017_seed1/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s1_e1_test_extN_llavaov7b.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model llava-onevision-7b --questions data/splits/coco2017_seed2/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s2_e1_test_extN_llavaov7b.csv",
+   "env COMPUTE_LOG=results/coco2017_custom/compute/runs.csv python -m src.track src.run_eval --model llava-onevision-7b --questions data/splits/coco2017_seed3/test_extN.jsonl --out results/coco2017_custom/raw/vanilla/coco2017_s3_e1_test_extN_llavaov7b.csv"
+  ],
+  "/workspace/seven_ext/jobs_g2.txt": [
+   "DSEEDS=2 SPLITS=train bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_m1",
+   "DSEEDS=2  bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_ctrl_m1min",
+   "DSEEDS=2 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_both_m1min",
+   "DSEEDS=2  bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_train_ce",
+   "DSEEDS=2 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_ce",
+   "DSEEDS=2 SPLITS=train bash logs/queue_gen.sh internvl3-8b internvl8b coco_m1",
+   "DSEEDS=2  bash logs/queue_gen.sh internvl3-8b internvl8b coco_ctrl_m1min",
+   "DSEEDS=2 SPLITS=test bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_both_m1min",
+   "DSEEDS=2 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_both_m1min",
+   "DSEEDS=2 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_ce",
+   "DSEEDS=2 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_both_m1min",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s2_B_qwen7b_both/epoch1 --questions data/polarity/polarity_s2_main.jsonl --out results/polarity/raw/pol_s2_main_B_qwen7b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s2_B_qwen7b_both_m2mean/epoch1 --questions data/polarity/polarity_s2_main.jsonl --out results/polarity/raw/pol_s2_main_B_qwen7b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s3_B_qwen7b_both/epoch1 --questions data/polarity/polarity_s3_main.jsonl --out results/polarity/raw/pol_s3_main_B_qwen7b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-7b --adapter ckpt/coco2017_s3_B_qwen7b_both_m2mean/epoch1 --questions data/polarity/polarity_s3_main.jsonl --out results/polarity/raw/pol_s3_main_B_qwen7b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --adapter ckpt/coco2017_s1_B_internvl8b_both/epoch1 --questions data/polarity/polarity_s1_main.jsonl --out results/polarity/raw/pol_s1_main_B_internvl8b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --adapter ckpt/coco2017_s2_B_internvl8b_both/epoch1 --questions data/polarity/polarity_s2_main.jsonl --out results/polarity/raw/pol_s2_main_B_internvl8b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --adapter ckpt/coco2017_s3_B_internvl8b_both/epoch1 --questions data/polarity/polarity_s3_main.jsonl --out results/polarity/raw/pol_s3_main_B_internvl8b_both.csv"
+  ],
+  "/workspace/seven_ext/jobs_g3.txt": [
+   "DSEEDS=3 SPLITS=train bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_m1",
+   "DSEEDS=3  bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_ctrl_m1min",
+   "DSEEDS=3 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_both_m1min",
+   "DSEEDS=3  bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_train_ce",
+   "DSEEDS=3 SPLITS=test bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_ce",
+   "DSEEDS=3 SPLITS=train bash logs/queue_gen.sh internvl3-8b internvl8b coco_m1",
+   "DSEEDS=3  bash logs/queue_gen.sh internvl3-8b internvl8b coco_ctrl_m1min",
+   "DSEEDS=3 SPLITS=test bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_both_m1min",
+   "DSEEDS=3 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_both_m1min",
+   "DSEEDS=3 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh qwen2.5-vl-3b qwen3b coco_eval_ce",
+   "DSEEDS=3 SPLITS='test_extN test_unseen' bash logs/queue_gen.sh internvl3-8b internvl8b coco_eval_both_m1min",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-3b --adapter ckpt/coco2017_s1_B_qwen3b_both/epoch1 --questions data/polarity/polarity_s1_main.jsonl --out results/polarity/raw/pol_s1_main_B_qwen3b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-3b --adapter ckpt/coco2017_s1_B_qwen3b_both_m2mean/epoch1 --questions data/polarity/polarity_s1_main.jsonl --out results/polarity/raw/pol_s1_main_B_qwen3b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-3b --adapter ckpt/coco2017_s2_B_qwen3b_both/epoch1 --questions data/polarity/polarity_s2_main.jsonl --out results/polarity/raw/pol_s2_main_B_qwen3b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-3b --adapter ckpt/coco2017_s2_B_qwen3b_both_m2mean/epoch1 --questions data/polarity/polarity_s2_main.jsonl --out results/polarity/raw/pol_s2_main_B_qwen3b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-3b --adapter ckpt/coco2017_s3_B_qwen3b_both/epoch1 --questions data/polarity/polarity_s3_main.jsonl --out results/polarity/raw/pol_s3_main_B_qwen3b_both.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model qwen2.5-vl-3b --adapter ckpt/coco2017_s3_B_qwen3b_both_m2mean/epoch1 --questions data/polarity/polarity_s3_main.jsonl --out results/polarity/raw/pol_s3_main_B_qwen3b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --adapter ckpt/coco2017_s1_B_internvl8b_both_m2mean/epoch1 --questions data/polarity/polarity_s1_main.jsonl --out results/polarity/raw/pol_s1_main_B_internvl8b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --adapter ckpt/coco2017_s2_B_internvl8b_both_m2mean/epoch1 --questions data/polarity/polarity_s2_main.jsonl --out results/polarity/raw/pol_s2_main_B_internvl8b_both_m2mean.csv",
+   "env COMPUTE_LOG=results/polarity/compute/runs.csv python -m src.track src.run_eval --model internvl3-8b --adapter ckpt/coco2017_s3_B_internvl8b_both_m2mean/epoch1 --questions data/polarity/polarity_s3_main.jsonl --out results/polarity/raw/pol_s3_main_B_internvl8b_both_m2mean.csv"
+  ]
+ },
+ "note": "7개 모델 확장: 표 5 의 분할 2·3 학습 12회와 평가, 학생의 극성 평가 16회, 보조 문형 2회, 큰 N 12회 (docs/seven_model_ext.md). GPU 4장. 품질 점검 통과 대상만 실행 (20/20)."
+}
