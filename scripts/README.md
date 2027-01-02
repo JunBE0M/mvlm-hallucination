@@ -78,6 +78,7 @@
 | `c_dependence_check.py` | (실험 C, 사후) L2 매칭 재현, N별 SMD, 매칭 표본 안의 사진 재사용 (`claims_evidence_map.md` S2) | `strength_match.py`의 공변량·매칭 함수 (공동 판단 점수는 읽지 않음) | `python scripts/c_dependence_check.py` | `results/evidence_cd/c_dependence/` |
 | `ext_cot_oi_vhs.py` | (2027-01-02, 실행 전) 자유 형식 CoT 3개 모델, Open Images·Visual Haystacks 학생 2개 모델의 분석과 P269–P282 판정. `gate`는 7B의 기존 값 재현 관문 (`ext_cot_oi_vhs.md`, 결과표 48절) | `results/cot_long/raw`, `results/openimages/raw`, `results/vhs/raw`, `raw/vanilla`·`raw/m1` | `python scripts/ext_cot_oi_vhs.py {gate\|cot\|oi\|vhs}` | `results/ext0102/analysis/{cot,oi,vhs}.txt` |
 | `cot_error_breakdown.py` | (사후) 자유 형식 CoT 네 모델의 N별 거짓 Yes·거짓 No, 거짓 No의 사진 줄 "없다" 진술, 줄 판정과 단일 사진 판정의 비교, 사진별 분해 기준선의 임계값 0 오류 (`ext_cot_oi_vhs.md` 8-6절, 결과표 48-3·48-4) | `results/cot_long/raw/cotlong_s1_test_Z_*.csv`, `raw/vanilla`, `raw/m1` 분할 1 | `python scripts/cot_error_breakdown.py` | `results/ext0102/analysis/cot_errors/` |
+| `agg_intercepts.py` | (사후) 집계 규칙 회귀의 절편 α (분할 × N, 평균·min 집계, N별 기울기와 공통 기울기)와 직접 답의 임계값 0 거짓 Yes·거짓 No, 7개 모델 × N (`agg_robustness.md` 10절, 결과표 49절) | `raw/m1`, `raw/vanilla` 분할 3개 test | `python scripts/agg_intercepts.py` | `results/coco2017_custom/analysis/agg_robustness/intercept_*` |
 | `mih_k_check.py` | (사후) MIHBench Existence의 반례 수 k별 Yes 비율·평균 점수 (`prior_work_detail.md` 3-3) | `data/mih/existence.jsonl`, `results/mihbench/raw/mih_e1_*.csv` | `python scripts/mih_k_check.py` | `results/mihbench/analysis/k_check/` |
 
 - 23–27절의 스크립트는 2026-12-04 세션의 것이다. 실행 전에 모의 결과로 판정 로직을 확인했고, 실행 기록은 `python -m src.run_manifest`가 `results/session1204/run.json`으로 남겼다 (`docs/next_gpu_session.md` 9절). `cot_analysis.py`는 결과를 본 뒤 재추출 계산만 배열 방식으로 고쳤다 (통계의 정의는 같음).
@@ -149,4 +150,5 @@ env COMPUTE_LOG=results/swap/compute/runs.csv python -m src.track src.run_eval -
 | `d_shortcut_check.py` | 실험 D 출력의 k별 Yes 비율 (`results/evidence_cd/d_main/report.txt`) | 관측 Yes 비율 같음 |
 | `ext_cot_oi_vhs.py` (`gate`) | 결과표 29·29-1·28·14절의 7B 값 | 모두 같음 |
 | `cot_error_breakdown.py` | 임시 폴더에서 처음 돌린 출력, 결과표 29절의 7B 값 | 같음 |
+| `agg_intercepts.py` | 결과표 35절 (2)의 표본 안 R², `followup_beta.csv`의 β_N | 같음 |
 - 모두 원자료를 읽기만 하고 GPU를 쓰지 않는다. 새 출력은 위 표의 새 폴더에만 쓴다.
