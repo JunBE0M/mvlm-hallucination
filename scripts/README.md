@@ -76,6 +76,8 @@
 | `gamma_fit_check.py` | (사후, 기준은 계산 전 고정) γ 적합도·통계 안정성 F1–F9, 예측구간 F3b, 대안 함수(멱함수·지수함수·GAVR 누출·평균 + 상수), 극성 칸별 ϱ (`gamma_fit_check.md`) | `raw/vanilla` test·test_extN (7개 모델 × seed 1–3), `raw/b` 학생, `results/polarity/raw` | `python scripts/gamma_fit_check.py` | `results/coco2017_custom/analysis/gamma_check/` |
 | `d_shortcut_check.py` | (실험 D, 사후) 균일 무작위 한 장 선택 가설 시험 (`prior_work_detail.md` 4-3) | `results/evidence_cd/d_raw`, `raw/m1` seed 1 단일 사진 점수 | `python scripts/d_shortcut_check.py` | `results/evidence_cd/shortcut_check/` |
 | `c_dependence_check.py` | (실험 C, 사후) L2 매칭 재현, N별 SMD, 매칭 표본 안의 사진 재사용 (`claims_evidence_map.md` S2) | `strength_match.py`의 공변량·매칭 함수 (공동 판단 점수는 읽지 않음) | `python scripts/c_dependence_check.py` | `results/evidence_cd/c_dependence/` |
+| `ext_cot_oi_vhs.py` | (2027-01-02, 실행 전) 자유 형식 CoT 3개 모델, Open Images·Visual Haystacks 학생 2개 모델의 분석과 P269–P282 판정. `gate`는 7B의 기존 값 재현 관문 (`ext_cot_oi_vhs.md`, 결과표 48절) | `results/cot_long/raw`, `results/openimages/raw`, `results/vhs/raw`, `raw/vanilla`·`raw/m1` | `python scripts/ext_cot_oi_vhs.py {gate\|cot\|oi\|vhs}` | `results/ext0102/analysis/{cot,oi,vhs}.txt` |
+| `cot_error_breakdown.py` | (사후) 자유 형식 CoT 네 모델의 N별 거짓 Yes·거짓 No, 거짓 No의 사진 줄 "없다" 진술, 줄 판정과 단일 사진 판정의 비교, 사진별 분해 기준선의 임계값 0 오류 (`ext_cot_oi_vhs.md` 8-6절, 결과표 48-3·48-4) | `results/cot_long/raw/cotlong_s1_test_Z_*.csv`, `raw/vanilla`, `raw/m1` 분할 1 | `python scripts/cot_error_breakdown.py` | `results/ext0102/analysis/cot_errors/` |
 | `mih_k_check.py` | (사후) MIHBench Existence의 반례 수 k별 Yes 비율·평균 점수 (`prior_work_detail.md` 3-3) | `data/mih/existence.jsonl`, `results/mihbench/raw/mih_e1_*.csv` | `python scripts/mih_k_check.py` | `results/mihbench/analysis/k_check/` |
 
 - 23–27절의 스크립트는 2026-12-04 세션의 것이다. 실행 전에 모의 결과로 판정 로직을 확인했고, 실행 기록은 `python -m src.run_manifest`가 `results/session1204/run.json`으로 남겼다 (`docs/next_gpu_session.md` 9절). `cot_analysis.py`는 결과를 본 뒤 재추출 계산만 배열 방식으로 고쳤다 (통계의 정의는 같음).
@@ -145,4 +147,6 @@ env COMPUTE_LOG=results/swap/compute/runs.csv python -m src.track src.run_eval -
 | `mih_k_check.py` | 임시 폴더 계산 (`prior_work_detail.md` 3-3절 표) | 같음 |
 | `c_dependence_check.py` | `docs/evidence_cd.md` 2절의 L2 매칭 쌍 수 | 5개 모델 모두 같음 |
 | `d_shortcut_check.py` | 실험 D 출력의 k별 Yes 비율 (`results/evidence_cd/d_main/report.txt`) | 관측 Yes 비율 같음 |
+| `ext_cot_oi_vhs.py` (`gate`) | 결과표 29·29-1·28·14절의 7B 값 | 모두 같음 |
+| `cot_error_breakdown.py` | 임시 폴더에서 처음 돌린 출력, 결과표 29절의 7B 값 | 같음 |
 - 모두 원자료를 읽기만 하고 GPU를 쓰지 않는다. 새 출력은 위 표의 새 폴더에만 쓴다.

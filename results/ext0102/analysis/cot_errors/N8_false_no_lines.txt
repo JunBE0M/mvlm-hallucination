@@ -1,0 +1,552 @@
+N=8 의 CoT 거짓 No 문항에서 부정 표현이 잡힌 사진 줄 (모든 문항)
+== Qwen2.5-VL-7B | coco2017-s1-test-horse_N8_forall_yes_0003 | 부정 표현 줄 [6]
+    6. The sixth image has a donkey pulling a cart, not a horse.
+== Qwen2.5-VL-7B | coco2017-s1-test-horse_N8_forall_yes_0004 | 부정 표현 줄 [5, 6]
+    5. The fifth image shows a child holding a hairbrush, not a horse.
+    6. The sixth image depicts a herd of cattle being herded down a road, with no horses visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-car_N8_forall_yes_0000 | 부정 표현 줄 [1, 2, 3, 4, 5, 6, 8]
+    1. The first image shows a train crossing a road. There is no car visible.
+    2. The second image features a person sitting on a bench in a park. There is no car visible.
+    3. The third image shows a person in a wheelchair at a baseball field. There is no car visible.
+    4. The fourth image displays a bird near a river. There is no car visible.
+    5. The fifth image shows a market scene with people and fruit. There is no car visible.
+    6. The sixth image depicts a statue of a person sitting on a bench. There is no car visible.
+    8. The eighth image captures a person kiteboarding. There is no car visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-car_N8_forall_yes_0001 | 부정 표현 줄 [1, 2, 3, 4, 5, 6, 7]
+    1. The first image shows a dog and part of a person inside a vehicle. There is no car visible.
+    2. The second image shows a street scene with a postbox. There is no car visible.
+    3. The third image shows a signpost with a distance marker. There is no car visible.
+    4. The fourth image shows a person skateboarding on a residential street. There is no car visible.
+    5. The fifth image shows a building with graffiti. There is no car visible.
+    6. The sixth image shows parking meters and a construction site. There is no car visible.
+    7. The seventh image shows a person riding a scooter on a city street. There is no car visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-car_N8_forall_yes_0002 | 부정 표현 줄 [1, 2, 4, 5, 8]
+    1. The first image shows a train and boats on the water. There is no car visible.
+    2. The second image depicts people playing frisbee. There is no car present.
+    4. The fourth image features a group of people playing frisbee. There is no car in this image.
+    5. The fifth image shows a bicycle parked on a bridge. There is no car here either.
+    8. The eighth image shows a person skateboarding. There is no car in this image.
+== Qwen2.5-VL-7B | coco2017-s1-test-car_N8_forall_yes_0003 | 부정 표현 줄 [2, 3, 4, 5, 7, 8]
+    2. The second image shows a docked boat and some buildings, but no cars.
+    3. The third image shows a young baseball player at bat, with no cars visible.
+    4. The fourth image shows a stop sign and a street sign, with no cars present.
+    5. The fifth image shows two people sitting outside a tent, with no cars visible.
+    7. The seventh image shows a yellow school bus parked on the side of the road, with no cars visible.
+    8. The eighth image shows a black truck with a cat on top, with no cars visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-car_N8_forall_yes_0004 | 부정 표현 줄 [1, 3, 4, 8]
+    1. The first image shows a street vendor preparing food. There are no cars visible.
+    3. The third image displays a train on tracks. There are no cars in this image.
+    4. The fourth image shows a stop sign. There are no cars visible.
+    8. The eighth image shows a group of people and animals on a road. There are no cars visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-bus_N8_forall_yes_0001 | 부정 표현 줄 [2]
+    2. The second image has a street sign and cars, but no buses.
+== Qwen2.5-VL-7B | coco2017-s1-test-bus_N8_forall_yes_0004 | 부정 표현 줄 [8]
+    8. The eighth image presents a street scene with a large truck and several cars, but no buses.
+== Qwen2.5-VL-7B | coco2017-s1-test-train_N8_forall_yes_0002 | 부정 표현 줄 [1, 8]
+    1. The first image shows children sitting on a toy train, which is not a real train but a model or a ride.
+    8. The eighth image shows elephants in a fenced enclosure, with no trains present.
+== Qwen2.5-VL-7B | coco2017-s1-test-motorcycle_N8_forall_yes_0000 | 부정 표현 줄 [1, 5, 7]
+    1. The first image shows a busy street with cars and a bus. There is no motorcycle visible.
+    5. The fifth image shows a bus and a van, but no motorcycles are visible.
+    7. The seventh image shows a man riding a large bicycle-like vehicle with oversized wheels. While it's not a traditional motorcycle, it does have a similar design to a motorcycle.
+== Qwen2.5-VL-7B | coco2017-s1-test-motorcycle_N8_forall_yes_0001 | 부정 표현 줄 [1, 7, 8]
+    1. The first image shows children playing baseball on a field. There is no motorcycle present.
+    7. The seventh image captures a truck carrying passengers, which does not contain a motorcycle.
+    8. The eighth image shows a bus and a van, but no motorcycles.
+== Qwen2.5-VL-7B | coco2017-s1-test-motorcycle_N8_forall_yes_0002 | 부정 표현 줄 [2, 5, 8]
+    2. The second image depicts a group of people standing and looking at their phones. There are no motorcycles here.
+    5. The fifth image shows a small train-like vehicle on a cobblestone street. This is not a motorcycle.
+    8. The eighth image shows a row of parked scooters in front of a building. These are not motorcycles.
+== Qwen2.5-VL-7B | coco2017-s1-test-motorcycle_N8_forall_yes_0003 | 부정 표현 줄 [1, 2, 4, 7, 8]
+    1. The first image shows a woman standing on a sidewalk at night. There is no motorcycle present.
+    2. The second image features a streetcar and pedestrians. There is no motorcycle here either.
+    4. The fourth image shows a bus and a car on a street. There is no motorcycle in this scene.
+    7. The seventh image shows two men wearing hats, but there is no motorcycle in this scene.
+    8. The eighth image presents a suitcase with stickers on it, and there is no motorcycle here.
+== Qwen2.5-VL-7B | coco2017-s1-test-motorcycle_N8_forall_yes_0004 | 부정 표현 줄 [2, 4, 5]
+    2. The second image features a suitcase with stickers on it, but no motorcycle is present.
+    4. The fourth image shows a pizza with a toy scooter on top, not a motorcycle.
+    5. The fifth image captures a street scene with a tram, not a motorcycle.
+== Qwen2.5-VL-7B | coco2017-s1-test-boat_N8_forall_yes_0004 | 부정 표현 줄 [3, 7]
+    3. The third image features people walking near a body of water, but no boats are visible.
+    7. The seventh image has a person holding an umbrella, but no boats are present.
+== Qwen2.5-VL-7B | coco2017-s1-test-person_N8_forall_yes_0004 | 부정 표현 줄 [2, 5, 8]
+    2. The second image is of a street with a bicycle lane marking, no people are present.
+    5. The fifth image displays a bus and cars on a road, but no people are visible.
+    8. The eighth image depicts a train at a station, with no people visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-pizza_N8_forall_yes_0003 | 부정 표현 줄 [2, 3, 5]
+    2. The second image depicts a group of people at a table, but no pizza is visible.
+    3. The third image features two children and a birthday cake with lit candles, but no pizza is present.
+    5. The fifth image shows a man holding a wine glass and a plate with food, but no pizza is visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-laptop_N8_forall_yes_0000 | 부정 표현 줄 [2, 3, 4, 5]
+    2. The second image shows a bed with a laptop on it, but the focus is on the bed and not the person using it.
+    3. The third image shows a man leaning over a laptop, but he is not the main subject of the photo.
+    4. The fourth image shows a computer setup with multiple monitors and keyboards, but no laptops are visible.
+    5. The fifth image shows a man at a train station, but there is no laptop present.
+== Qwen2.5-VL-7B | coco2017-s1-test-laptop_N8_forall_yes_0002 | 부정 표현 줄 [5, 7, 8]
+    5. The fifth image is of a living room with no visible laptops.
+    7. The seventh image features three people in a living room setting; one appears to be holding a Wii remote, not a laptop.
+    8. The eighth image shows a man sitting at a table with a plate of food and a glass, but no laptop.
+== Qwen2.5-VL-7B | coco2017-s1-test-laptop_N8_forall_yes_0003 | 부정 표현 줄 [4, 5, 6, 8]
+    4. The fourth image depicts a living room with a couch, a lamp, and a bookshelf. There is no laptop visible.
+    5. The fifth image shows a living room with a couch, a TV, and some toys. There is no laptop visible.
+    6. The sixth image shows two people playing a video game. There is no laptop visible.
+    8. The eighth image shows a basketball coach giving instructions to his team during a game. There is no laptop visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-tv_N8_forall_yes_0001 | 부정 표현 줄 [2, 3, 4, 6, 7]
+    2. The second image displays a home office setup with a computer monitor and keyboard. There is no TV visible in this image.
+    3. The third image features a desk with two laptops and a monitor. There is no TV visible in this image.
+    4. The fourth image shows a computer setup with a monitor, keyboard, mouse, and a beer bottle. There is no TV visible in this image.
+    6. The sixth image shows a kitchen with a microwave, stove, sink, and a countertop. There is no TV visible in this image.
+    7. The seventh image presents a bedroom with a bed, chair, and a window. There is no TV visible in this image.
+== Qwen2.5-VL-7B | coco2017-s1-test-tv_N8_forall_yes_0002 | 부정 표현 줄 [4, 8]
+    4. The fourth image features a person sitting on a couch in a room with posters on the wall and two computer monitors. There is no TV visible.
+    8. The eighth image captures a ticket counter at what appears to be an airport. There is no TV visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-tv_N8_forall_yes_0003 | 부정 표현 줄 [2, 3, 4, 5, 8]
+    2. The second image shows a person using a computer, but no TV is visible.
+    3. The third image shows a sleeping child, and there is no TV present.
+    4. The fourth image shows an office setting with pizza boxes and people working. There is no TV visible.
+    5. The fifth image shows a man pouring wine at a bar. There is no TV in this image.
+    8. The eighth image displays a desk setup with a computer monitor and laptop, but no TV.
+== Qwen2.5-VL-7B | coco2017-s1-test-tv_N8_forall_yes_0004 | 부정 표현 줄 [2, 3, 4, 5, 7, 8]
+    2. The second image features a computer setup with a monitor, keyboard, and mouse. There is no TV visible here.
+    3. The third image displays a table with pizza boxes and glasses. There is no TV present.
+    4. The fourth image shows a room with various items like books, a guitar, and an easel. There is no TV in this image.
+    5. The fifth image depicts the interior of a bus with seats and windows. There is no TV in this scene.
+    7. The seventh image presents a computer setup with a monitor, speakers, and a keyboard. There is no TV in this image.
+    8. The eighth image shows a computer desk with a monitor, speakers, and a keyboard. There is no TV in this image.
+== Qwen2.5-VL-7B | coco2017-s1-test-toilet_N8_forall_yes_0000 | 부정 표현 줄 [1, 4]
+    1. The first image shows a bathroom with a shower and a bathtub, but no toilet is visible.
+    4. The fourth image shows two people in what appears to be a basement or storage area, and there is a toilet in the background, though it's not the main focus.
+== Qwen2.5-VL-7B | coco2017-s1-test-toilet_N8_forall_yes_0001 | 부정 표현 줄 [1]
+    1. The first image shows a sink and part of a toilet, but the toilet is not fully visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-toilet_N8_forall_yes_0002 | 부정 표현 줄 [2, 4]
+    2. The second image is a bathroom with a bathtub and a sink, but no toilet is visible.
+    4. The fourth image features two children on potty chairs, which are not toilets.
+== Qwen2.5-VL-7B | coco2017-s1-test-toilet_N8_forall_yes_0003 | 부정 표현 줄 [2, 6]
+    2. The second image features a cat on a windowsill, not a toilet.
+    6. The sixth image presents a bathroom with a sink and a mirror, but no toilet is visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-refrigerator_N8_forall_yes_0003 | 부정 표현 줄 [1, 2]
+    1. The first image shows a kitchen with a door leading outside. There is no refrigerator visible.
+    2. The second image depicts a cluttered room with various items, but again, no refrigerator is present.
+== Qwen2.5-VL-7B | coco2017-s1-test-umbrella_N8_forall_yes_0002 | 부정 표현 줄 [3, 4, 7]
+    3. The third image displays colorful kites hanging from a structure, but no umbrellas are present.
+    4. The fourth image shows a person walking outside with an umbrella, but it is not the main focus of the image.
+    7. The seventh image depicts a man on a bicycle in front of a shop, with no visible umbrellas.
+== Qwen2.5-VL-7B | coco2017-s1-test-umbrella_N8_forall_yes_0003 | 부정 표현 줄 [7]
+    7. The seventh image shows a man standing on a skateboard near a food stand, but no umbrella is visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-umbrella_N8_forall_yes_0004 | 부정 표현 줄 [1, 4, 8]
+    1. The first image shows a person in military uniform holding a phone. There is no umbrella visible.
+    4. The fourth image shows a kitchen interior with a window. There is no umbrella present.
+    8. The eighth image captures a skateboarder mid-air on a city street. There is no umbrella visible.
+== Qwen2.5-VL-7B | coco2017-s1-test-teddy_bear_N8_forall_yes_0003 | 부정 표현 줄 [5, 6, 7]
+    5. The fifth image is of a kitchen and does not contain any teddy bears.
+    6. The sixth image depicts a living room with a TV and some decorations, but no teddy bears are visible.
+    7. The seventh image shows a dog and a person in a living room; again, no teddy bears are present.
+== InternVL3-8B | coco2017-s1-test-cat_N8_forall_yes_0000 | 부정 표현 줄 [1, 6]
+    1. The first image shows a television screen with two people on it. There is no cat visible in this image.
+    6. The sixth image shows three dogs sleeping on a bed, with no cat visible. There is no cat in this image.
+== InternVL3-8B | coco2017-s1-test-cat_N8_forall_yes_0001 | 부정 표현 줄 [2]
+    2. The second image shows a dog watching television, with no cat visible.
+== InternVL3-8B | coco2017-s1-test-cat_N8_forall_yes_0003 | 부정 표현 줄 [8]
+    8. The eighth image is not provided, so we cannot confirm the presence of a cat.
+== InternVL3-8B | coco2017-s1-test-dog_N8_forall_yes_0001 | 부정 표현 줄 [8]
+    8. The eighth image does not show a dog; it shows two ceramic cups with animal faces painted on them.
+== InternVL3-8B | coco2017-s1-test-horse_N8_forall_yes_0003 | 부정 표현 줄 [8]
+    8. The eighth image does not show a horse; it shows a donkey and a llama.
+== InternVL3-8B | coco2017-s1-test-horse_N8_forall_yes_0004 | 부정 표현 줄 [5, 6]
+    5. The fifth image is of a young child indoors, and there is no horse present.
+    6. The sixth image depicts a herd of cattle walking along a road, with no horses visible.
+== InternVL3-8B | coco2017-s1-test-zebra_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1. The first image shows a young boy cutting a cake. There are no zebras in this image.
+== InternVL3-8B | coco2017-s1-test-zebra_N8_forall_yes_0001 | 부정 표현 줄 []
+== InternVL3-8B | coco2017-s1-test-car_N8_forall_yes_0000 | 부정 표현 줄 [1, 2, 3, 4, 5, 7]
+    1. The first image shows a train on the tracks, with no visible cars.
+    2. The second image shows a park with a bench and a person, no cars are visible.
+    3. The third image shows a baseball field with people, no cars are visible.
+    4. The fourth image shows a river with rocks and a bird, no cars are visible.
+    5. The fifth image shows a market with people and produce, no cars are visible.
+    7. The seventh image shows a person kiteboarding, no cars are visible.
+== InternVL3-8B | coco2017-s1-test-car_N8_forall_yes_0001 | 부정 표현 줄 [2, 5, 6]
+    2. The second image shows a street with a red postbox, but no car is visible.
+    5. The fifth image shows a street with a colorful mural and no visible cars.
+    6. The sixth image shows a street with parking meters and no visible cars.
+== InternVL3-8B | coco2017-s1-test-car_N8_forall_yes_0002 | 부정 표현 줄 [2, 4]
+    2. The second image shows a grassy field with people playing frisbee. There are no cars visible in this image.
+    4. The fourth image shows a group of people playing frisbee in a park. There are no cars visible in this image.
+== InternVL3-8B | coco2017-s1-test-car_N8_forall_yes_0003 | 부정 표현 줄 [1, 2, 3, 4, 5, 6, 7, 8]
+    1. The first image shows a green bus on a street. There is no car visible in this image.
+    2. The second image shows a harbor with boats and buildings. There is no car visible in this image.
+    3. The third image shows a young baseball player. There is no car visible in this image.
+    4. The fourth image shows a stop sign and street signs. There is no car visible in this image.
+    5. The fifth image shows two people sitting under a tent. There is no car visible in this image.
+    6. The sixth image shows a reflection of a person and a dog in a car's side mirror. There is no car visible in this image.
+    7. The seventh image shows a yellow school bus parked on the side of the road. There is no car visible in this image.
+    8. The eighth image shows a black Jeep with a cat on the hood. There is no car visible in this image.
+== InternVL3-8B | coco2017-s1-test-car_N8_forall_yes_0004 | 부정 표현 줄 [1, 3, 4, 8]
+    1. The first image shows a man cooking food on a street cart. There are no cars visible in this image.
+    3. The third image shows a train on the tracks. There are no cars visible in this image.
+    4. The fourth image features a stop sign with some houses and trees in the background. There are no cars visible in this image.
+    8. The eighth image shows a group of people and animals, with no cars visible.
+== InternVL3-8B | coco2017-s1-test-bus_N8_forall_yes_0004 | 부정 표현 줄 [8]
+    8. The eighth image shows a busy street with a truck carrying multiple vehicles, but no bus is visible.
+== InternVL3-8B | coco2017-s1-test-train_N8_forall_yes_0001 | 부정 표현 줄 [5]
+    5. The fifth image does not show a train; it shows a horse grazing in a field with a train in the background.
+== InternVL3-8B | coco2017-s1-test-train_N8_forall_yes_0004 | 부정 표현 줄 [4]
+    4. The fourth image does not show a train; it shows a bicycle.
+== InternVL3-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0000 | 부정 표현 줄 [5, 7]
+    5. The fifth image shows the back of a bus with no visible motorcycle.
+    7. The seventh image shows a person standing next to a unique tricycle-like vehicle, which is not a motorcycle.
+== InternVL3-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0001 | 부정 표현 줄 [1, 4, 7]
+    1. The first image shows a baseball game with players. There is no motorcycle in this image.
+    4. The fourth image shows a red car, a gas station sign, and several scooters. There are no motorcycles in this image.
+    7. The seventh image shows a truck with people sitting on it. There is no motorcycle in this image.
+== InternVL3-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0002 | 부정 표현 줄 [2, 5]
+    2. The second image does not have any motorcycles; it shows people using their phones.
+    5. The fifth image shows a small train-like vehicle, not a motorcycle.
+== InternVL3-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0003 | 부정 표현 줄 [1, 2, 4]
+    1. The first image shows a city street at night with buildings and a person. There is no motorcycle visible.
+    2. The second image is a black and white photo of a tram on a street with people and buildings. There is no motorcycle here either.
+    4. The fourth image shows a bus on a street with a tower in the background. There is no motorcycle in this image.
+== InternVL3-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0004 | 부정 표현 줄 [2]
+    2. The second image shows a black case with stickers, but no motorcycle is visible.
+== InternVL3-8B | coco2017-s1-test-airplane_N8_forall_yes_0000 | 부정 표현 줄 [1, 3]
+    1. The first image shows a military jeep and a motorcycle, with a mural in the background. There is no airplane in this image.
+    3. The third image shows a street scene with buildings and cars. There is no airplane in this image.
+== InternVL3-8B | coco2017-s1-test-boat_N8_forall_yes_0001 | 부정 표현 줄 [1]
+    1. The first image shows a beach with a person flying a kite. There is no boat in this image.
+== InternVL3-8B | coco2017-s1-test-boat_N8_forall_yes_0002 | 부정 표현 줄 [4]
+    4. The fourth image shows a bench near a body of water with a lifebuoy. There is no boat visible.
+== InternVL3-8B | coco2017-s1-test-boat_N8_forall_yes_0004 | 부정 표현 줄 [3, 6]
+    3. The third image does not have a boat; it shows a riverbank with people and cattle.
+    6. The sixth image does not have a boat; it shows a bicycle by a canal with boats in the background.
+== InternVL3-8B | coco2017-s1-test-person_N8_forall_yes_0000 | 부정 표현 줄 [8]
+    8. The eighth image shows a street scene with a sign and vehicles, but no visible person.
+== InternVL3-8B | coco2017-s1-test-person_N8_forall_yes_0002 | 부정 표현 줄 [7]
+    7. The seventh image shows a remote control with a television in the background, but no person is visible.
+== InternVL3-8B | coco2017-s1-test-person_N8_forall_yes_0003 | 부정 표현 줄 [6, 8]
+    6. The sixth image shows a table with food and drinks, but no people are visible. There is no person in this image.
+    8. The eighth image shows a bus on a street with no visible people. There is no person in this image.
+== InternVL3-8B | coco2017-s1-test-person_N8_forall_yes_0004 | 부정 표현 줄 [2, 5, 8]
+    2. The second image is of a street with a bicycle lane marking; no person is visible.
+    5. The fifth image shows a bus on a road with cars; no person is visible.
+    8. The eighth image shows a train at a station with no visible person.
+== InternVL3-8B | coco2017-s1-test-pizza_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1. The first image shows a plate with various foods, including what appears to be grilled peaches and a piece of meat. There is no visible pizza.
+== InternVL3-8B | coco2017-s1-test-pizza_N8_forall_yes_0003 | 부정 표현 줄 [3]
+    3. The third image shows a birthday cake with candles, but no pizza.
+== InternVL3-8B | coco2017-s1-test-laptop_N8_forall_yes_0002 | 부정 표현 줄 [5, 7]
+    5. The fifth image shows a living room with a couch and a small table, but no visible laptop.
+    7. The seventh image shows a living room with people sitting on couches, but no visible laptop.
+== InternVL3-8B | coco2017-s1-test-laptop_N8_forall_yes_0003 | 부정 표현 줄 [5, 7]
+    5. The fifth image shows a living room with a couch and a TV. There is no visible laptop in this image.
+    7. The seventh image shows a basketball game with players and a coach. There is no visible laptop in this image.
+== InternVL3-8B | coco2017-s1-test-laptop_N8_forall_yes_0004 | 부정 표현 줄 [2]
+    2. The second image does not show a laptop; it depicts a living room with a couch, balloons, and other items.
+== InternVL3-8B | coco2017-s1-test-tv_N8_forall_yes_0000 | 부정 표현 줄 [5]
+    5. The fifth image shows a kitchen with no visible TV.
+== InternVL3-8B | coco2017-s1-test-tv_N8_forall_yes_0001 | 부정 표현 줄 [6]
+    6. The sixth image shows a kitchen without a visible TV.
+== InternVL3-8B | coco2017-s1-test-tv_N8_forall_yes_0002 | 부정 표현 줄 [2, 8]
+    2. The second image does not have a visible TV.
+    8. The eighth image does not have a visible TV.
+== InternVL3-8B | coco2017-s1-test-tv_N8_forall_yes_0003 | 부정 표현 줄 [3, 8]
+    3. The third image shows a child sleeping, with no TV visible.
+    8. The eighth image shows a desk setup with a computer monitor, but no TV is visible.
+== InternVL3-8B | coco2017-s1-test-toilet_N8_forall_yes_0000 | 부정 표현 줄 [1, 2, 8]
+    1. The first image shows a bathroom with a shower and a curtain, but no visible toilet.
+    2. The second image shows a bathroom with a sink and a mirror, but no visible toilet.
+    8. The eighth image shows a bathroom with a sink, mirror, and various toiletries, but no visible toilet.
+== InternVL3-8B | coco2017-s1-test-toilet_N8_forall_yes_0003 | 부정 표현 줄 [2]
+    2. The second image does not show a toilet.
+== InternVL3-8B | coco2017-s1-test-refrigerator_N8_forall_yes_0000 | 부정 표현 줄 [3]
+    3. The third image does not show a refrigerator.
+== InternVL3-8B | coco2017-s1-test-refrigerator_N8_forall_yes_0003 | 부정 표현 줄 [2]
+    2. The second image does not show a refrigerator.
+== InternVL3-8B | coco2017-s1-test-refrigerator_N8_forall_yes_0004 | 부정 표현 줄 [1, 2, 3, 4, 5, 7, 8]
+    1. The first image shows two women in a kitchen. There is a stove and oven visible, but no refrigerator.
+    2. The second image shows a man looking into an oven with cookies on the counter. There is no refrigerator visible.
+    3. The third image is a black and white photo of a person at a food stall. There is no refrigerator here either.
+    4. The fourth image shows a man with a cat on his lap using a laptop. No refrigerator is visible.
+    5. The fifth image is a well-furnished kitchen with a stove, oven, and various kitchen items. There is no refrigerator in this image.
+    7. The seventh image shows discarded appliances and furniture outside. There is no refrigerator here.
+    8. The eighth image shows a pile of discarded items, including large bags and furniture, but no refrigerator.
+== InternVL3-8B | coco2017-s1-test-umbrella_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1. The first image shows a pool area with palm trees and a building. There is no visible umbrella.
+== InternVL3-8B | coco2017-s1-test-umbrella_N8_forall_yes_0001 | 부정 표현 줄 [1, 2, 3]
+    1. The first image shows a street scene with people and a shopping cart. There is no visible umbrella.
+    2. The second image shows a green bus and a parked car. There is no visible umbrella.
+    3. The third image shows a beach scene with cruise ships and a swimming pool. There is no visible umbrella.
+== InternVL3-8B | coco2017-s1-test-umbrella_N8_forall_yes_0002 | 부정 표현 줄 [3, 7]
+    3. The third image shows several colorful kites, none of which are umbrellas.
+    7. The seventh image shows a man with a towel over his shoulder, standing next to a bicycle, with no visible umbrella.
+== InternVL3-8B | coco2017-s1-test-umbrella_N8_forall_yes_0003 | 부정 표현 줄 [4, 6, 7]
+    4. The fourth image does not show any umbrellas.
+    6. The sixth image does not show any umbrellas.
+    7. The seventh image does not show any umbrellas.
+== InternVL3-8B | coco2017-s1-test-umbrella_N8_forall_yes_0004 | 부정 표현 줄 [1, 8]
+    1. The first image shows a person in a military uniform holding a smartphone and a water bottle. There is no umbrella visible.
+    8. The eighth image shows a busy street scene with a skateboarder and several pedestrians. There are no umbrellas visible.
+== InternVL3-8B | coco2017-s1-test-teddy_bear_N8_forall_yes_0002 | 부정 표현 줄 [2, 6, 8]
+    2. The second image does not show any teddy bear.
+    6. The sixth image does not show any teddy bear.
+    8. The eighth image does not show any teddy bear.
+== InternVL3-8B | coco2017-s1-test-teddy_bear_N8_forall_yes_0003 | 부정 표현 줄 [5, 7]
+    5. The fifth image is of a kitchen and does not contain any teddy bears.
+    7. The seventh image depicts a living room with a dog and a person, but no teddy bears.
+== Qwen3-VL-8B | coco2017-s1-test-cat_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    - Image 1: Shows a dog sleeping in the foreground, with a TV in the background. No cat is visible.
+== Qwen3-VL-8B | coco2017-s1-test-cat_N8_forall_yes_0001 | 부정 표현 줄 [2]
+    - Image 2: This image shows a dog lying on a couch, watching TV. There is no cat visible. So, no cat.
+== Qwen3-VL-8B | coco2017-s1-test-cat_N8_forall_yes_0004 | 부정 표현 줄 [7]
+    - Image 7: This image shows a car at night in a parking lot. There is no cat visible. No cat.
+== Qwen3-VL-8B | coco2017-s1-test-dog_N8_forall_yes_0000 | 부정 표현 줄 [4]
+    - Image 4: Shows people in a park with a kite. There are no dogs visible in this image.
+== Qwen3-VL-8B | coco2017-s1-test-dog_N8_forall_yes_0001 | 부정 표현 줄 [7]
+    - Image 7: This image displays two ceramic cups with painted animal faces. The faces appear to be of cats or tigers, not dogs. There are no dogs.
+== Qwen3-VL-8B | coco2017-s1-test-horse_N8_forall_yes_0002 | 부정 표현 줄 [4, 5]
+    - Image 4: This image shows a herd of white animals walking along a riverbank. These are clearly cows, not horses.
+    - Image 5: This image shows a group of cattle (cows and calves) eating hay. There are no horses in this picture.
+== Qwen3-VL-8B | coco2017-s1-test-horse_N8_forall_yes_0003 | 부정 표현 줄 [6]
+    - Image 6: This image shows a donkey pulling a blue cart. A donkey is not a horse. Therefore, a horse is not present in this image.
+== Qwen3-VL-8B | coco2017-s1-test-horse_N8_forall_yes_0004 | 부정 표현 줄 [5]
+    - Image 5: This image shows a young child playing with a brush indoors. There are no horses visible. No horse.
+== Qwen3-VL-8B | coco2017-s1-test-zebra_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    - Image 1: This image shows a young boy cutting a skateboard-shaped cake. There are no zebras in this image.
+== Qwen3-VL-8B | coco2017-s1-test-zebra_N8_forall_yes_0001 | 부정 표현 줄 [4]
+    - Image 4: Shows a young boy cutting a cake shaped like a skateboard. There are no zebras in this image.
+== Qwen3-VL-8B | coco2017-s1-test-car_N8_forall_yes_0000 | 부정 표현 줄 [4]
+    - Image 4: This image shows a bird on a riverbank. There are no cars visible in this image. So, no car.
+== Qwen3-VL-8B | coco2017-s1-test-car_N8_forall_yes_0003 | 부정 표현 줄 [2, 3]
+    - Image 2: This image shows several boats docked at a pier. There are no cars visible in this image. So, no car.
+    - Image 3: This image shows a young baseball player at bat. There are no cars visible in this image. So, no car.
+== Qwen3-VL-8B | coco2017-s1-test-car_N8_forall_yes_0004 | 부정 표현 줄 [3]
+    - Image 3: This image shows an old, rusty train car on a railway track. There are no cars visible. So, no car.
+== Qwen3-VL-8B | coco2017-s1-test-bus_N8_forall_yes_0000 | 부정 표현 줄 [2, 6]
+    - Image 2: This image shows a train station platform. There is a train (or possibly a very long bus, but it's clearly a train given the context and the "FS G" sign indicating a railway station) on the left. A train is not a bus. So, no bus is present.
+    - Image 6: This image shows traffic at an intersection. The vehicle in the foreground is a white van, and there is a motorcycle and other cars. There is no bus visible. So, no bus.
+== Qwen3-VL-8B | coco2017-s1-test-bus_N8_forall_yes_0002 | 부정 표현 줄 [7]
+    - Image 7: This image shows a street scene with a banner for Tottenham. There are no buses visible in this image. No bus.
+== Qwen3-VL-8B | coco2017-s1-test-bus_N8_forall_yes_0004 | 부정 표현 줄 [8]
+    - Image 8: This is an aerial view of a road with traffic. There is a car carrier truck in the center, and behind it, a large white truck is visible. However, there are no buses visible in this image. The vehicles are primarily cars and trucks.
+== Qwen3-VL-8B | coco2017-s1-test-train_N8_forall_yes_0002 | 부정 표현 줄 [8]
+    - Image 8: This image shows three elephants in a field. In the background, there is a structure that looks like a train car or a small train, but it is not a train in operation or even clearly identifiable as one. It appears to be a stationary vehicle or part of a zoo enclosure. The main subject is the elephants, not a train.
+== Qwen3-VL-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0000 | 부정 표현 줄 [5, 7]
+    - Image 5: This image shows the back of a bus, and a white van is next to it. There is no motorcycle visible in this image. The only vehicles are the bus and the van.
+    - Image 7: A person is standing next to a very large, custom-built bicycle with a giant tire. This is not a motorcycle. It is a bicycle. So, no motorcycle here.
+== Qwen3-VL-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0001 | 부정 표현 줄 [1, 3, 4, 7, 8]
+    - Image 1: This is a baseball game. We see players in uniforms, a glove, and a baseball field. There are no motorcycles visible.
+    - Image 3: This is a street scene in an urban area with many scooters and bicycles. While scooters are a type of motorcycle, the image does not show a traditional motorcycle. However, some might argue that scooters are motorcycles. But let's be strict: the image shows scooters, not motorcycles.
+    - Image 4: This is a collage. The left panel shows a red Ferrari car. The right panel shows two scooters. Again, scooters are not motorcycles.
+    - Image 7: This shows people on a truck, not a motorcycle.
+    - Image 8: This shows the back of a bus and a car. No motorcycle is visible.
+== Qwen3-VL-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0002 | 부정 표현 줄 [2]
+    - Image 2: This image shows several men on a city street, some holding phones. There are no motorcycles visible. No.
+== Qwen3-VL-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0003 | 부정 표현 줄 [1, 2, 4, 8]
+    - Image 1: This is a night scene of a woman walking on a city sidewalk. There is no motorcycle visible.
+    - Image 2: This is a black and white photo of a tram in a city street. No motorcycle is visible.
+    - Image 4: This shows a trolleybus on a street with the Golden Gate Bridge in the background. No motorcycle is visible.
+    - Image 8: This image shows a black suitcase with stickers, and in the background, there are people and umbrellas, but no motorcycle is visible.
+== Qwen3-VL-8B | coco2017-s1-test-motorcycle_N8_forall_yes_0004 | 부정 표현 줄 [2, 4, 5]
+    - Image 2: This image shows a black suitcase with stickers on it, sitting on a table. There is no motorcycle visible.
+    - Image 4: This image shows a pizza on a baking sheet with a small red scooter-shaped object on it. This is a toy scooter, not a motorcycle.
+    - Image 5: This is a black and white photo of a streetcar (tram) in a city. There are no motorcycles visible.
+== Qwen3-VL-8B | coco2017-s1-test-airplane_N8_forall_yes_0000 | 부정 표현 줄 [1, 3]
+    - Image 1: This is a museum display. It features a military jeep and a motorcycle in the foreground, and a large mural of a plane (a British aircraft, likely a Lancaster bomber) on the wall in the background. So, there is an airplane depicted, even if it's not a physical object in the room.
+    - Image 3: This is a street scene with cars and buildings. There is no airplane visible.
+== Qwen3-VL-8B | coco2017-s1-test-boat_N8_forall_yes_0000 | 부정 표현 줄 [2]
+    - Image 2: This image is very blurry, but it shows a kite flying over water with a bridge in the background. There are no clearly identifiable boats in the water.
+== Qwen3-VL-8B | coco2017-s1-test-boat_N8_forall_yes_0001 | 부정 표현 줄 [1]
+    - Image 1: This image shows a beach with people and a large, colorful kite. There are no boats visible in the water.
+== Qwen3-VL-8B | coco2017-s1-test-boat_N8_forall_yes_0004 | 부정 표현 줄 [3]
+    - Image 3: This image shows people and cattle near a body of water, but there are no visible boats. The water appears to be a river or stream, and no vessel is present. No boat.
+== Qwen3-VL-8B | coco2017-s1-test-person_N8_forall_yes_0002 | 부정 표현 줄 [7]
+    - Image 7: This image shows a remote control in the foreground with a television in the background. While the TV is on, the image is blurry and no person is clearly visible. However, the TV is displaying a scene with people, but the question is whether there is a person *in* the image. The image itself does not contain a person; it contains a remote and a TV showing a scene. The TV screen is not part of the image's content in the same way as the remote. The image is of an inanimate object (remote) with a TV in the background. There is no person visible in the image.
+== Qwen3-VL-8B | coco2017-s1-test-person_N8_forall_yes_0004 | 부정 표현 줄 [2]
+    - Image 2: This is a street view with a large bicycle lane marking. There are no people visible in the foreground or background. The street is empty of pedestrians. So, no person is visible.
+== Qwen3-VL-8B | coco2017-s1-test-pizza_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    - Image 1: This image shows a plate with grilled peaches, steak, and what appear to be fried or grilled potato cakes. There is no pizza.
+== Qwen3-VL-8B | coco2017-s1-test-pizza_N8_forall_yes_0001 | 부정 표현 줄 [4, 7]
+    - Image 4: This image shows a plate with fried eggs, bacon, and potatoes. There is no pizza. No pizza here.
+    - Image 7: This image shows a woman and a boy at a restaurant table with condiments and a plate, but no pizza is visible. No pizza here.
+== Qwen3-VL-8B | coco2017-s1-test-pizza_N8_forall_yes_0003 | 부정 표현 줄 [2, 3]
+    - Image 2: A group of people are at a table having a meal, but the food is not clearly identifiable as pizza. It appears to be a meal with drinks and possibly pasta or other dishes. No pizza is visible.
+    - Image 3: A birthday cake with candles is the focus. No pizza is visible.
+== Qwen3-VL-8B | coco2017-s1-test-laptop_N8_forall_yes_0000 | 부정 표현 줄 [4, 8]
+    - Image 4: This image shows a desk setup with a monitor, keyboard, and mouse. There is no laptop visible; it appears to be a desktop computer setup. No laptop is present.
+    - Image 8: This image shows a blue device with a pen on it. The device is labeled "ECHO'S" and "olivetti". This appears to be an older model of a portable computer or a specialized device, but it is not a modern laptop. It is more likely a portable computer from the 1990s, but it is not a laptop as we commonly understand it today. However, for the purpose of this question, we need to determine if it is a laptop. Given its design and the context, it is not a laptop. No laptop is present.
+== Qwen3-VL-8B | coco2017-s1-test-laptop_N8_forall_yes_0002 | 부정 표현 줄 [5]
+    - Image 5: This is a living room scene. There is no laptop visible. There is a keyboard on a small table, but no laptop.
+== Qwen3-VL-8B | coco2017-s1-test-laptop_N8_forall_yes_0003 | 부정 표현 줄 [5, 6, 8]
+    - Image 5: This image shows a living room with a couch, TV, and toys. There is no laptop visible. No laptop.
+    - Image 6: Two men are playing a video game with controllers. A laptop is visible on a table in the background, but it is not the focus and is partially obscured. However, it is still present. Yes, there is a laptop.
+    - Image 8: This is a basketball game. Players and a coach are on the court. There are no laptops visible. No laptop.
+== Qwen3-VL-8B | coco2017-s1-test-laptop_N8_forall_yes_0004 | 부정 표현 줄 [2, 5]
+    - Image 2: This is a living room scene with a couch, a coffee table, and a balloon. There is no laptop visible. No laptop.
+    - Image 5: A man and a woman are in a kitchen. The woman is cutting a pizza. There is no laptop visible on the counter or elsewhere. No laptop.
+== Qwen3-VL-8B | coco2017-s1-test-tv_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    - Image 1: This is a home office setup. There is a large monitor (which is a computer monitor, not a TV) in the center, and two laptops. There is no television.
+== Qwen3-VL-8B | coco2017-s1-test-tv_N8_forall_yes_0001 | 부정 표현 줄 [1, 3, 4]
+    - Image 1: This is an office desk setup. There are two computer monitors (one large, one laptop screen), but no television.
+    - Image 3: This is a cluttered desk with multiple computers. There is a laptop, an external monitor, and another laptop. No television is visible.
+    - Image 4: This is a dimly lit room with a computer setup. There is a large monitor, but no television.
+== Qwen3-VL-8B | coco2017-s1-test-tv_N8_forall_yes_0002 | 부정 표현 줄 [4, 8]
+    - Image 4: There are two computer monitors on a desk. While these are not traditional TVs, they are display screens for video. Depending on the definition, this might be considered a TV. However, in the context of this question, it's likely we are looking for a television set. Let's note this for now.
+    - Image 8: This is a ticket counter at a train station. There are multiple screens and monitors, but they are not televisions in the traditional sense; they are information displays. Again, depending on the definition, this might not count. However, in the context of the question, it's likely we are looking for a television set. Let's note this for now.
+== Qwen3-VL-8B | coco2017-s1-test-tv_N8_forall_yes_0003 | 부정 표현 줄 [2, 4, 5, 8]
+    - Image 2: There is a computer monitor on the desk. While it displays a game, it is a monitor, not a TV. No.
+    - Image 4: There are computer monitors at the desks. These are not TVs. No.
+    - Image 5: There is no TV visible. The man is pouring a drink at a bar. No.
+    - Image 8: There is a large monitor on the desk, and a laptop. These are not TVs. No.
+== Qwen3-VL-8B | coco2017-s1-test-tv_N8_forall_yes_0004 | 부정 표현 줄 [2, 7, 8]
+    - Image 2: There is a computer monitor on the desk, not a television. No TV is present.
+    - Image 7: There is a computer monitor on the desk. No TV is present.
+    - Image 8: There is a computer monitor on the desk. No TV is present.
+== Qwen3-VL-8B | coco2017-s1-test-toilet_N8_forall_yes_0000 | 부정 표현 줄 [1, 2]
+    - Image 1: This is a bathroom with a bathtub/shower. A toilet is not visible in this image.
+    - Image 2: This image shows a bathroom with a sink, mirror, and a shower stall. A toilet is not visible in this image.
+== Qwen3-VL-8B | coco2017-s1-test-toilet_N8_forall_yes_0001 | 부정 표현 줄 [1, 7]
+    - Image 1: This is a close-up of a bathroom sink. A toilet is not visible in this frame.
+    - Image 7: This image shows a toilet-shaped object on the grass, which is a prop for a "Ball on Frog Bog" game. It is not a real toilet, but the object is a toilet-shaped prop.
+== Qwen3-VL-8B | coco2017-s1-test-toilet_N8_forall_yes_0003 | 부정 표현 줄 [2]
+    - Image 2: This image shows a hand holding a bottle, with a cat in the background and a towel rack on the wall. There is no toilet visible in this frame. No toilet.
+== Qwen3-VL-8B | coco2017-s1-test-refrigerator_N8_forall_yes_0003 | 부정 표현 줄 [2]
+    - Image 2: This is a cluttered room with a checkered floor. There is no refrigerator visible in this image.
+== Qwen3-VL-8B | coco2017-s1-test-refrigerator_N8_forall_yes_0004 | 부정 표현 줄 [4]
+    - Image 4: There is no refrigerator visible in this image. The man is on a couch with a cat and a laptop.
+== Qwen3-VL-8B | coco2017-s1-test-umbrella_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    - Image 1: This is a poolside scene. There is a blue frisbee on a table, but no umbrellas are visible.
+== Qwen3-VL-8B | coco2017-s1-test-umbrella_N8_forall_yes_0001 | 부정 표현 줄 [1, 2, 3]
+    - Image 1: Shows a street scene with people. There is a traffic light with a hand symbol, but no umbrella is visible.
+    - Image 2: Shows a green bus parked on grass. There is no umbrella visible.
+    - Image 3: Shows a cruise ship and a resort pool. No umbrellas are visible in this image.
+== Qwen3-VL-8B | coco2017-s1-test-umbrella_N8_forall_yes_0002 | 부정 표현 줄 [3]
+    - Image 3: This image shows colorful kites hanging from a structure. There is no umbrella visible. No.
+== Qwen3-VL-8B | coco2017-s1-test-umbrella_N8_forall_yes_0003 | 부정 표현 줄 [4, 7]
+    - Image 4: An elephant is in an enclosure. There is an umbrella in the background, but it is not being used by anyone and is not the main focus. However, it is still an umbrella. Umbrella present.
+    - Image 7: A man is on a skateboard, and a woman is walking nearby. Neither is holding an umbrella. No umbrella is visible. Umbrella absent.
+== Qwen3-VL-8B | coco2017-s1-test-umbrella_N8_forall_yes_0004 | 부정 표현 줄 [8]
+    - Image 8: A skateboarder is in mid-air over a street. There are no umbrellas visible in this image. No.
+== Qwen3-VL-8B | coco2017-s1-test-teddy_bear_N8_forall_yes_0000 | 부정 표현 줄 [6]
+    - Image 6: Shows a koala plush toy and a sheep plush toy. A koala is not a teddy bear. While the sheep is a stuffed animal, it is not a teddy bear. So, no teddy bear is present in this image.
+== Qwen3-VL-8B | coco2017-s1-test-teddy_bear_N8_forall_yes_0003 | 부정 표현 줄 [7]
+    - Image 7: This image shows a person and a dog in a living room. There are no teddy bears visible in this image.
+== Gemma 4 12B | coco2017-s1-test-cat_N8_forall_yes_0000 | 부정 표현 줄 [5, 8]
+    5.  **Image 5 (Bottom Left):** Shows two dogs sleeping on a bed; there is no cat visible in this image. (No cat)
+    8.  **Image 8 (Bottom Far Left):** This image is not provided in the prompt (the prompt only contains 7 images). However, even looking at the 7 provided, Image 5 does not contain a cat.
+== Gemma 4 12B | coco2017-s1-test-cat_N8_forall_yes_0001 | 부정 표현 줄 [8]
+    8.  **Image 8 (Bottom Far Right):** This image is not provided in the prompt (the prompt only contains 7 images). However, looking at the provided grid, there are 7 distinct images.
+== Gemma 4 12B | coco2017-s1-test-cat_N8_forall_yes_0004 | 부정 표현 줄 [7]
+    7.  **Image 7:** This image shows a car at night with streetlights; there is no cat visible.
+== Gemma 4 12B | coco2017-s1-test-dog_N8_forall_yes_0001 | 부정 표현 줄 [6]
+    6.  **Image 6 (Bottom Middle):** Shows two ceramic pots; one has a painting of a bird and the other has a painting of a dog. While it is a *depiction* of a dog, it is not an actual dog.
+== Gemma 4 12B | coco2017-s1-test-horse_N8_forall_yes_0002 | 부정 표현 줄 [5, 8]
+    5.  **Image 5 (Bottom Left):** Shows a group of cattle (cows) eating hay. **No**, there are no horses.
+    8.  **Image 8 (Bottom Far Right):** Shows a large herd of cattle being moved along a road. **No**, there are no horses.
+== Gemma 4 12B | coco2017-s1-test-horse_N8_forall_yes_0003 | 부정 표현 줄 [4, 8]
+    4.  **Image 4:** Shows a wide landscape with mountains and a valley; there are no horses visible. (No)
+    8.  **Image 8:** This image is not provided in the prompt (only 7 images are visible in the sequence). However, looking at the provided set, Image 4 does not contain a horse.
+== Gemma 4 12B | coco2017-s1-test-horse_N8_forall_yes_0004 | 부정 표현 줄 [4, 5]
+    4.  **Image 4 (Middle Right):** Shows a young child holding a brush; there is no horse in this image.
+    5.  **Image 5 (Bottom Left):** Shows a large herd of cattle on a road; there are no horses visible.
+== Gemma 4 12B | coco2017-s1-test-zebra_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1.  **Image 1:** Shows a boy cutting a cake. There are no zebras.
+== Gemma 4 12B | coco2017-s1-test-zebra_N8_forall_yes_0001 | 부정 표현 줄 [3]
+    3.  **Image 3 (Middle Left):** Shows a young boy cutting a chocolate cake. There are no zebras in this image.
+== Gemma 4 12B | coco2017-s1-test-car_N8_forall_yes_0000 | 부정 표현 줄 [6, 8]
+    6.  **Image 6 (Truck):** There is a motorcycle/scooter visible, but no car is clearly present in the immediate vicinity.
+    8.  **Image 8 (Beach):** There are no cars visible in this image.
+== Gemma 4 12B | coco2017-s1-test-car_N8_forall_yes_0003 | 부정 표현 줄 [1, 2, 5, 7, 8]
+    1.  **Image 1 (Top Left):** Shows a green bus and a white van. While these are vehicles, they are not cars. There are no cars clearly visible in the foreground or main focus.
+    2.  **Image 2 (Top Right):** Shows a baseball player. No car is visible.
+    5.  **Image 5 (Middle Left):** Shows a yellow school bus. No car is visible.
+    7.  **Image 7 (Bottom Middle Left):** Shows a blue tent with two people. No car is visible.
+    8.  **Image 8 (Bottom Middle Right):** Shows a green bus. No car is visible.
+== Gemma 4 12B | coco2017-s1-test-car_N8_forall_yes_0004 | 부정 표현 줄 [2, 3, 4, 8]
+    2.  **Image 2 (Top Right):** There are no cars visible; it shows a train on tracks.
+    3.  **Image 3 (Middle Left):** There is a large red stop sign and a house, but no cars are visible.
+    4.  **Image 4 (Middle Right):** This is a long-exposure shot of a road with light trails from cars, but no actual cars are clearly visible.
+    8.  **Image 8 (Bottom Right - second row):** This image shows a market scene with people and livestock; no cars are visible.
+== Gemma 4 12B | coco2017-s1-test-bus_N8_forall_yes_0003 | 부정 표현 줄 [8]
+    8.  **Image 8:** Shows a small, colorful food truck/mobile stall, but there is no standard bus visible in this scene.
+== Gemma 4 12B | coco2017-s1-test-train_N8_forall_yes_0002 | 부정 표현 줄 [7, 8]
+    7.  **Image 7:** Shows a sepia-toned image of elephants in an enclosure; there is no train visible.
+    8.  **Image 8:** Shows a sepia-toned image of elephants in an enclosure; there is no train visible.
+== Gemma 4 12B | coco2017-s1-test-motorcycle_N8_forall_yes_0000 | 부정 표현 줄 [5, 7]
+    5.  **Image 5 (Bottom Left):** Shows the rear of a bus and a van; there are no motorcycles visible in this specific frame.
+    7.  **Image 7 (Bottom Right):** Shows a person on a custom tricycle/bike in a desert setting; while it has large wheels, it is not a motorcycle.
+== Gemma 4 12B | coco2017-s1-test-motorcycle_N8_forall_yes_0001 | 부정 표현 줄 [3, 4, 8]
+    3.  **Image 3 (Middle Left):** Shows the rear of a red Ferrari car. No motorcycle is visible. (No)
+    4.  **Image 4 (Middle Right):** Shows a gas station price sign. No motorcycle is visible. (No)
+    8.  **Image 8 (Very Bottom Right):** Shows the back of a bus and a van. No motorcycle is visible. (No)
+== Gemma 4 12B | coco2017-s1-test-motorcycle_N8_forall_yes_0002 | 부정 표현 줄 [2, 4]
+    2.  **Image 2 (Top Right):** Shows a group of people standing on a sidewalk, none of whom are on a motorcycle. (No)
+    4.  **Image 4 (Middle Right):** Shows a small yellow and white tourist train on a cobblestone street. (No)
+== Gemma 4 12B | coco2017-s1-test-motorcycle_N8_forall_yes_0003 | 부정 표현 줄 [1, 3, 7, 8]
+    1.  **Image 1 (Top Left):** This is a street scene in Lisbon with a tram and people. There are no motorcycles visible.
+    3.  **Image 3 (Middle Left):** This shows a bus in San Francisco. There are no motorcycles visible.
+    7.  **Image 7 (Bottom Middle):** This shows a black speaker/radio in a market. There are no motorcycles visible.
+    8.  **Image 8 (Bottom Far Right):** This is a very small, cropped portion of a scene that appears to be a market or street. No motorcycle is visible in this specific crop.
+== Gemma 4 12B | coco2017-s1-test-motorcycle_N8_forall_yes_0004 | 부정 표현 줄 [3, 4]
+    3.  **Image 3:** Shows a pizza on a baking stone with a red scooter-shaped pizza cutter. There is no motorcycle. (No)
+    4.  **Image 4:** Shows a black and white street scene with a tram. There is no motorcycle. (No)
+== Gemma 4 12B | coco2017-s1-test-airplane_N8_forall_yes_0004 | 부정 표현 줄 [2]
+    2.  **Image 2:** Shows a small helicopter in the sky (not an airplane).
+== Gemma 4 12B | coco2017-s1-test-boat_N8_forall_yes_0002 | 부정 표현 줄 [4]
+    4.  **Image 4 (Middle Right):** Shows a bench and a life ring near a body of water, but no boat is clearly visible in the immediate foreground or background.
+== Gemma 4 12B | coco2017-s1-test-boat_N8_forall_yes_0003 | 부정 표현 줄 [4]
+    4.  **Image 4 (Middle Right):** Shows a person on a surfboard/skis, but there are no boats visible in this specific frame. (No)
+== Gemma 4 12B | coco2017-s1-test-person_N8_forall_yes_0000 | 부정 표현 줄 [3]
+    3.  **Image 3 (Middle Left):** Shows a wide shot of the ocean with several naval ships and a small boat. There are no visible people in this scene. (No person present)
+== Gemma 4 12B | coco2017-s1-test-person_N8_forall_yes_0003 | 부정 표현 줄 [6, 8]
+    6.  **Image 6 (Bottom Middle):** Shows a close-up of a table with food and drinks; no people are clearly visible in the frame. (No person present)
+    8.  **Image 8 (Very Bottom):** Shows a bus on a street; while there are people inside the bus, they are not the primary subject and are partially obscured, but there is a person visible in the driver's seat and passengers. (Person present)
+== Gemma 4 12B | coco2017-s1-test-person_N8_forall_yes_0004 | 부정 표현 줄 [4, 7, 8]
+    4.  **Image 4 (Middle Right):** Shows a bus on a road. There are no visible people in this image.
+    7.  **Image 7 (Bottom Left - Train):** Shows a train at a station. There are no clearly visible people in this image.
+    8.  **Image 8 (Bottom Right - Train):** This appears to be a duplicate or very similar view of the train station, with no clearly visible people.
+== Gemma 4 12B | coco2017-s1-test-pizza_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1.  **Image 1:** Shows a plate of food with grilled meat, peaches, and what looks like small potato cakes or fritters. There is no pizza.
+== Gemma 4 12B | coco2017-s1-test-pizza_N8_forall_yes_0001 | 부정 표현 줄 [3, 6, 8]
+    3.  **Image 3:** Shows a breakfast plate with eggs, toast, and a tomato/cheese garnish. No pizza is visible. (No)
+    6.  **Image 6:** Shows a woman at a table with a child; no pizza is clearly visible in the foreground or on the table. (No)
+    8.  **Image 8:** Shows a woman and a child at a restaurant; no pizza is visible. (No)
+== Gemma 4 12B | coco2017-s1-test-pizza_N8_forall_yes_0003 | 부정 표현 줄 [2, 8]
+    2.  **Image 2:** A group of people is sitting at a table with a birthday cake and some food, but no pizza is clearly visible. (No)
+    8.  **Image 8:** This image is not provided in the prompt (only 7 images are visible in the sequence). However, looking at the provided set, there are 7 images. If we assume the prompt refers to the 7 images provided:
+== Gemma 4 12B | coco2017-s1-test-laptop_N8_forall_yes_0000 | 부정 표현 줄 [7, 8]
+    7.  **Image 7 (Bottom Right):** This image shows a close-up of an Olivetti Echo device with a pen on top. It is a portable device, but it is not a laptop. (No)
+    8.  **Image 8 (Bottom Far Right):** This image is a duplicate of Image 7, showing the same Olivetti device. (No)
+== Gemma 4 12B | coco2017-s1-test-laptop_N8_forall_yes_0003 | 부정 표현 줄 [7, 8]
+    7.  **Image 7:** A basketball game scene. There are no laptops visible in this image.
+    8.  **Image 8:** A basketball game scene. There are no laptops visible in this image.
+== Gemma 4 12B | coco2017-s1-test-laptop_N8_forall_yes_0004 | 부정 표현 줄 [4]
+    4.  **Image 4:** Two people are in a kitchen; there is no laptop visible in this scene. (No)
+== Gemma 4 12B | coco2017-s1-test-tv_N8_forall_yes_0003 | 부정 표현 줄 [2, 3, 4]
+    2.  **Image 2 (Top Right):** This is a close-up of a person at a computer; there is no TV visible.
+    3.  **Image 3 (Middle Left):** This shows a person in an office setting with computers; there is no TV visible.
+    4.  **Image 4 (Middle Right):** This shows a man pouring wine at a bar; there is no TV visible.
+== Gemma 4 12B | coco2017-s1-test-toilet_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1.  **Image 1 (Top Left):** Shows a shower/bathtub area with orange walls. No toilet is visible.
+== Gemma 4 12B | coco2017-s1-test-toilet_N8_forall_yes_0001 | 부정 표현 줄 [2, 3]
+    2.  **Image 2 (Top Right):** Shows a sink and a vanity unit; no toilet is visible.
+    3.  **Image 3 (Middle Left):** Shows a sink and a vanity; no toilet is visible.
+== Gemma 4 12B | coco2017-s1-test-toilet_N8_forall_yes_0004 | 부정 표현 줄 [2, 8]
+    2.  **Image 2:** Shows a bathroom vanity and sink. There is no toilet visible in this frame. (No)
+    8.  **Image 8:** This image is not provided in the prompt (the prompt only contains 7 images). However, looking at the provided set, Image 2 does not contain a toilet.
+== Gemma 4 12B | coco2017-s1-test-refrigerator_N8_forall_yes_0004 | 부정 표현 줄 [1, 2, 3]
+    1.  **Image 1 (Top Left):** This shows a kitchen scene with a stove, oven, and counter. There is no refrigerator visible in this frame.
+    2.  **Image 2 (Top Right):** This shows a black and white scene of a person at a counter. No refrigerator is visible.
+    3.  **Image 3 (Middle Left):** This shows a man with a cat on his lap using a laptop. No refrigerator is visible.
+== Gemma 4 12B | coco2017-s1-test-umbrella_N8_forall_yes_0000 | 부정 표현 줄 [1]
+    1.  **Image 1 (Top Left):** This is a beach scene with a swimming pool and palm trees. There are no umbrellas visible in this specific shot.
+== Gemma 4 12B | coco2017-s1-test-umbrella_N8_forall_yes_0001 | 부정 표현 줄 [1, 8]
+    1.  **Image 1 (Street scene):** There is no umbrella visible in this image.
+    8.  **Image 8 (Not provided):** The prompt mentions 8 images, but only 7 images are displayed in the provided set.
+== Gemma 4 12B | coco2017-s1-test-umbrella_N8_forall_yes_0003 | 부정 표현 줄 [3, 6, 8]
+    3.  **Image 3 (Middle Left):** An Asian elephant is shown; there is no umbrella in this image.
+    6.  **Image 6 (Bottom Right):** A man is standing on a skateboard in front of a food cart; there is no umbrella in this image.
+    8.  **Image 8 (Bottom Far Right):** This is a black and white photo of a street scene with bicycles; there is no umbrella in this image.
+== Gemma 4 12B | coco2017-s1-test-teddy_bear_N8_forall_yes_0002 | 부정 표현 줄 [5, 7, 8]
+    5.  **Image 5 (Bottom Left):** This image shows a storefront ("Galeria Bukowski") and a person walking by. There is no teddy bear visible.
+    7.  **Image 7 (Bottom Right):** This is an interior shot of a room with many items, but no teddy bear is clearly visible.
+    8.  **Image 8 (Bottom Far Right):** This image is not provided in the prompt (the prompt only contains 7 distinct image blocks, though the layout might suggest 8). Looking at the provided grid, there are 7 images.

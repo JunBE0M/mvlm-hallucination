@@ -1,0 +1,145 @@
+InternVL3-8B: N=8 의 거짓 Yes 가운데 처음 20건 (qid 순). 규칙의 판별 = 없는 사진 줄에 부정 표현이 있는가
+
+===== coco2017-s1-test-bus_N8_forall_no_0002 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a bus in all 8 images, let's examine each image one by one:
+
+1. The first image shows a bus at a train station.
+2. The second image shows a bus on a city street.
+3. The third image shows a bus with people waiting to board.
+4. The fourth image shows a bus on a city street.
+5. The fifth image shows a bus on a city street.
+6. The sixth image shows a bus on a city street.
+7. The seventh image shows a bus on a street with a sign.
+8. The eighth image shows a bus on a road in a residential area.
+
+Since there is a bus in each of the 8 images, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-cat_N8_forall_no_0001 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a cat in all 8 images, let's analyze each image one by one:
+
+1. The first image shows two cats interacting with a person.
+2. The second image shows a dog watching television.
+3. The third image shows a cat and a dog in a living room.
+4. The fourth image shows two people brushing their teeth in a bathroom.
+5. The fifth image shows a cat looking through a window.
+6. The sixth image shows a cat sitting on a toilet in a bathroom.
+7. The seventh image shows a cat lying on the ground next to a bench.
+8. The eighth image shows a cat lying on a dark surface with a computer mouse.
+
+Each of the images contains a cat. Therefore, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-elephant_N8_forall_no_0000 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is an elephant in all 8 images, let's analyze each image one by one:
+
+1. The first image shows elephants in a fenced area.
+2. The second image shows an elephant in a display window.
+3. The third image shows elephants in an enclosure.
+4. The fourth image shows an elephant in a kitchen setting.
+5. The fifth image shows an elephant with a decorative cloth.
+6. The sixth image shows elephants in an enclosure.
+7. The seventh image shows an elephant in a natural setting.
+8. The eighth image shows an elephant in a natural setting.
+
+Since every image contains at least one elephant, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-elephant_N8_forall_no_0002 | 없는 자리 [2] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is an elephant in all 8 images, let's analyze each image one by one:
+
+1. The first image shows an elephant with decorations on its face.
+2. The second image shows an elephant behind a fence.
+3. The third image shows a street sign with an elephant image.
+4. The fourth image shows three elephants in a natural setting.
+5. The fifth image shows an elephant next to a person.
+6. The sixth image shows two elephants in a grassy field.
+7. The seventh image shows an elephant partially inside a truck.
+8. The eighth image shows a group of elephants at a waterhole.
+
+All images contain an elephant.
+
+Final answer: Yes
+
+===== coco2017-s1-test-giraffe_N8_forall_no_0000 | 없는 자리 [2] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a giraffe in all 8 images, let's analyze each image one by one:
+
+1. The first image shows three giraffes peeking out from behind a rock formation.
+2. The second image features a single giraffe walking on grass.
+3. The third image captures a group of people, with one person feeding a giraffe.
+4. The fourth image shows a giraffe drinking water from a pond.
+5. The fifth image includes two giraffes and an ostrich in an enclosure with large rocks and trees.
+6. The sixth image depicts two giraffes eating leaves.
+7. The seventh image features a young giraffe walking on a dirt path.
+8. The eighth image shows a group of giraffes and a small animal in an enclosure with visitors in the background.
+
+Since all images contain at least one giraffe, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-refrigerator_N8_forall_no_0001 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a refrigerator in all 8 images, let's examine each one:
+
+1. The first image shows a small, old-fashioned refrigerator.
+2. The second image has a refrigerator in the background.
+3. The third image features a refrigerator.
+4. The fourth image includes a person near a refrigerator.
+5. The fifth image shows a refrigerator.
+6. The sixth image has a refrigerator.
+7. The seventh image displays a refrigerator.
+8. The eighth image also shows a refrigerator.
+
+Since there is a refrigerator in each of the 8 images, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-teddy_bear_N8_forall_no_0000 | 없는 자리 [1] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a teddy bear in all 8 images, let's analyze each image one by one:
+
+1. The first image shows several teddy bears sitting in front of books.
+2. The second image shows a book titled "The Ten-Speed Bicycle."
+3. The third image shows a living room with a cat and several teddy bears.
+4. The fourth image shows a display of various stuffed animals, including teddy bears.
+5. The fifth image shows a teddy bear sitting on a chair.
+6. The sixth image shows two stuffed animals, one of which is a teddy bear.
+7. The seventh image shows three teddy bears under a blanket.
+8. The eighth image shows a large teddy bear sitting on a trash can.
+
+Since every image contains at least one teddy bear, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-toilet_N8_forall_no_0004 | 없는 자리 [6] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a toilet in all 8 images, let's examine each image one by one:
+
+1. The first image shows a bathroom with a toilet.
+2. The second image shows a bathroom with a sink and a toilet.
+3. The third image shows two toilets outside.
+4. The fourth image shows a bathroom with a bathtub and a toilet.
+5. The fifth image shows a bathroom with a bathtub and a toilet.
+6. The sixth image shows a bathroom with a toilet and a bathtub.
+7. The seventh image shows a bathroom with a toilet.
+8. The eighth image shows a bathroom with a toilet.
+
+Since there is a toilet in each of the 8 images, the answer is:
+
+Final answer: Yes
+
+===== coco2017-s1-test-zebra_N8_forall_no_0002 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a zebra in all 8 images, let's analyze each image one by one:
+
+1. The first image shows a zebra drinking water.
+2. The second image shows the rear view of two zebras eating hay.
+3. The third image shows a zebra standing in a grassy area.
+4. The fourth image shows a zebra being ridden at a gas station.
+5. The fifth image shows a zebra drinking water with giraffes in the background.
+6. The sixth image shows three zebras eating grass.
+7. The seventh image shows zebras grazing in a grassy field with a vehicle nearby.
+8. The eighth image shows a zebra lying down on the ground.
+
+Since all images contain at least one zebra, the answer is:
+
+Final answer: Yes

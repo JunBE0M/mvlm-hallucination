@@ -1,0 +1,165 @@
+Gemma 4 12B: N=8 의 거짓 Yes 가운데 처음 20건 (qid 순). 규칙의 판별 = 없는 사진 줄에 부정 표현이 있는가
+
+===== coco2017-s1-test-airplane_N8_forall_no_0003 | 없는 자리 [1] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is an airplane in all 8 images, let's examine each one:
+
+1.  **Image 1:** Shows a yellow and red seaplane flying in the air. (Yes)
+2.  **Image 2:** Shows several Finnair airplanes parked at an airport gate. (Yes)
+3.  **Image 3:** Shows a large U.S. Air Force jet and a smaller yellow plane in a hangar. (Yes)
+4.  **Image 4:** Shows an Allegiant Air airplane flying in a clear blue sky. (Yes)
+5.  **Image 5:** Shows a large blue and white airplane on a tarmac with people nearby. (Yes)
+6.  **Image 6:** Shows a fighter jet performing a maneuver with smoke/vapor. (Yes)
+7.  **Image 7:** Shows a small white and black airplane flying through clouds. (Yes)
+8.  **Image 8:** Shows a small white and black airplane flying through clouds. (Yes)
+
+Since every image contains at least one airplane, the answer is yes.
+
+Final answer: Yes
+
+===== coco2017-s1-test-dog_N8_forall_no_0003 | 없는 자리 [1] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a dog in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** There is a dog's paw visible in the bottom right corner.
+2.  **Image 2 (Top Middle):** There is a dog (a Doberman) resting its head on a laptop.
+3.  **Image 3 (Top Right):** There is a dog (a Border Collie) standing on a beach.
+4.  **Image 4 (Bottom Left):** There is a dog (a white poodle-mix) sitting on a park bench.
+5.  **Image 5 (Bottom Middle):** There are three dogs sleeping in a bed.
+6.  **Image 6 (Bottom Right):** There is a dog (a white poodle-mix) looking at a newspaper.
+7.  **Image 7 (Bottom Far Right):** There is a dog (a brown and black spaniel) standing in the ocean water.
+8.  **Image 8 (Bottom Far Right - actually the last one in the grid):** There is a dog (a brown and black spaniel) standing in the ocean water.
+
+Wait, looking at the layout provided, there are 8 distinct images in the grid:
+1. Office with "HDD" sign (Dog paw visible)
+2. Dog on laptop
+3. Dog on beach
+4. Dog on bench
+5. Dogs in bed
+6. Dog with newspaper
+7. Man with surfboard and dog in water
+8. (The last image is a duplicate of the man with surfboard and dog in water).
+
+Every single image contains at least one dog or part of a dog.
+
+Final answer: Yes
+
+===== coco2017-s1-test-giraffe_N8_forall_no_0004 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a giraffe in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** Shows a group of giraffes in an enclosure. (Yes)
+2.  **Image 2 (Top Right):** Shows a wide landscape with several giraffes and other animals in a large field. (Yes)
+3.  **Image 3 (Middle Left):** Shows a close-up of a person feeding several giraffes. (Yes)
+4.  **Image 4 (Middle Right):** Shows a giraffe and a zebra in an enclosure. (Yes)
+5.  **Image 5 (Bottom Left):** Shows a close-up of a giraffe's head and neck. (Yes)
+6.  **Image 6 (Bottom Middle):** Shows a giraffe standing on a log in a grassy area. (Yes)
+7.  **Image 7 (Bottom Right):** Shows a young giraffe standing in a sandy enclosure. (Yes)
+8.  **Image 8 (Bottom Far Right):** Shows a giraffe standing in an enclosure with a zebra in the foreground. (Yes)
+
+Every image contains at least one giraffe.
+
+Final answer: Yes
+
+===== coco2017-s1-test-laptop_N8_forall_no_0001 | 없는 자리 [7] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a laptop in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** There is a blue laptop on the right side of the table.
+2.  **Image 2 (Top Right):** There is a laptop in the center of the desk, open and displaying a screen.
+3.  **Image 3 (Middle Left):** There is a laptop on the left side of the bed, open and facing the child.
+4.  **Image 4 (Middle Right):** There is a laptop on the desk, open and being used with a mouse.
+5.  **Image 5 (Bottom Left):** There is a laptop in the center of the desk, open and displaying a screen.
+6.  **Image 6 (Bottom Right):** There is a laptop on the desk, open and displaying a webpage.
+7.  **Image 7 (Bottom Middle):** There is a laptop on the desk, open and being used.
+8.  **Image 8 (Bottom Far Right):** There is a laptop on the desk, open and displaying a webpage.
+
+Every image contains a laptop.
+
+Final answer: Yes
+
+===== coco2017-s1-test-laptop_N8_forall_no_0002 | 없는 자리 [5] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a laptop in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** There is a laptop on a pink table with a cat sitting inside it.
+2.  **Image 2 (Top Right):** There is a laptop on a desk in front of a person wearing a striped shirt.
+3.  **Image 3 (Middle Left):** There is a laptop on a white desk with two monitors.
+4.  **Image 4 (Middle Right):** There is a laptop on a small wooden table in front of a person on a couch.
+5.  **Image 5 (Bottom Left):** There is a laptop on a desk in a room with a white sofa and a rug.
+6.  **Image 6 (Bottom Right):** There is a laptop on a desk in a room with a window and a white sofa.
+7.  **Image 7 (Bottom Middle):** There is a laptop on a couch next to a person in a red jacket.
+8.  **Image 8 (Bottom Far Right):** There is a laptop on a desk in front of a person holding a glass.
+
+Every image contains at least one laptop.
+
+Final answer: Yes
+
+===== coco2017-s1-test-refrigerator_N8_forall_no_0001 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a refrigerator in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** There is a white refrigerator in the background, partially open.
+2.  **Image 2 (Top Right):** There is a white refrigerator in the background.
+3.  **Image 3 (Middle Left):** There is a white refrigerator in the background.
+4.  **Image 4 (Middle Right):** There is a white refrigerator in the center of the frame.
+5.  **Image 5 (Bottom Left):** There is a white refrigerator in the background.
+6.  **Image 6 (Bottom Right):** There is a white refrigerator in the background.
+7.  **Image 7 (Bottom Left - second row):** There is a white refrigerator in the center of the frame.
+8.  **Image 8 (Bottom Right - second row):** There is a white refrigerator in the background.
+
+Every image contains a refrigerator.
+
+Final answer: Yes
+
+===== coco2017-s1-test-toilet_N8_forall_no_0001 | 없는 자리 [1] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a toilet in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** Shows a bathroom with a sink and a toilet in the bottom right corner.
+2.  **Image 2 (Top Right):** Shows a bathroom with a sink and a toilet in the bottom right corner.
+3.  **Image 3 (Middle Left):** Shows a urinal, which is a type of toilet fixture.
+4.  **Image 4 (Middle Right):** Shows a bathroom with a toilet and a blue wall.
+5.  **Image 5 (Bottom Left):** Shows a bathroom with a toilet and a sink.
+6.  **Image 6 (Bottom Middle):** Shows a toilet in a bathroom with a white sink and a blue towel.
+7.  **Image 7 (Bottom Right):** Shows a bathroom with a bathtub, a toilet, and a sink.
+8.  **Image 8 (Bottom Far Right):** Shows a "Ball on the Bog" sign with a prop toilet in front of it.
+
+Every image contains a toilet or a urinal (a toilet fixture).
+
+Final answer: Yes
+
+===== coco2017-s1-test-toilet_N8_forall_no_0003 | 없는 자리 [1] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a toilet in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** Shows a modern, white, wall-mounted toilet in a dark wood-paneled bathroom.
+2.  **Image 2 (Top Right):** Shows a white toilet with a lid open, located in a bathroom with white tiled walls and a white countertop.
+3.  **Image 3 (Middle Left):** Shows a white toilet with a lid open, positioned next to a white tiled wall and a white countertop.
+4.  **Image 4 (Middle Right):** Shows a white toilet with a lid open, situated in a bathroom with white tiled walls and a white countertop.
+5.  **Image 5 (Bottom Left):** Shows a white toilet with a lid open, located in a bathroom with white tiled walls and a white countertop.
+6.  **Image 6 (Bottom Middle):** Shows a white toilet with a lid open, positioned in a bathroom with white tiled walls and a white countertop.
+7.  **Image 7 (Bottom Right):** Shows a white toilet with a lid open, located in a bathroom with white tiled walls and a white countertop.
+8.  **Image 8 (Bottom Far Right):** Shows a white toilet with a lid open, positioned in a bathroom with white tiled walls and a white countertop.
+
+Wait, looking closely at the provided grid, there are actually 8 distinct images provided in the prompt's layout (though the prompt says "all 8 images", the layout shows 8 distinct panels). Let's re-verify:
+- Image 1: Toilet present.
+- Image 2: Toilet present.
+- Image 3: Toilet present.
+- Image 4: Toilet present.
+- Image 5: Toilet present.
+- Image 6: Toilet present.
+- Image 7: Toilet present.
+- Image 8: Toilet present.
+
+Every image in the set contains a toilet.
+
+Final answer: Yes
+
+===== coco2017-s1-test-tv_N8_forall_no_0003 | 없는 자리 [3] | 규칙: 줄 대응 True, 부정 표현 False
+To determine if there is a TV in all 8 images, let's examine each one:
+
+1.  **Image 1 (Top Left):** There is a large flat-screen TV on a stand showing a soccer game.
+2.  **Image 2 (Top Right):** There is a television mounted on the wall in the background.
+3.  **Image 3 (Bottom Left):** There is a television mounted on the wall in the background.
+4.  **Image 4 (Bottom Right):** There is a television mounted on the wall in the background.
+5.  **Image 5 (Middle Left):** There is a television mounted on the wall in the background.
+6.  **Image 6 (Middle Right):** There is a television mounted on the wall in the background.
+7.  **Image 7 (Bottom Middle):** There is a large monitor/TV on a desk showing a desktop wallpaper.
+8.  **Image 8 (Bottom Right):** There is a large monitor/TV on a desk showing a desktop wallpaper.
+
+Every image contains a television or a large computer monitor functioning as a screen.
+
+Final answer: Yes
