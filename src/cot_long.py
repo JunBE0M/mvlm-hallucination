@@ -6,6 +6,7 @@
 src.cot_eval 은 바꾸지 않고 그 함수를 그대로 쓴다: 프롬프트 (user_text 의 "Z"), 생성 호출 (탐욕적, 모델 기본 생성 설정),
 "Final answer:" 찾기 (split_final), 점수를 읽는 자리 (모델이 쓴 "Final answer:" 다음 토큰, 없으면 붙여서).
 달라지는 것은 생성 상한과 저장하는 원자료뿐이다.
+Idefics3·Gemma 4 (src.models_ext.ExtVLM) 는 입력만 그 모델의 build_inputs 와 같은 호출로 만든다 (encode, docs/ext_cot_oi_vhs.md 6절).
 
 저장 (문항마다)
   gen_text, gen_token_ids (json), n_gen_tokens, finish_reason (eos = 종료 토큰으로 끝남 / length = 상한에 닿음)
@@ -37,6 +38,14 @@ def eos_ids(vlm) -> set[int]:
     return set(e) if isinstance(e, (list, tuple)) else {e}
 
 
+def encode(vlm, images, text: str):
+    """chat template 을 적용한 글과 사진을 모델 입력으로. 기존 모델은 src.cot_eval.encode 그대로다.
+    Idefics3·Gemma 4 는 직접 답 평가 (ExtVLM.build_inputs) 와 같이 사진 목록을 한 겹 더 감싸서 넘긴다."""
+    if getattr(vlm, "takes_family", False):
+        return vlm.processor(text=[text], images=[list(images)], return_tensors="pt", **vlm._call_kw).to(vlm.model.device)
+    return C.encode(vlm, images, text)
+
+
 def generate_ids(vlm, inputs, max_new_tokens: int) -> tuple[str, list[int], str]:
     """src.cot_eval.generate 와 같은 호출. 생성한 글, 토큰 번호, 종료 사유를 돌려준다."""
     out = vlm.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, temperature=None, top_p=None, top_k=None)
@@ -49,11 +58,11 @@ def run_item(vlm, q: dict, images, max_new_tokens: int) -> dict:
     t0 = time.time()
     row = {c: q.get(c) for c in C.META}
     prompt = vlm.chat_text(q["N"], C.user_text("Z", q))
-    inputs = C.encode(vlm, images, prompt)
+    inputs = encode(vlm, images, prompt)
     gen, ids, reason = generate_ids(vlm, inputs, max_new_tokens)
     t1 = time.time()
     body, ans, fail = C.split_final(gen)
-    forced_inputs = C.encode(vlm, images, prompt + body)
+    forced_inputs = encode(vlm, images, prompt + body)
     logits = vlm.forward_last_logits(forced_inputs)
     at = vlm.answer_tokens
     ly_s, ln_s = float(logits[at.variants[" Yes"]]), float(logits[at.variants[" No"]])

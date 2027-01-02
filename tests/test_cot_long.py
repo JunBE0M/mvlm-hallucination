@@ -49,3 +49,38 @@ def test_cap_changes_only_length():
     assert short["n_prompt_tokens"] == long["n_prompt_tokens"]
     if short["finish_reason"] == "length":
         assert len(a) == 8
+
+
+def test_encode_ext_family_nests_images(monkeypatch):
+    """Idefics3·Gemma 4 (takes_family) 는 사진 목록을 한 겹 더 감싸고 그 모델의 호출 인자를 넘긴다. 기존 모델은 src.cot_eval.encode 그대로."""
+    calls = {}
+
+    class Out(dict):
+        def to(self, dev):
+            calls["dev"] = dev
+            return self
+
+    class Proc:
+        def __call__(self, **kw):
+            calls["kw"] = kw
+            return Out()
+
+    class Model:
+        device = "cpu"
+
+    class Ext:
+        takes_family = True
+        processor, model, _call_kw = Proc(), Model(), {"max_soft_tokens": 280}
+
+    imgs = ["a", "b", "c"]
+    L.encode(Ext(), imgs, "T")
+    assert calls["kw"] == dict(text=["T"], images=[imgs], return_tensors="pt", max_soft_tokens=280) and calls["dev"] == "cpu"
+
+    seen = []
+    monkeypatch.setattr(C, "encode", lambda v, i, t: seen.append((v, i, t)) or "X")
+
+    class Old:
+        _call_kw = {}
+
+    o = Old()
+    assert L.encode(o, imgs, "T") == "X" and seen == [(o, imgs, "T")]
